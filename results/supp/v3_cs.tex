@@ -1,1 +1,21 @@
-\textit{Pending: experiment running.}
+\begin{tabular}{llrrrrrrr}\toprule
+Clusterer & Method & Mean ARI & Within SD & Within range & Between SD & Between SD (corr.) & Best of 3 & Best of 20 \\\midrule
+GMM & banksy l0.8 & 0.473 & 0.074 & 0.224 & 0.020 & 0.012 & 0.510 & 0.494 \\
+GMM & linear diffusion & 0.468 & 0.049 & 0.149 & 0.011 & 0.005 & 0.487 & 0.493 \\
+GMM & anisost & 0.450 & 0.050 & 0.155 & 0.009 & 0.002 & 0.464 & 0.478 \\
+GMM & histar & 0.448 & 0.051 & 0.165 & 0.037 & 0.034 & 0.467 & 0.483 \\
+GMM & stagate & 0.448 & 0.041 & 0.133 & 0.022 & 0.017 & 0.463 & 0.460 \\
+GMM & graphst & 0.443 & 0.030 & 0.100 & 0.018 & 0.015 & 0.454 & 0.453 \\
+GMM & nichepca & 0.433 & 0.042 & 0.141 & 0.000 & 0.000 & 0.435 & 0.448 \\
+GMM & spaceflow & 0.384 & 0.034 & 0.099 & 0.029 & 0.027 & 0.378 & 0.386 \\
+GMM & pca gmm & 0.364 & 0.036 & 0.126 & 0.010 & 0.005 & 0.378 & 0.355 \\
+k-means & banksy l0.8 & 0.435 & 0.062 & 0.200 & 0.015 & 0.008 & 0.451 & 0.448 \\
+k-means & linear diffusion & 0.429 & 0.037 & 0.120 & 0.007 & 0.002 & 0.424 & 0.447 \\
+k-means & anisost & 0.402 & 0.040 & 0.124 & 0.008 & 0.002 & 0.418 & 0.422 \\
+k-means & nichepca & 0.382 & 0.038 & 0.127 & 0.000 & 0.000 & 0.392 & 0.383 \\
+k-means & spaceflow & 0.378 & 0.030 & 0.087 & 0.034 & 0.033 & 0.377 & 0.390 \\
+k-means & histar & 0.375 & 0.036 & 0.128 & 0.026 & 0.024 & 0.376 & 0.377 \\
+k-means & stagate & 0.345 & 0.033 & 0.107 & 0.016 & 0.013 & 0.349 & 0.344 \\
+k-means & graphst & 0.328 & 0.020 & 0.073 & 0.008 & 0.005 & 0.332 & 0.333 \\
+k-means & pca gmm & 0.282 & 0.025 & 0.095 & 0.006 & 0.003 & 0.286 & 0.297 \\
+\bottomrule\end{tabular}

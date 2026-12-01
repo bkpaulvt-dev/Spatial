@@ -1,0 +1,103 @@
+{
+ "n_predictions": 45,
+ "sections_per_method": {
+  "anisost": 3,
+  "banksy_l0.2": 3,
+  "banksy_l0.8": 3,
+  "bass": 3,
+  "ccst": 3,
+  "deepst": 3,
+  "graphst": 3,
+  "histar": 3,
+  "linear_diffusion": 3,
+  "nichepca": 3,
+  "pca_gmm": 3,
+  "spaceflow": 3,
+  "spagcn": 3,
+  "spatial_mgcn": 3,
+  "stagate": 3
+ },
+ "means": {
+  "spagcn": {
+   "ari_all": 0.3979,
+   "ari_no_cavity": 0.4196,
+   "change": 0.0217
+  },
+  "graphst": {
+   "ari_all": 0.3721,
+   "ari_no_cavity": 0.3911,
+   "change": 0.0191
+  },
+  "pca_gmm": {
+   "ari_all": 0.3674,
+   "ari_no_cavity": 0.3632,
+   "change": -0.0042
+  },
+  "nichepca": {
+   "ari_all": 0.3643,
+   "ari_no_cavity": 0.4242,
+   "change": 0.0598
+  },
+  "anisost": {
+   "ari_all": 0.3607,
+   "ari_no_cavity": 0.3677,
+   "change": 0.007
+  },
+  "bass": {
+   "ari_all": 0.3554,
+   "ari_no_cavity": 0.3956,
+   "change": 0.0402
+  },
+  "deepst": {
+   "ari_all": 0.3514,
+   "ari_no_cavity": 0.3943,
+   "change": 0.0429
+  },
+  "spaceflow": {
+   "ari_all": 0.3374,
+   "ari_no_cavity": 0.3891,
+   "change": 0.0517
+  },
+  "banksy_l0.2": {
+   "ari_all": 0.3369,
+   "ari_no_cavity": 0.3768,
+   "change": 0.0399
+  },
+  "stagate": {
+   "ari_all": 0.3308,
+   "ari_no_cavity": 0.3497,
+   "change": 0.0189
+  },
+  "linear_diffusion": {
+   "ari_all": 0.2966,
+   "ari_no_cavity": 0.3473,
+   "change": 0.0507
+  },
+  "spatial_mgcn": {
+   "ari_all": 0.2917,
+   "ari_no_cavity": 0.3684,
+   "change": 0.0767
+  },
+  "histar": {
+   "ari_all": 0.2908,
+   "ari_no_cavity": 0.3435,
+   "change": 0.0527
+  },
+  "banksy_l0.8": {
+   "ari_all": 0.2854,
+   "ari_no_cavity": 0.3491,
+   "change": 0.0637
+  },
+  "ccst": {
+   "ari_all": 0.2747,
+   "ari_no_cavity": 0.3483,
+   "change": 0.0735
+  }
+ },
+ "rank_linear_diffusion": {
+  "all": 11.0,
+  "no_cavity": 14.0,
+  "n_methods": 15
+ },
+ "spearman_rank_change": 0.7357142857142855
+}

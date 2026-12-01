@@ -17,7 +17,8 @@ the release tag and Zenodo DOI are created by the authors at submission (placeho
   `environment/R-sessionInfo.txt`.
 - Clean-environment check: `scripts/clean_env_check.sh` builds a fresh virtual environment from the lock file, runs linear diffusion and
   PCA on DLPFC 151673 and compares with the recorded ARI, and regenerates the V2 numbers and Figure 6 from the archived outputs; result:
-  `results/clean_env_check.txt`.
+  `results/clean_env_check.txt` (2026-11-28: ARI identical, 0 difference, for both methods; V2 numbers and tables byte-identical; Figure 6
+  regenerated). One pinned package, `louvain` 0.8.2 (used only by SpaGCN), did not build from source in the fresh environment.
 
 ## Runs
 - One JSON record per job with method, dataset, section, seed, host, threads, peak memory, run time, outcome and method version:

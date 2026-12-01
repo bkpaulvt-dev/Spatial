@@ -47,8 +47,30 @@ if os.path.exists(R("cs_summary.json")):
             for m, r in pm.sort_values("mean_ari", ascending=False).iterrows():
                 fh.write(f"{'GMM' if cl == 'gmm' else 'k-means'} & {m.replace('_', ' ')} & " + " & ".join(f"{v:.3f}" for v in r.values) + " \\\\\n")
         fh.write("\\bottomrule\\end{tabular}\n")
+    # agreement of seeds 0-2 with the existing benchmark records (pre-registered check) and per-dataset k-means persistence
+    cs = {}
+    for l in open(R("cs_runs_deepmed2.jsonl")):
+        r = json.loads(l); cs[r["id"]] = r
+    bench = {}
+    for l in open(R("benchmark_runs.jsonl")):
+        r = json.loads(l); bench[r["id"]] = r
+    dif = [abs(r["metrics"]["ARI"] - bench[k]["metrics"]["ARI"]) for k, r in cs.items() if r["seed"] <= 2 and k in bench and bench[k]["status"] == "ok" and r["status"] == "ok"]
+    M["vcAgreeN"] = str(len(dif)); M["vcAgreeExact"] = str(int(sum(d < 1e-6 for d in dif))); M["vcAgreeMax"] = f"{max(dif):.1e}" if dif else "--"
+    M["vcJobsOk"] = str(sum(1 for r in cs.values() if r["status"] == "ok")); M["vcJobs"] = str(len(cs))
+    for ds, key in (("dlpfc", "Dlpfc"), ("starmap", "Starmap"), ("merfish", "Merfish"), ("brca", "Brca"), ("stereo", "Stereo")):
+        x = t[t.dataset == ds]; g = x[x.clusterer == "gmm"].set_index(["section", "method"]).mean_ari; k = x[x.clusterer == "kmeans"].set_index(["section", "method"]).mean_ari
+        M[f"vcRho{key}"] = f"{np.mean([g.loc[s].rank().corr(k.loc[s].rank()) for s in x.section.unique()]):.2f}"
+        M[f"vcKmRange{key}"] = f3(x[x.clusterer == "kmeans"].within_range.mean())
+    pmg = t[t.clusterer == "gmm"].groupby("method")[["within_sd", "between_sd_corrected", "mean_ari", "select_1", "select_20"]].mean()
+    for m, k in (("histar", "Histar"), ("spaceflow", "Spaceflow"), ("graphst", "Graphst"), ("stagate", "Stagate"), ("linear_diffusion", "Lin"), ("pca_gmm", "Pca")):
+        M[f"vcW{k}"] = f3(pmg.loc[m, "within_sd"]); M[f"vcB{k}"] = f3(pmg.loc[m, "between_sd_corrected"])
+        M[f"vcSelGain{k}"] = s3(pmg.loc[m, "select_20"] - pmg.loc[m, "select_1"])
+    learned = ["histar", "graphst", "stagate", "spaceflow"]
+    M["vcWLearned"] = f3(pmg.loc[learned, "within_sd"].mean()); M["vcBLearned"] = f3(pmg.loc[learned, "between_sd_corrected"].mean())
+    km = t[t.clusterer == "kmeans"].groupby("method").mean_ari.mean()
+    M["vcKmGraphst"] = f3(km["graphst"]); M["vcGmmGraphst"] = f3(pmg.loc["graphst", "mean_ari"])
     M["vcAbstract"] = (f"In a crossed design with five training seeds on seven sections, the standard deviation of ARI over clustering starts on a fixed "
-                       f"embedding was {M['vcWithinSDGmm']} on average, against {M['vcBetweenSDGmm']} between training seeds.")
+                       f"embedding was {M['vcWithinSDGmm']} on average, against {M['vcBetweenSDGmm']} between training seeds (learned methods: {M['vcWLearned']} and {M['vcBLearned']}).")
 else:
     M["vcAbstract"] = "\\todo{crossed-seed sentence pending}"
 # ---- Cavity
