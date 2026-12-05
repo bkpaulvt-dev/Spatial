@@ -14,6 +14,7 @@
 \input{../results/paper_macros_v3b.tex}
 \input{../results/paper_macros_v3c.tex}
 \input{../results/paper_macros_v5.tex}
+\input{../results/paper_macros_v6.tex}
 \input{supp_labels.tex}
 \input{supp_labels_v2.tex}
 \setcitestyle{numbers,square}
@@ -290,7 +291,12 @@ default smoothing parameter $\gamma=2$ instead of 3; other settings as on Visium
 30 GB cap of the second server, compared with the benchmark methods on the sections it completed (matched clustering where a method outputs
 an embedding, its own clustering otherwise). (v) Spatial-MGCN rerun with seed 0 on the \mgcnLeakN{} sections of the label-selection comparison
 and the breast cancer section, recording the ARI of the $k$-means clustering after each of its \vfMgNEpochs{} epochs (the adapter was not
-changed; its call to the ARI function was logged).
+changed; its call to the ARI function was logged). (vi) The comparison of linear diffusion and PCA by distance to the nearest annotation
+boundary and by domain size (Results) repeated in physical units where the coordinate unit is documented: Visium (100~\textmu m between spot
+centres), Stereo-seq bin50 (25~\textmu m bins) and MERFISH (coordinates in micrometres); STARmap, whose coordinates have no documented unit,
+is excluded. Distance to the nearest spot of another domain was binned at 100, 250 and 500~\textmu m, and the area of each annotated domain
+(its number of spots times the convex-hull area of the section divided by its number of annotated spots) at 0.1, 0.5 and 2~mm$^2$; the bins
+were set before this analysis was run.
 
 \section{Results}
 
@@ -355,11 +361,18 @@ domain under a one-to-one matching, and comparing linear diffusion with PCA on a
 the gain of diffusion was small next to annotation boundaries (\vcBoundOne{} accuracy for spots one spacing from another domain, equal-weight
 mean of the seven groups) and grew with the distance from the boundary (\vcBoundTwo{} at two spacings, \vcBoundMid{} at three to four,
 \vcBoundFar{} at five to eight and \vcBoundDeep{} beyond eight). In the breast cancer section and the Stereo-seq sections the gain was close
-to zero or negative at every distance (beyond eight spacings \vcBoundDeepBrca{} and \vcBoundDeepStereo{}). Domain prevalence showed no
-consistent pattern (\vcPrevSmall{} for domains with less than 5\% of the spots, in the \vcPrevSmallN{} groups that have them, against
-\vcPrevLarge{} for domains above 20\%). The six-nearest-neighbour graph spans about one spot spacing on Visium (median \vcKnnVisium{}~\textmu m)
-and two to three cell spacings on STARmap and MERFISH, and ten smoothing steps reach further. Smoothing therefore helps mainly in domain
-interiors, which large layered domains have in abundance, rather than at boundaries.
+to zero or negative at every distance (beyond eight spacings \vcBoundDeepBrca{} and \vcBoundDeepStereo{}). In physical units (Visium, MERFISH and Stereo-seq, \vxNGroups{} groups; Further checks (vi); Supplementary Table~\STboundphys) the
+gain was \vxDOne{} within 100~\textmu m of a boundary, \vxDTwo{} at 100--250~\textmu m, \vxDThree{} at 250--500~\textmu m and \vxDFour{}
+beyond 500~\textmu m. By the area of the annotated domain, however, the gain was largest for the smallest domains in each of the
+\vxAMulti{} groups with domains in more than one size class (group means \vxAOne{} below 0.1~mm$^2$, in \vxAOneN{} groups, \vxATwo{} at
+0.1--0.5~mm$^2$, \vxAThree{} at 0.5--2~mm$^2$ and \vxAFour{} above 2~mm$^2$), and it was negative for the largest domains of the breast
+cancer section (\vxALargeBrca) and the Stereo-seq sections (\vxALargeStereo); domain prevalence, the share of the section's spots,
+showed no consistent pattern (\vcPrevSmall{} for domains with less than 5\% of the spots, in the \vcPrevSmallN{} groups that have them,
+against \vcPrevLarge{} for domains above 20\%). These are descriptive, and the size classes are unevenly filled across datasets. The
+six-nearest-neighbour graph spans about one spot spacing on Visium (median \vcKnnVisium{}~\textmu m), about \vxKnnMerfish{}~\textmu m on
+MERFISH and \vxKnnStereo{}~\textmu m on Stereo-seq, and ten smoothing steps reach further. Smoothing therefore helps mainly away from
+boundaries; on these sections we found no sign that it does worse than PCA on small domains, so the effect of narrowing seen in the
+simulation (below) did not appear as an effect of domain area on real tissue.
 
 The edge-preserving variant AnisoST did not improve on linear diffusion overall (MERFISH: 0.363 vs 0.497), although on DLPFC it
 was more accurate on spots at layer boundaries (by \vsBoundMean{} on average; \vsBoundBrA, \vsBoundBrB{} and \vsBoundBrC{} in the three donors, descriptive with three
@@ -639,15 +652,16 @@ The extensions, each fixed before its results existed, refine this picture witho
 baseline on the original sections, and equal tuning of the training-free methods left linear diffusion first among them. But on held-out
 whole-brain MERFISH sections with atlas labels, four methods that model neighbourhood composition or regularise a learned embedding were
 ahead of it, and in simulation its advantage over PCA disappeared as domains narrowed and reversed for small random blocks, where an
-edge-preserving variant and several deep and Bayesian methods remained accurate. The baseline is therefore a strong reference for tissues
-with large, contiguous domains, not a generally best method.
+edge-preserving variant and several deep and Bayesian methods remained accurate. The baseline is therefore a strong reference for layered tissues
+with contiguous domains such as cortex, not a generally best method.
 
 Why does simple smoothing do so well on brain tissue? On layered tissue such as cortex, domains are large, contiguous regions, and
 averaging each spot with its neighbours removes most of the sampling noise that separates spots of the same layer; consistent with this,
-its gain over PCA was concentrated in domain interiors and small at boundaries; much of what a
+its gain over PCA was concentrated away from domain boundaries, although it was not smaller for domains of small area; much of what a
 graph encoder learns may be this smoothing. In the breast cancer section and the embryo sections the methods performed similarly,
-and smoothing gave no gain over PCA alone. We did not test why. Domains there may be smaller, interleaved and defined partly by
-cell composition, so that a fixed amount of smoothing tuned on cortex blurs them; the annotation itself may have been derived partly from
+and smoothing gave no gain over PCA alone. We did not test why. Domains there may be interleaved and defined partly by
+cell composition, so that a fixed amount of smoothing tuned on cortex blurs them (domain area alone does not explain it: in these sections
+the gain over PCA was positive for the smallest domains and negative for the largest); the annotation itself may have been derived partly from
 expression clustering (the MOSTA ``Cavity'' class and the Stereo-seq tissues), which would favour methods similar to that clustering; and on the square bin grid the
 six-nearest-neighbour graph has ties and a different physical scale. Neighbourhood-composition methods such as CellCharter \citep{varrone2024cellcharter} and MENDER \citep{yuan2024mender} take a related
 view; they were behind the baseline on the original sections but ahead of it on the whole-brain MERFISH sections. The brain/other contrast also rests on one breast cancer

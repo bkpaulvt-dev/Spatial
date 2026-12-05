@@ -1,4 +1,4 @@
-# Release for reviewers (manuscript V5 = "SP-Ben-Main_v2"; V4 = "SP-Ben-Main_v1")
+# Release for reviewers (manuscript V6 = "SP-Ben-Main_v3"; V5 = "SP-Ben-Main_v2"; V4 = "SP-Ben-Main_v1")
 
 Everything needed to check or regenerate the results of the manuscript. Repository: github.com/bkpaulvt-dev/Spatial, branch `new-datasets`;
 the release tag and Zenodo DOI are created by the authors at submission (placeholders in the manuscript until then).
@@ -71,5 +71,7 @@ python scripts/mgcn_epoch_trace.py <ds> <section>   # V5: Spatial-MGCN per-epoch
 python scripts/v5_gmm_convergence.py       # V5: convergence of the Gaussian-mixture fits
 python scripts/v5_numbers.py               # V5: BayesSpace square-lattice (Table S35), Spatial-MGCN epochs (Table S36, Figure S5), macros
 bash scripts/clean_env_check_v5.sh         # V5: clean-environment regeneration check
+python scripts/v6_boundary_physical.py      # V6: boundary distance (um) and domain area (mm2) on Visium, MERFISH, Stereo-seq (Table S37)
+python scripts/v6_numbers.py               # V6: macros
 cd paper && tectonic main.tex && tectonic supplementary.tex
 ```

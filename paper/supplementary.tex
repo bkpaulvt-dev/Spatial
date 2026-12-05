@@ -11,6 +11,7 @@
 \input{supp_labels.tex}
 \input{supp_labels_v2.tex}
 \input{../results/paper_macros_v5.tex}
+\input{../results/paper_macros_v6.tex}
 \begin{document}
 \begin{center}{\Large\bfseries Supplementary Information}\\[4pt]
 Benchmarking the accuracy, robustness and reproducibility of spatial domain identification methods\end{center}
@@ -218,6 +219,16 @@ the epoch used in the benchmark; label-selected: the maximum over epochs, which 
 deviation over the last 50 epochs. The rerun used the unchanged benchmark adapter and reproduced the stored final-epoch ARI on
 \vfMgMatchFinal{} and the stored label-selected ARI on \vfMgMatchSel{} of \vfMgN{} sections. Every epoch: results/mgcn\_epochs/.}
 \scriptsize\input{../results/supp/v5_mgcn_epochs.tex}
+\end{table}
+
+\begin{table}[!htbp]\centering
+\caption*{\textbf{Supplementary Table S37.} Linear diffusion minus PCA in physical units: by distance to the nearest spot of another
+annotated domain (\textmu m) and by the area of the spot's annotated domain (mm$^2$; number of spots of the domain times the convex-hull area
+of the section divided by its number of annotated spots). Visium (100~\textmu m between spot centres), Stereo-seq bin50 (25~\textmu m) and
+MERFISH (coordinates in micrometres); STARmap is excluded because its coordinate unit is not documented. Same runs and matching rule as
+Supplementary Table S31 (accuracy under one-to-one Hungarian matching; seeds 0--2; per group and equal-weight group mean, with the number of
+spots of seed 0); bins set before the analysis was run; descriptive.}
+\resizebox{\linewidth}{!}{\input{../results/supp/v6_bound_physical.tex}}
 \end{table}
 
 \clearpage\section*{Supplementary Figures}

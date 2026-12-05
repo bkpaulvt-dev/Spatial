@@ -1,0 +1,122 @@
+{
+ "distance_um": {
+  "<=100": {
+   "per_group": {
+    "Br5292": 0.081,
+    "Br5595": -0.0147,
+    "Br8100": 0.0068,
+    "brca": 0.0083,
+    "merfish": 0.213,
+    "stereo": -0.0437
+   },
+   "group_mean": 0.04177893718027262,
+   "n_groups": 6,
+   "n_spots": 49340
+  },
+  "100-250": {
+   "per_group": {
+    "Br5292": 0.1142,
+    "Br5595": 0.0154,
+    "Br8100": 0.0454,
+    "brca": -0.01,
+    "merfish": 0.3714,
+    "stereo": -0.01
+   },
+   "group_mean": 0.08773094385592844,
+   "n_groups": 6,
+   "n_spots": 30276
+  },
+  "250-500": {
+   "per_group": {
+    "Br5292": 0.1128,
+    "Br5595": 0.062,
+    "Br8100": 0.1642,
+    "brca": -0.0089,
+    "merfish": 0.5152,
+    "stereo": 0.0428
+   },
+   "group_mean": 0.14801984253846234,
+   "n_groups": 6,
+   "n_spots": 17295
+  },
+  ">500": {
+   "per_group": {
+    "Br5292": 0.1011,
+    "Br5595": 0.09,
+    "Br8100": 0.3314,
+    "brca": -0.1307,
+    "merfish": 0.669
+   },
+   "group_mean": 0.2121507677523109,
+   "n_groups": 5,
+   "n_spots": 15348
+  }
+ },
+ "area_mm2": {
+  "<0.1": {
+   "per_group": {
+    "merfish": 0.512,
+    "stereo": 0.1375
+   },
+   "group_mean": 0.32474621414100635,
+   "n_groups": 2,
+   "n_spots": 596
+  },
+  "0.1-0.5": {
+   "per_group": {
+    "brca": 0.2876,
+    "merfish": 0.3204,
+    "stereo": 0.0475
+   },
+   "group_mean": 0.21852312605491697,
+   "n_groups": 3,
+   "n_spots": 22566
+  },
+  "0.5-2": {
+   "per_group": {
+    "Br5292": 0.3164,
+    "Br5595": 0.1524,
+    "brca": 0.0886,
+    "merfish": 0.2656,
+    "stereo": -0.0715
+   },
+   "group_mean": 0.15030077801954003,
+   "n_groups": 5,
+   "n_spots": 29310
+  },
+  ">2": {
+   "per_group": {
+    "Br5292": 0.0957,
+    "Br5595": 0.0577,
+    "Br8100": 0.1295,
+    "brca": -0.1259,
+    "stereo": -0.0683
+   },
+   "group_mean": 0.017726092057470756,
+   "n_groups": 5,
+   "n_spots": 59787
+  }
+ },
+ "scale": {
+  "brca": {
+   "spacing_um": 100.0,
+   "knn6_um": 100.59,
+   "section_mm2": 35.9
+  },
+  "dlpfc": {
+   "spacing_um": 100.0,
+   "knn6_um": 101.04,
+   "section_mm2": 35.61
+  },
+  "merfish": {
+   "spacing_um": 13.13,
+   "knn6_um": 31.9,
+   "section_mm2": 3.19
+  },
+  "stereo": {
+   "spacing_um": 25.0,
+   "knn6_um": 35.36,
+   "section_mm2": 5.93
+  }
+ }
+}
