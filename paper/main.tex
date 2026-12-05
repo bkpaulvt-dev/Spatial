@@ -13,6 +13,7 @@
 \input{../results/paper_macros_v3.tex}
 \input{../results/paper_macros_v3b.tex}
 \input{../results/paper_macros_v3c.tex}
+\input{../results/paper_macros_v5.tex}
 \input{supp_labels.tex}
 \input{supp_labels_v2.tex}
 \setcitestyle{numbers,square}
@@ -98,8 +99,8 @@ equal tuning budget for every training-free method.
 STARmap (mPFC, section BZ5), MERFISH (hypothalamus, Bregma $-0.14$), human breast cancer on 10x Visium and a mouse embryo
 profiled by Stereo-seq (E9.5); numbers give the sections per dataset; colours are the annotation, used only for scoring.
 (\textbf{B}) Each spot or cell carries an expression profile; the training-free baselines use the six-nearest-neighbour graph,
-and other methods build their own graph as documented. The annotated number of domains $K$ is given to every method; the annotation itself is used only for scoring and in the specified
-development and oracle analyses.
+and other methods build their own graph as documented. The annotated number of domains $K$ is given to every method (B); the annotation itself is used only for scoring (E) and in the
+specified development and oracle analyses.
 (\textbf{C}) \nMethodsPub{} published methods and three training-free baselines in three families (family colours are used in
 Figures 1, 2 and 5). (\textbf{D}) Each embedding is clustered with the method's default clustering and with a matched clustering
 (the same 20-start Gaussian mixture for every method); single-start refits and R mclust with different random seeds measure the
@@ -156,8 +157,8 @@ in the benchmark we report its final epoch (label-free) and give the label-selec
 \item \textbf{Statistical and neighbourhood methods.} BANKSY \citep{singhal2024banksy} (official \texttt{pybanksy},
 18 neighbours, $m_{\max}=1$, 20 PCs; $\lambda=0.8$, recommended for domain segmentation, and $\lambda=0.2$, recommended for cell
 typing, included for reference), NichePCA \citep{nichepca2025} (a published training-free method: neighbour aggregation and PCA),
-and the Bayesian models BASS \citep{li2022bass} and BayesSpace \citep{zhao2021bayesspace}, which cluster internally. BayesSpace
-was run on the Visium sections only: its square-lattice mode for other platforms was designed for larger spots and was not used on the Stereo-seq bin50 grid, and STARmap and MERFISH have no lattice.
+and the Bayesian models BASS \citep{li2022bass} and BayesSpace \citep{zhao2021bayesspace}, which cluster internally. In the main benchmark BayesSpace
+was run on the Visium sections only: its square-lattice mode for other platforms was designed for larger spots, and STARmap and MERFISH have no lattice; that mode on the Stereo-seq bin50 grid is reported as a separate sensitivity analysis (Further checks (iv)).
 \item \textbf{Training-free baselines.} \emph{Linear diffusion} is standard neighbourhood smoothing (graph Laplacian
 smoothing): the top 30 PCs are smoothed on the spatial six-nearest-neighbour graph,
 $H^{(t+1)}=(1-\alpha)H^{(t)}+\alpha D^{-1}AH^{(t)}$, $\alpha=0.5$, $T=10$. \emph{AnisoST} uses the same scheme with edge weights
@@ -194,7 +195,14 @@ SEDR; a 3-start scikit-learn Gaussian mixture with tied covariance \citep{pedreg
 HiSTaR and BANKSY (whose own pipelines use R mclust and Leiden, respectively; HiSTaR with R mclust is reported in the reproduction section); Leiden or $k$-means for SpaceFlow, NichePCA, CCST, Spatial-MGCN and DeepST; and the internal model for SpaGCN, BASS and
 BayesSpace. \emph{Matched clustering} (primary analysis): every embedding clustered with the same tied-covariance Gaussian mixture
 (the mclust EEE model) from 20 random starts, keeping the fit with the highest log-likelihood (label-free). SpaGCN, BASS and
-BayesSpace output no embedding and keep their own clustering under both protocols.
+BayesSpace output no embedding and keep their own clustering under both protocols. Every Gaussian mixture in this study (default, matched,
+initialisation and crossed-seed fits) was fitted with scikit-learn 1.9.1 to the embedding as output by the method, without rescaling or a
+further dimension reduction (20 dimensions for GraphST and BANKSY, 28 for DeepST, 30 for the three baselines, NichePCA, STAGATE and CCST, 32
+for SEDR, 40 for HiSTaR, 50 for SpaceFlow and 64 for Spatial-MGCN), with a tied covariance matrix, $10^{-5}$ added to its diagonal
+(covariance regularisation), each start initialised by one $k$-means run with the start's random seed, and EM stopped when the mean
+log-likelihood changed by less than $10^{-3}$ or after 100 iterations. On the seed-0 embeddings of the crossed experiment (\vfGmmNEmb{}
+embeddings), \vfGmmConv{} of \vfGmmNFits{} single-start fits converged before the iteration limit (median \vfGmmMedIter{} iterations,
+maximum \vfGmmMaxIter), as did \vfGmmMatchedConv{} of \vfGmmNEmb{} matched (20-start) fits.
 \emph{Initialisation experiment}: one seed-0 embedding per section and method, refitted 20 times with a single random start
 each (\lotNMethods{} methods and baselines that output an embedding). \emph{R mclust experiment}: R mclust 6.0.1
 (\texttt{Mclust(Z, G = k, modelNames = "EEE")}) on the same embeddings, (i) with its default initialisation under ten R random
@@ -277,7 +285,12 @@ prediction was scored on all annotated bins and with the Cavity bins excluded fr
 \textbf{Further checks.} (i) Spatial-MGCN with three label-free stopping rules applied to one run per section and seed: its default epoch,
 a loss-plateau rule and the final epoch. (ii) The official HiSTaR code (its own environment, pinned commit) on the 12 DLPFC sections with
 three seeds, against our port. (iii) Linear diffusion and DeepST rerun with seed 0 on one Stereo-seq section on the second server, to measure
-the effect of the host. (iv) BayesSpace with its square-lattice platform setting on the Stereo-seq sections.
+the effect of the host. (iv) BayesSpace with its square-lattice platform setting (\texttt{platform = "ST"}, which also sets the package
+default smoothing parameter $\gamma=2$ instead of 3; other settings as on Visium) on the three Stereo-seq sections with three seeds and the
+30 GB cap of the second server, compared with the benchmark methods on the sections it completed (matched clustering where a method outputs
+an embedding, its own clustering otherwise). (v) Spatial-MGCN rerun with seed 0 on the \mgcnLeakN{} sections of the label-selection comparison
+and the breast cancer section, recording the ARI of the $k$-means clustering after each of its \vfMgNEpochs{} epochs (the adapter was not
+changed; its call to the ARI function was logged).
 
 \section{Results}
 
@@ -323,7 +336,11 @@ lobular carcinoma \emph{in situ}, invasive carcinoma, tumour edge or healthy tis
 regions linear diffusion reached \meanLinBrca, and scored against the four classes with $K=4$, every method with an embedding reached a low ARI (\brcaCoarseLo--\brcaCoarseHi; \brcaCoarseNear{} of \brcaCoarseN{} within 0.18--0.21) and the order changed (\brcaCoarseTop{} highest;
 linear diffusion \brcaCoarseLin; Supplementary Table~\STbrca). On the largest Stereo-seq section (18,408 bins) BASS, GraphST,
 NichePCA, Spatial-MGCN and DeepST needed \peakBigMin--\peakBigMax{} GB of RAM (BASS \peakBigBass, NichePCA \peakBigNichepca, GraphST
-\peakBigGraphst, Spatial-MGCN \peakBigMgcn, DeepST \peakBigDeepst{} GB; measured on the larger server with 20 threads, where DeepST and NichePCA used several cores), reaching or exceeding the \memCap{} GB cap of the benchmark machine on the first attempt. GraphST, Spatial-MGCN and DeepST build dense graphs or matrices over all bins; for NichePCA the demand follows from its default workflow, which also has a sparse option that we did not use. Excluding the
+\peakBigGraphst, Spatial-MGCN \peakBigMgcn, DeepST \peakBigDeepst{} GB; measured on the larger server with 20 threads, where DeepST and NichePCA used several cores), reaching or exceeding the \memCap{} GB cap of the benchmark machine on the first attempt. GraphST, Spatial-MGCN and DeepST build dense graphs or matrices over all bins; for NichePCA the demand follows from its default workflow, which also has a sparse option that we did not use. BayesSpace, not run on Stereo-seq in the main benchmark, completed
+\vfBsStSecOk{} of the \vfBsStSecAll{} Stereo-seq sections with its square-lattice setting (on \vfBsStFailSec{}, the largest section, every
+seed exceeded the 30 GB cap); on those two sections its mean ARI was \vfBsStMean{}, rank \vfBsStRank{} of \vfBsStNMeth{} configurations
+(\vfBsStBest{} \vfBsStBestV, linear diffusion \vfBsStLin; seed standard deviation \vfBsStSeedSD; Supplementary Table~\STbsst), so a lattice-based
+Bayesian model was among the most accurate methods on this grid. Excluding the
 MOSTA Cavity bins from scoring (seed-0 reruns of the original methods, \vcCavN{} predictions; SEDR failed on these sections) raised ARI by
 \vcCavMeanChange{} on average and changed the order of methods (Spearman \vcCavRho{} between the two orders; Supplementary Table~\STcavity);
 linear diffusion rose from \vcCavLinAll{} to \vcCavLinNo{} but fell from rank \vcCavRankAll{} to \vcCavRankNo{} of \vcCavNMethods, so its
@@ -492,7 +509,14 @@ Spatial-MGCN's released test scripts (repository commit cf4412d: \texttt{DLPFC\_
 \texttt{HBC\_test.py}, line 123) compute ARI against the annotation at every training epoch and keep the best epoch for reporting. Applying the same selection rule in our runs (seed 0, \mgcnLeakN{} sections),
 this label-selected epoch had a mean ARI of \mgcnOracleDlpfc{} on DLPFC, \mgcnOracleStarmap{} on STARmap and \mgcnOracleMerfish{}
 on MERFISH, against \mgcnFinalDlpfc, \mgcnFinalStarmap{} and \mgcnFinalMerfish{} for the final epoch used in our benchmark, an
-inflation of \mgcnLeakDlpfc{} on DLPFC, the dataset the released scripts target, and \mgcnLeak{} on average over all three datasets (\mgcnLeakStarmap{} on STARmap, where we applied the rule ourselves; Supplementary Table~\STepoch). We did not verify whether the published numbers were obtained with these scripts; we report what the released scripts do, not the
+inflation of \mgcnLeakDlpfc{} on DLPFC, the dataset the released scripts target, and \mgcnLeak{} on average over all three datasets (\mgcnLeakStarmap{} on STARmap, where we applied the rule ourselves; Supplementary Table~\STepoch). Recording ARI after every epoch
+(rerun with the unchanged adapter, which reproduced the stored final-epoch and label-selected ARI on all \vfMgN{} sections; Supplementary
+Table~\STmgcnep{} and Supplementary Figure~\SFmgcn) showed that ARI mostly peaked early and then declined: the selected epoch was epoch 0,
+the embedding of the untrained network, on two of the three STARmap sections (range \vfMgBestEpMinStarmap--\vfMgBestEpMaxStarmap), had a median of
+\vfMgBestEpMerfish{} on MERFISH (\vfMgBestEpMinMerfish--\vfMgBestEpMaxMerfish) and \vfMgBestEpDlpfc{} on DLPFC
+(\vfMgBestEpMinDlpfc--\vfMgBestEpMaxDlpfc) of \vfMgNEpochs{} epochs, and with the $k$-means seed fixed, ARI still varied between
+neighbouring late epochs (standard deviation \vfMgEpSD{} over the last 50 epochs). The maximum over epochs therefore selects mostly early,
+unconverged states and favourable clustering noise. We did not verify whether the published numbers were obtained with these scripts; we report what the released scripts do, not the
 reporting workflow of the original paper. Selecting a run, epoch or seed by
 agreement with the labels is a form of label leakage: on DLPFC it makes the method look competitive with the training-free
 baselines (\mgcnOracleDlpfc{} against \meanLinDlpfc) when its label-free result is not. On the breast cancer section, for which
@@ -692,8 +716,10 @@ Allen MERFISH (Zhuang-ABCA-1) and CCF registration: Allen Brain Cell Atlas
 \texttt{data/CHECKSUMS.sha256}. Code, download scripts with checksums, environment lock files,
 per-run records (host, threads, memory limit, failure reason and retries; Supplementary Table~\STfail), the commits and times of every analysis
 specified before its results, and the commands that regenerate every number, table and figure are described in \texttt{docs/RELEASE.md}; a
-fresh environment built from the lock file reproduced the recorded ARI and regenerated the extension numbers and Figure 6
-(\texttt{results/clean\_env\_check.txt}): \todo{GitHub release URL and Zenodo DOI}.
+fresh environment built from the lock file reproduced the recorded ARI of linear diffusion and PCA exactly and regenerated from the archived
+records the cluster-aware statistics and every number and table file of the manuscript byte for byte (one intermediate file, \texttt{results/mclust\_perturbations\_long.csv}, held the same rows in a different order)
+and Figures 2, 4, 5 and 6 with the same numbers and labels (Figures 5 and 6 pixel-identical; Figures 2 and 4 differ only in glyph
+rendering) (\texttt{results/clean\_env\_check\_v5.txt}): \todo{GitHub release URL and Zenodo DOI}.
 
 \section*{Supplementary data}
 Supplementary Data are available at NAR Online.

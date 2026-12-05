@@ -162,7 +162,7 @@ ax.plot([px, px + 2.8], [py, py + 2.4], color=INK2, lw=0.4, zorder=5)
 T(gx, gy - gr - 2.8, "Expression profiles", 7, INK, ha="center")
 T(gx, gy - gr - 5.8, "6-nearest-neighbour graph", 7, INK, ha="center")
 T(gx, 46.5, "Normalisation and 2000 HVGs", 7, MUTE, ha="center"); T(gx, 43.7, "PCA with 200 or 50 PCs", 7, MUTE, ha="center")
-T(gx, 37.5, "True number of", 7, MUTE, ha="center", style="italic"); T(gx, 34.7, "domains given", 7, MUTE, ha="center", style="italic")
+T(gx, 37.5, "Annotated number of domains", 7, MUTE, ha="center", style="italic"); T(gx, 34.7, "$K$ given to every method", 7, MUTE, ha="center", style="italic")   # V5: known-K condition
 T(gx, 21.0, "Baselines use this graph", 7, MUTE, ha="center", style="italic"); T(gx, 18.2, "other methods build their own", 7, MUTE, ha="center", style="italic")
 
 # ------------------------------------------------------------------ 3 methods (no boxes)
@@ -266,8 +266,9 @@ tissue(Ct, ct, 146.0, 76.0, 12.5, 0.3)
 tissue(Ct, np.where(keep, pm, -1), 160.5, 76.0, 12.5, 0.3)
 T(152.2, 74.2, "Annotation", 7, MUTE, ha="center"); T(166.7, 74.2, "Prediction", 7, MUTE, ha="center")
 T(159.0, 82.2, "vs", 7, INK2, ha="center")
+T(159.0, 71.0, "labels used only for scoring", 6.5, MUTE, ha="center", style="italic")   # V5
 for j, (t1, t2) in enumerate((("Agreement", "ARI, NMI and AMI"), ("Domain and spatial quality", "macro-F1, CHAOS, PAS"), ("Cost", "run time and memory"))):
-    T(145.0, 68.2 - j * 6.3, t1, 7, INK); T(145.0, 65.4 - j * 6.3, t2, 7, MUTE)
+    T(145.0, 67.0 - j * 6.1, t1, 7, INK); T(145.0, 64.2 - j * 6.1, t2, 7, MUTE)
 tx, ty = 159.5, 44.5
 T(tx, 47.6, "Bootstrap over 7 groups", 7, INK, ha="center"); T(tx, 44.8, "(donors and datasets)", 7, INK, ha="center")
 ax.add_patch(Circle((tx, ty - 3.2), 0.9, fc=INK2, zorder=3))

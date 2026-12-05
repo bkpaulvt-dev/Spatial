@@ -1,0 +1,46 @@
+clean-environment check V5, 2026-12-03 00:03:36, venv /mnt/disk/bikashkumar/SpatialBench/envs/clean_check rebuilt from the lock by scripts/clean_env_check.sh (Python 3.13.16)
+--- part 1 (scripts/clean_env_check.sh):
+clean-environment check, 2026-12-02 23:34:03, venv /mnt/disk/bikashkumar/SpatialBench/envs/clean_check (python Python 3.13.16)
+linear_diffusion: clean env ARI 0.588019, recorded 0.588019, difference +0.00e+00 MATCH
+pca_gmm: clean env ARI 0.487628, recorded 0.487628, difference +0.00e+00 MATCH
+paper_review_numbers.py ran
+results/paper_macros_review.tex identical
+results/supp/v2_extra.tex identical
+results/supp/v2_allen.tex identical
+Figure 6 regenerated in the clean environment
+--- part 2: regeneration from archived records
+ran: scripts/stats_cluster_aware.py
+ran: scripts/stats_cluster_aware.py
+ran: scripts/stats_cluster_aware.py
+ran: scripts/stats_cluster_aware.py
+ran: scripts/paper_numbers.py
+ran: scripts/paper_v2.py
+ran: scripts/coverage_matrix.py
+ran: scripts/paper_review_numbers.py
+ran: scripts/v3_paired_effects.py
+ran: scripts/v3_small_tables.py
+ran: scripts/v3_part2_numbers.py
+ran: scripts/make_figures_nar.py accuracy robustness
+ran: scripts/make_figures_nar.py protocol
+--- part 3: comparison with the committed files
+docs/figures/nar_fig2_accuracy.pdf: rendered pages DIFFERENT (2.2363% of pixels) (PDF bytes differ only if metadata differs)
+docs/figures/nar_fig2_accuracy.png: DIFFERS (text)
+ docs/figures/nar_fig2_accuracy.png | Bin 946236 -> 863970 bytes
+docs/figures/nar_fig3_robustness.pdf: rendered pages DIFFERENT (4.4739% of pixels) (PDF bytes differ only if metadata differs)
+docs/figures/nar_fig3_robustness.png: DIFFERS (text)
+ docs/figures/nar_fig3_robustness.png | Bin 1224786 -> 1089135 bytes
+docs/figures/nar_fig4_protocol_v3.pdf: rendered pages identical (PDF bytes differ only if metadata differs)
+docs/figures/nar_fig6_simulation.pdf: rendered pages identical (PDF bytes differ only if metadata differs)
+docs/figures/v2_fig1_lottery.png: DIFFERS (text)
+ docs/figures/v2_fig1_lottery.png | Bin 346026 -> 332397 bytes
+docs/figures/v2_fig2_mclust.png: DIFFERS (text)
+ docs/figures/v2_fig2_mclust.png | Bin 171581 -> 163055 bytes
+docs/figures/v2_fig3_matched.png: DIFFERS (text)
+ docs/figures/v2_fig3_matched.png | Bin 259516 -> 237988 bytes
+docs/figures/v2_fig4_lottery_methods.png: DIFFERS (text)
+ docs/figures/v2_fig4_lottery_methods.png | Bin 116486 -> 104033 bytes
+results/clean_env_check.txt: DIFFERS (text)
+ results/clean_env_check.txt | 2 +-
+results/mclust_perturbations_long.csv: DIFFERS (text)
+ results/mclust_perturbations_long.csv | 10560 ++++++++++++++++----------------
+summary: 2 figure(s) regenerated pixel-identical with new PDF metadata; 10 file(s) different (copies in results/clean_env_v5_diffs); every other tracked file under results/ and docs/figures/ unchanged (198 tracked files)

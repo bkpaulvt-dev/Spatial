@@ -1,0 +1,24 @@
+{
+ "n_embeddings": 63,
+ "n_single_fits": 1260,
+ "single_converged": 1260,
+ "single_median_iter": 17.0,
+ "single_max_iter": 53,
+ "matched_converged": 63,
+ "not_converged_by_method": {},
+ "dim_by_method": {
+  "anisost": 30,
+  "banksy_l0.8": 20,
+  "graphst": 20,
+  "histar": 40,
+  "linear_diffusion": 30,
+  "nichepca": 30,
+  "pca_gmm": 30,
+  "spaceflow": 50,
+  "stagate": 30
+ },
+ "scale_sd_range": [
+  0.10398526886408246,
+  5.702320658677623
+ ]
+}

@@ -219,7 +219,7 @@ realtab(out["B"], "supp/v2_allen.tex")
 with open(P("supp/v2_sdm.tex"), "w") as fh:
     fh.write("\\begin{tabular}{lrr}\\toprule\nMethod & osmFISH (1 section) & BaristaSeq (3 slices) \\\\\\midrule\n")
     o, b = out["C"]["osmfish"], out["C"]["baristaseq"]
-    for m in sorted(set(o) | set(b), key=lambda m: -((b.get(m) or {}).get("mean") or -1)):
+    for m in sorted(set(o) | set(b), key=lambda m: (-((b.get(m) or {}).get("mean") or -1), NM.get(m, m))):   # name breaks ties (set order varies with PYTHONHASHSEED)
         fh.write(f"{NM.get(m, m)} & {fx((o.get(m) or {}).get('mean'))} & {fx((b.get(m) or {}).get('mean'))} \\\\\n")
     fh.write("\\bottomrule\\end{tabular}\n")
 print("supplementary tables written")

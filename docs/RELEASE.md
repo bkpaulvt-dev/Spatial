@@ -1,4 +1,4 @@
-# Release for reviewers (manuscript V3 = "SP-Ben-Main_v1")
+# Release for reviewers (manuscript V5 = "SP-Ben-Main_v2"; V4 = "SP-Ben-Main_v1")
 
 Everything needed to check or regenerate the results of the manuscript. Repository: github.com/bkpaulvt-dev/Spatial, branch `new-datasets`;
 the release tag and Zenodo DOI are created by the authors at submission (placeholders in the manuscript until then).
@@ -17,14 +17,29 @@ the release tag and Zenodo DOI are created by the authors at submission (placeho
   `environment/R-sessionInfo.txt`.
 - Clean-environment check: `scripts/clean_env_check.sh` builds a fresh virtual environment from the lock file, runs linear diffusion and
   PCA on DLPFC 151673 and compares with the recorded ARI, and regenerates the V2 numbers and Figure 6 from the archived outputs; result:
-  `results/clean_env_check.txt` (2026-11-28: ARI identical, 0 difference, for both methods; V2 numbers and tables byte-identical; Figure 6
-  regenerated). One pinned package, `louvain` 0.8.2 (used only by SpaGCN), did not build from source in the fresh environment.
+  `results/clean_env_check.txt` (2026-11-28: ARI identical, 0 difference, for both methods; Figure 6 regenerated; of the three V2 tables,
+  two were byte-identical and `v2_sdm.tex` listed two rows with missing values (PRECAST, SEDR) in the other order, because their order came
+  from a Python set; the order is now fixed by name, V5). One pinned package, `louvain` 0.8.2 (used only by SpaGCN), did not build from
+  source in the fresh environment.
+- Extended check (V5): `scripts/clean_env_check_v5.sh` rebuilds the environment, runs the check above, then regenerates in it the
+  cluster-aware statistics, every number file of the manuscript and Figures 2, 4 and 5 from the archived records and compares every tracked
+  output with the committed version (text byte for byte, figures pixel by pixel at 150 dpi); result: `results/clean_env_check_v5.txt`
+  (2026-12-02/05: ARI identical; all statistics, number and table files byte-identical except `results/mclust_perturbations_long.csv`, same
+  rows in another order; Figures 5 and 6 pixel-identical; Figures 2 and 4 with identical text and numbers (pdftotext) and the same fonts,
+  2-4% of pixels differing in glyph rendering; the PNG copies of the figures, including Supplementary Figure S1, are cropped to the text
+  (bbox tight) and came out 1-6 pixels different in size, so they were not compared pixel by pixel. The regenerated copies of every differing
+  file are in `results/clean_env_v5_diffs/` on the server; the committed files were kept).
+- Figure 1 needs the cached sections and two embeddings (`results/cache`, `results/runs`, `results/emb`), large intermediates kept on the first
+  machine. In V5 it was regenerated on the second server from inputs rebuilt there (annotation and coordinates from `spatialbench.data`, the
+  seed-0 linear diffusion and HiSTaR embeddings from the crossed-seed runs, stored as float32): apart from the edited labels it matches the
+  V4 figure except for a small shift of the 20 single-start dots in panel D (worst and best ARI unchanged, 0.23 and 0.67).
 
 ## Runs
 - One JSON record per job with method, dataset, section, seed, host, threads, peak memory, run time, outcome and method version:
   `results/benchmark_runs*.jsonl` (first machine and big-memory reruns), `results/newdata_runs_deepmed2.jsonl`,
   `results/review_runs_deepmed2.jsonl`, `results/review_runs_d3d4_deepmed2.jsonl`, `results/cs_runs_deepmed2.jsonl`,
   `results/cavity_runs_deepmed2.jsonl`. Per-job predictions: `results/*_runs/<id>.npz`.
+  Spatial-MGCN per-epoch ARI (V5): `results/mgcn_epochs/<dataset>__<section>.json`.
 - Failures (host, threads, memory cap, peak memory, reason, attempts): `results/v3_failures.csv` (`scripts/v3_failure_table.py`).
   Retry rule: a job killed below 80% of the 30 GB cap is an infrastructure kill and is retried with unchanged settings; a job at the cap
   or the 24 h limit is final.
@@ -51,5 +66,10 @@ python scripts/cs_analysis.py              # V3: crossed seeds (after review_sta
 python scripts/v3_cavity.py                # V3: Cavity sensitivity (after review_stage_cavity.sh)
 python scripts/v3_boundary_size.py         # V3: boundary distance and domain prevalence on real tissue
 python scripts/v3_failure_table.py         # failure table
+python scripts/v3_part2_numbers.py         # V3: macros for boundary/size, crossed seeds, Cavity (Tables S29-S31)
+python scripts/mgcn_epoch_trace.py <ds> <section>   # V5: Spatial-MGCN per-epoch ARI (unchanged adapter), results/mgcn_epochs/
+python scripts/v5_gmm_convergence.py       # V5: convergence of the Gaussian-mixture fits
+python scripts/v5_numbers.py               # V5: BayesSpace square-lattice (Table S35), Spatial-MGCN epochs (Table S36, Figure S5), macros
+bash scripts/clean_env_check_v5.sh         # V5: clean-environment regeneration check
 cd paper && tectonic main.tex && tectonic supplementary.tex
 ```
