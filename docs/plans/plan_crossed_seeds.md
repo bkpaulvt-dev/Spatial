@@ -1,4 +1,4 @@
-# Pre-registration: crossed training-seed x clustering-seed experiment (revision item 2)
+# Analysis plan: crossed training-seed x clustering-seed experiment (revision item 2)
 
 Written and committed on 2026-11-28, **before any run of this experiment** (revision plan `SP-Ben_V1_Revision_Plan.md`, section 2).
 Code: `scripts/review_stage_cs.sh` (embeddings), `scripts/cs_analysis.py` (clustering and analysis), committed with this file.

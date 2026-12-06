@@ -59,7 +59,7 @@ development/test split (no tuning on any new section). Add downloaders with SHA-
   run times and energy are NOT compared; accuracy and peak memory are. Keep one result file per host and merge with a small idempotent
   script, as `merge_bigmem.py` does.
 - A job that exceeds the memory cap or 24 h is recorded as such (status error, reason) and the queue goes on. Settings are never changed.
-- Before any simulation result exists, write and commit `docs/PREREGISTERED_SIM.md`: hypothesis ("the advantage of smoothing over PCA
+- Before any simulation result exists, write and commit `docs/plans/plan_simulation.md`: hypothesis ("the advantage of smoothing over PCA
   shrinks as domains become smaller or more interleaved"), the domain-size grid, replicates, the metric (ARI of linear diffusion minus ARI of
   PCA per size, with a 95% bootstrap interval over replicates) and what would count as support or contradiction.
 - New analysis scripts only (no edits to existing ones): `scripts/newdata_stats.py` writes `results/newdata_stats_extended*.json` using the

@@ -1,4 +1,4 @@
-# Pre-registration: simulation of domain size (new-datasets extension)
+# Analysis plan: simulation of domain size (new-datasets extension)
 
 Written and committed **before any simulated tissue or simulation result exists** (2026-11-04). It fixes the design, the primary
 analysis and the decision rules. Anything done differently later is reported as a deviation, never silently.

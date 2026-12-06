@@ -1,4 +1,4 @@
-"""R5 analysis (docs/PREREGISTERED_TUNING.md, analyses P1-P3 and S1). Committed before any tuned-arm result.
+"""R5 analysis (docs/plans/plan_equal_tuning.md, analyses P1-P3 and S1). Committed before any tuned-arm result.
 
 Unit: per section, the mean ARI over seeds 0-2 (method's own clustering, metrics.ARI). Clusters as in scripts/stats_cluster_aware.py:
 DLPFC donors, and one cluster each for STARmap, MERFISH, breast cancer and Stereo-seq. Hierarchical bootstrap (clusters, then sections within a

@@ -1,6 +1,6 @@
 # Runbook: new-datasets extension on DeepMed2 (what to run, what is left)
 
-For the owner or a Claude Code session on DeepMed2. Same rules as `docs/NEWDATA_COMMAND.md` and `docs/DEEPMED2_RUNBOOK.md`: only the project
+For the owner or a Claude Code session on DeepMed2. Same rules as `docs/plans/plan_added_data_and_methods.md` and `docs/DEEPMED2_RUNBOOK.md`: only the project
 environment (`/mnt/disk/bikashkumar/SpatialBench/env`, R packages in `Rlib`), no sudo, never write tokens, at most 2 heavy jobs, stop processes
 by PID or process group (never `pkill -f`), do not change method code, do not edit the paper or existing results, no pull requests.
 
@@ -17,7 +17,7 @@ Logs: `newdata_pipeline.log`, `newdata_queue.log`, `newdata_sim.log`, `newdata_s
 
 ## What the pipeline does (`scripts/newdata_pipeline.sh`)
 1. Preflight (project python only; `tests/test_dataset_groups.py` must pass). 2. Generates the 45 simulated tissues (`scripts/simulate_domains.py`; design in
-`docs/PREREGISTERED_SIM.md`). 3. Three tiers, each after >= 64 GB RAM is available: the cheapest 5 methods, then 9, then all 17 (`scripts/newdata_queue.py`,
+`docs/plans/plan_simulation.md`). 3. Three tiers, each after >= 64 GB RAM is available: the cheapest 5 methods, then 9, then all 17 (`scripts/newdata_queue.py`,
 24 h and 30 GB per job, out-of-memory and timeouts recorded and not retried, other errors retried up to 3 times with unchanged settings).
 4. After each tier: `scripts/newdata_stats.py` (pre-registered primary analysis; writes `results/newdata_sim_*`, `docs/figures/newdata_sim_ari.png`), a local commit of the
 small result files on branch `new-datasets`, and a push of that branch only (no force; skipped silently if credentials are missing).

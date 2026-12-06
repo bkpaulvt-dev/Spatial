@@ -13,7 +13,7 @@ Source: `SP-Ben_V1_Revision_Plan.md` (four AI reviews, major revision, mean 6.75
   18 test sections, same seeds; note that test sections share studies with development sections.
 
 ## Item 2: crossed-seed experiment
-Frozen in `docs/PREREGISTERED_CROSSED_SEED.md` (commit 964eb10, before any run). Known-K: Figure 1/Methods state that K is supplied;
+Frozen in `docs/plans/plan_crossed_seeds.md` (commit 964eb10, before any run). Known-K: Figure 1/Methods state that K is supplied;
 BIC sweep described as a sensitivity centred on the annotated K (329/336 at the upper endpoint; diffusion third); claims scoped to known K.
 
 ## Item 3: biological interpretation

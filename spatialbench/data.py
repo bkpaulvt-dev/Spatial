@@ -12,7 +12,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 VISIUM = {"dlpfc", "brca"}                        # 10x Visium: hexagonal spot lattice, array_row/array_col
 WHOLE_TRANSCRIPTOME = VISIUM | {"stereo"}         # spot/bin-level, whole transcriptome (HVG selection as DLPFC);
                                                   # the others (STARmap, MERFISH) are single-cell targeted panels
-# Simulated tissues of the new-datasets extension (scripts/simulate_domains.py; docs/PREREGISTERED_SIM.md): whole-transcriptome-like
+# Simulated tissues of the new-datasets extension (scripts/simulate_domains.py; docs/plans/plan_simulation.md): whole-transcriptome-like
 # counts on a square lattice, so they join WHOLE_TRANSCRIPTOME but not VISIUM (BayesSpace is not run on them).
 SIM = {"sim_bands", "sim_blocks"}
 WHOLE_TRANSCRIPTOME = WHOLE_TRANSCRIPTOME | SIM

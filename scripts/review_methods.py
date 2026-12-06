@@ -126,7 +126,7 @@ def bass_multisample(a, k, seed, ds):
     return {"labels": np.asarray(c["labels"][sec]), "emb": None, "extra": {"group_size": len(group), "R": c["R"], "joint_fit_wall_s": c["joint_fit_wall_s"]}}
 
 
-# ---- A9: Spatial-MGCN with pre-registered label-free stopping rules (docs/PREREGISTERED_A9.md); model, graphs, loss and preprocessing = new_methods.spatial_mgcn ----
+# ---- A9: Spatial-MGCN with pre-registered label-free stopping rules (docs/plans/plan_mgcn_stopping_rules.md); model, graphs, loss and preprocessing = new_methods.spatial_mgcn ----
 def spatial_mgcn_a9(a, k, seed, ds):
     import importlib, io, contextlib, scanpy as sc, scipy.sparse as sp, torch
     from sklearn.cluster import KMeans
@@ -238,12 +238,12 @@ def version_of(method):
         return f"{pkg} (version unknown)"
     v = {"drsc": lambda: "DR.SC " + rpkg("DR.SC"), "novae": lambda: freeze("novae", "novae") + "; zero-shot pretrained weights MICS-Lab/novae-human-0 (human) / novae-mouse-0 (mouse)", "novae_zs": lambda: freeze("novae", "novae") + "; zero-shot pretrained weights from Hugging Face (prism-oncology/novae-human-0 or novae-mouse-0)", "spatialpca": lambda: "SpatialPCA " + rpkg("SpatialPCA"), "precast": lambda: "PRECAST " + rpkg("PRECAST"), "bayesspace": lambda: "BayesSpace " + rpkg("BayesSpace"), "bayesspace_st": lambda: "BayesSpace " + rpkg("BayesSpace") + "; gamma = platform default (2 for ST), differs from the Visium value 3", "bass_multisample": lambda: "BASS " + rpkg("BASS"),
          "cellcharter": lambda: freeze("m2", "cellcharter") + "; " + freeze("m2", "scvi-tools"), "mender": lambda: freeze("mender", "SOMENDER"),
-         "histar_official": lambda: "official HiSTaR code, pinned commit 0039a3b", "spatial_mgcn_a9": lambda: "Spatial-MGCN repository commit cf4412d; rules F=epoch 200, P=loss plateau, L=epoch 400 (docs/PREREGISTERED_A9.md)"}.get(method, lambda: "")
+         "histar_official": lambda: "official HiSTaR code, pinned commit 0039a3b", "spatial_mgcn_a9": lambda: "Spatial-MGCN repository commit cf4412d; rules F=epoch 200, P=loss plateau, L=epoch 400 (docs/plans/plan_mgcn_stopping_rules.md)"}.get(method, lambda: "")
     _VER[method] = v()
     return _VER[method]
 
 
-# R5 equal-tuning arm (docs/PREREGISTERED_TUNING.md): new method names only (r5__<method>__c<j>, r5__<method>__tuned); existing adapters unchanged.
+# R5 equal-tuning arm (docs/plans/plan_equal_tuning.md): new method names only (r5__<method>__c<j>, r5__<method>__tuned); existing adapters unchanged.
 import sys as _sys
 _sys.path.insert(0, HERE)
 import r5_tuning as _r5  # noqa: E402

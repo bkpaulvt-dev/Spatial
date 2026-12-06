@@ -1,4 +1,4 @@
-"""Resumable queue for the new-datasets extension (docs/NEWDATA_COMMAND.md section 3; docs/PREREGISTERED_SIM.md).
+"""Resumable queue for the new-datasets extension (docs/plans/plan_added_data_and_methods.md section 3; docs/plans/plan_simulation.md).
 
 Reuses the standardised runner of bench_queue.py (run() -> bench_run.py under resource measurement) without touching it, but
 reads configs/datasets_newdata.yaml (the original registry must not change) and writes only new files:
@@ -30,9 +30,9 @@ from spatialbench.data import VISIUM  # noqa: E402
 HOST = socket.gethostname().lower()
 BASE = os.environ.get("BASE", "/mnt/disk/bikashkumar/SpatialBench")
 HOLD = os.path.join(BASE, "newdata_hold")      # while this file exists the queue waits before starting (lets the real-data phase go first)
-# Amendment of docs/PREREGISTERED_SIM.md (2026-11-04, based only on cost): the 8 tier-3 (deep) methods run a REDUCED design on the
+# Amendment of docs/plans/plan_simulation.md (2026-11-04, based only on cost): the 8 tier-3 (deep) methods run a REDUCED design on the
 # simulation: seed 0, replicate 0 of every setting (9 tissues per method). Tiers 1 and 2 keep the full design (45 tissues x 3 seeds).
-# Amendment 2 of docs/PREREGISTERED_SIM.md (2026-11-04, cost only): this queue uses ONE heavy slot (worker cap from $BASE/newdata_workers, default 1; the review stages use the
+# Amendment 2 of docs/plans/plan_simulation.md (2026-11-04, cost only): this queue uses ONE heavy slot (worker cap from $BASE/newdata_workers, default 1; the review stages use the
 # other slot), and the sim_ tier-3 methods wait until the review runner has finished (PIPELINE_DONE or STOP in review_status.txt).
 REVIEW_STATUS = os.path.join(BASE, "review_status.txt")
 def worker_cap(w):

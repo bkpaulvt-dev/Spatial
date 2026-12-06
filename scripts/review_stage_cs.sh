@@ -1,5 +1,5 @@
 #!/bin/bash
-# Crossed training-seed x clustering-seed experiment (docs/PREREGISTERED_CROSSED_SEED.md): 7 sections x 9 methods x 5 training seeds,
+# Crossed training-seed x clustering-seed experiment (docs/plans/plan_crossed_seeds.md): 7 sections x 9 methods x 5 training seeds,
 # embedding of every seed saved (REVIEW_SAVE_EMB_ALL=1), then scripts/cs_analysis.py (20 GMM + 20 k-means single starts per embedding).
 set -e
 source "$(dirname "$0")/review_stage_common.sh"

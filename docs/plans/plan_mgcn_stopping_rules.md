@@ -1,4 +1,4 @@
-# Pre-registration A9: Spatial-MGCN with label-free stopping rules (written 2026-11-04, before any A9 result exists)
+# Analysis plan: Spatial-MGCN with label-free stopping rules (written 2026-11-04, before any A9 result exists)
 
 **Question.** The paper's Spatial-MGCN result uses the epoch of the authors' schedule without label selection; the authors' script instead keeps the epoch with the best ARI against the
 annotation (label use). How much does the choice of stopping epoch matter when no label is used? (Runbook `docs/DEEPMED2_NEXT.md`, R3 / A9; no contact with the authors.)

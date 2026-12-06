@@ -95,7 +95,7 @@ if E:
     for ax, ds in zip(np.atleast_1d(axs), dsn):
         for e in groups[ds]:
             a = np.array(e["epoch_ari"]); ax.plot(a, color="#7a8794", lw=0.6, alpha=0.8)
-            ax.plot(np.argmax(a), a.max(), "o", ms=2.6, color="#c0392b"); ax.plot(len(a) - 1, a[-1], "o", ms=2.6, mfc="white", mec="#222222", mew=0.6)
+            ax.plot(np.argmax(a), a.max(), "o", ms=2.6, color="#8E0152"); ax.plot(len(a) - 1, a[-1], "o", ms=2.6, mfc="white", mec="#222222", mew=0.6)
         ax.set_title({"dlpfc": "DLPFC", "starmap": "STARmap", "merfish": "MERFISH", "brca": "Breast cancer"}[ds] + f" ({len(groups[ds])})", fontsize=7.5)
         ax.set_xlabel("Training epoch"); ax.set_xticks([0, 100, 200])
     np.atleast_1d(axs)[0].set_ylabel("ARI (k-means, shared seed)")

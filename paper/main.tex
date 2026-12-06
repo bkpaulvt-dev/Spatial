@@ -1,10 +1,9 @@
-% Manuscript for Nucleic Acids Research (OUP authoring template).
-% Every number is produced by scripts (scripts/paper_v2.py, scripts/stats_cluster_aware.py) as macros in
-% results/paper_macros.tex; hand-typed numbers are checked by scripts/check_paper_numbers.py.
+\PassOptionsToPackage{numbers,round,sort&compress}{natbib}
 \documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-template}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{xurl}
+\usepackage{tikz}
 \graphicspath{{../docs/figures/}}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\figref}[1]{Figure~\ref{#1}}
@@ -15,20 +14,19 @@
 \input{../results/paper_macros_v3c.tex}
 \input{../results/paper_macros_v5.tex}
 \input{../results/paper_macros_v6.tex}
-\input{supp_labels.tex}
-\input{supp_labels_v2.tex}
-\setcitestyle{numbers,square}
+\input{../results/paper_macros_v7.tex}
+\input{supp_labels_v7.tex}
+\setcitestyle{numbers,round,sort&compress,citesep={,}}
 
 \journaltitle{Nucleic Acids Research}
-\DOI{DOI HERE}
+\DOI{}
 \copyrightyear{2026}
 \pubyear{2026}
-\access{Advance Access Publication Date: Day Month Year}
+\access{}
 \appnotes{Computational Biology}
-\firstpage{1}
 
-\title[Benchmarking spatial domain identification methods]{Benchmarking the accuracy, robustness and
-reproducibility of spatial domain identification methods}
+\title[The clustering step in spatial domain benchmarks]{The clustering step shapes the accuracy and ranking of spatial domain
+identification methods}
 
 \author[1,$\ast$]{\todo{First Author}}
 \author[1]{\todo{Second Author}}
@@ -36,22 +34,17 @@ reproducibility of spatial domain identification methods}
 \address[1]{\orgdiv{\todo{Department}}, \orgname{\todo{University}}, \orgaddress{\country{\todo{Country}}}}
 \corresp[$\ast$]{Corresponding author. \href{mailto:email@example.org}{\todo{email}}}
 
-\received{Date}{0}{Year}
-\revised{Date}{0}{Year}
-\accepted{Date}{0}{Year}
-
-\abstract{Spatial domain identification methods are usually compared by small differences in adjusted Rand index (ARI), mostly on one
-tissue and one run. We benchmarked \nMethodsPub{} published methods and three training-free baselines on \nSections{} sections of brain,
-breast cancer and mouse embryo from four technologies, separating each learned embedding from its clustering step. Across \lotN{} fixed
-embeddings, the mean ARI range over 20 single-start Gaussian mixture fits was \lotMean, and the largest range was \lotMax. \vcAbstract{} R mclust's
-default fit depended on its random seed. Linear diffusion, a training-free smoothing baseline, performed well on several brain datasets. In the
-exploratory overall comparison, \nRobBetter{} of \nRobTot{} unadjusted intervals and \nRobBetterBonf{} after Bonferroni adjustment favoured
-diffusion, none met a $\pm$\statMargin{} ARI equivalence criterion, and without the DLPFC sections \vtNBetterN{} favoured it and \vtNWorseN{}
-favoured the comparator. On three held-out whole-brain MERFISH sections from one mouse it ranked \rvAllenRankLin{} of \rvAllenNRanked{} methods,
-and in a simulation its advantage over PCA fell as layered bands narrowed. Equal tuning of five training-free methods left their order unchanged.
-The official HiSTaR code did not reproduce its published median (\vsHistarOffMed{} against 0.65), and one method's released test scripts select
-the epoch with the labels. We recommend reporting the clustering protocol and its variance, never selecting runs with labels, and testing
-baselines on several tissues.}
+\abstract{Spatial domain identification methods are usually ranked by small differences in adjusted Rand index (ARI), often on one
+brain dataset. Earlier benchmarks showed that rankings change with dataset, seed and clustering algorithm. How much comes from the
+clustering step alone, with the embedding held fixed, has not been measured. We ran 19 published methods and three training-free
+baselines on \nSections{} annotated sections from four technologies and three whole-brain MERFISH sections, and reclustered each fixed
+embedding. On \lotN{} embeddings, the ARI range over 20 single-start fits of one Gaussian mixture was \lotMean{} on average (up to
+\lotMax). For four learned methods, the standard deviation over clustering starts was \vcWLearned, against \vcBLearned{} between training
+seeds. Changing only the random seed of R mclust changed ARI by \mcsSeedMeanBig{} on average, and $k$-means ordered the methods
+differently on three of five datasets. A neighbourhood-smoothing baseline had the highest mean ARI on DLPFC sections, but without
+them BASS was ahead, and on the whole-brain sections four methods had higher means. One method's released scripts select the reported
+epoch with the labels. We recommend reporting the clustering protocol and its variance, checking rankings with a second clusterer and
+never selecting runs with labels.}
 
 \keywords{spatial transcriptomics, spatial domains, clustering, reproducibility, benchmarking}
 
@@ -71,27 +64,35 @@ autoencoders such as HiSTaR \citep{yu2025histar}.
 
 Most of these methods are evaluated on the twelve manually annotated human dorsolateral prefrontal
 cortex (DLPFC) sections \citep{maynard2021dlpfc} and report median adjusted Rand index (ARI) \citep{hubert1985ari}
-improvements of a few hundredths over previous methods \citep{dong2022stagate,long2023graphst,yu2025histar}. Several
+improvements of a few hundredths over previous methods \citep{dong2022stagate,long2023graphst,yu2025histar}. Several methods
 (for example GraphST, STAGATE and SEDR) share the same last step: the learned embedding is clustered once with the
 EEE Gaussian mixture of the R package mclust \citep{scrucca2016mclust}. Benchmarks have found that rankings depend strongly
-on the dataset \citep{yuan2024benchmark,nar2025bench}, that deep methods vary with the random seed \citep{hu2024gbbench}, that
-replacing each method's clustering algorithm changes results \citep{nar2025bench}, and that preprocessing and clustering
-choices often matter more than architectural novelty \citep{explanatory2026}. Simple training-free pipelines can also be
-competitive \citep{nichepca2025,do2026graphbg}. These studies vary the clustering algorithm or report overall sensitivity to the seed; what they do not measure directly is how much of
-the variation comes from the random start of the clustering step itself when the embedding is held fixed, and how this compares with the
-variation between training seeds.
+on the dataset \citep{yuan2024benchmark,nar2025bench,nnadi2026multiperspective}, that deep methods vary with the random seed
+\citep{hu2024gbbench}, and that preprocessing and clustering choices often matter more than architectural novelty
+\citep{explanatory2026}; an expert-guided consensus of many methods has been proposed instead of a single ranking
+\citep{sun2026saccelerator}. Simple and fast pipelines can also be competitive, including neighbour averaging followed by PCA
+(NichePCA) and graph filtering with a Bayesian mixture (GraphBG) \citep{nichepca2025,do2026graphbg}. Kang et al. replaced the
+clustering algorithm on fixed embeddings of graph methods \citep{nar2025bench}, and InSTability mapped where repeated runs disagree
+\citep{wu2026instability}. What has not been measured across methods is how much ARI changes when only the initialisation or the
+random seed of the same clustering step changes, with the embedding held fixed, and how this compares with the variation between
+training seeds.
 
-We benchmark \nMethodsPub{} published methods and three training-free baselines along three axes. \emph{Accuracy}: how do the
-methods compare across four technologies and three tissue types when their embeddings are clustered in the same way, and how does this change with
-each method's own clustering? \emph{Robustness}: on a \emph{fixed} embedding, how much does ARI change with the random
-initialisation of the mixture model and with the random seed of R mclust, and does selecting fits by likelihood help?
-\emph{Reproducibility}: do published results reproduce with the released code (here HiSTaR's DLPFC results), and does
-released code select models using the labels? The study design is summarised in \figref{fig:overview}. We find that a
-standard neighbourhood-smoothing baseline is among the most accurate methods on brain tissue but not on the other tissues, that the clustering step varies more than
-most differences between methods, and that released code can use the labels for model selection. Because the
-reference baseline was chosen after the first results were seen, we then tested the main finding in four ways that were fixed before
-their results existed: six further methods, held-out whole-brain MERFISH sections, a simulation that varies domain size, and an
-equal tuning budget for every training-free method.
+Compared with earlier benchmarks \citep{yuan2024benchmark,hu2024gbbench,nar2025bench,explanatory2026,sun2026saccelerator}, this study
+adds four things: single-start refits of one mixture model on fixed embeddings of 14 methods, the effect of the R mclust random seed on
+ARI, the link between fit likelihood and ARI in each dataset, and a screen of released code for label use.
+
+We benchmark \nMethodsPub{} published methods and three training-free baselines along three axes. \emph{Robustness of the clustering
+step}: on a \emph{fixed} embedding, how much does ARI change with the random initialisation of the mixture model, with the random seed
+of R mclust and with the clustering algorithm, and does selecting fits by likelihood help? \emph{Accuracy}: how do the methods compare
+across four technologies when their embeddings are clustered in the same way, and how does this change with each method's own
+clustering? \emph{Reproducibility}: do published results reproduce with the released code (here HiSTaR's DLPFC results), and does
+released code select models using the labels? The study design is summarised in \figref{fig:overview}. We find that the random start
+and random seed of the clustering step change ARI on a fixed embedding more than most differences between methods, and that the choice
+of clustering algorithm can reorder methods. A neighbourhood-smoothing baseline had the highest mean ARI on the DLPFC sections. It was
+not ahead on the other datasets, on whole-brain MERFISH sections with atlas labels, or on small simulated domains. We also find that
+released code of one method selects its reported epoch with the labels. Because the baseline was chosen after the first results were
+seen, we planned four further tests before running them: six added methods, whole-brain MERFISH sections, a simulation of domain size,
+and an equal tuning budget for the training-free methods.
 
 \begin{figure*}[t]
 \centering
@@ -100,640 +101,729 @@ equal tuning budget for every training-free method.
 STARmap (mPFC, section BZ5), MERFISH (hypothalamus, Bregma $-0.14$), human breast cancer on 10x Visium and a mouse embryo
 profiled by Stereo-seq (E9.5); numbers give the sections per dataset; colours are the annotation, used only for scoring.
 (\textbf{B}) Each spot or cell carries an expression profile; the training-free baselines use the six-nearest-neighbour graph,
-and other methods build their own graph as documented. The annotated number of domains $K$ is given to every method (B); the annotation itself is used only for scoring (E) and in the
-specified development and oracle analyses.
-(\textbf{C}) \nMethodsPub{} published methods and three training-free baselines in three families (family colours are used in
-Figures 1, 2 and 5). (\textbf{D}) Each embedding is clustered with the method's default clustering and with a matched clustering
-(the same 20-start Gaussian mixture for every method); single-start refits and R mclust with different random seeds measure the
-variance of the clustering step. Below: one fixed HiSTaR embedding of DLPFC section 151669 refitted from 20 random starts
-(ARI of each start) and the domains of the worst and best start. (\textbf{E}) Predicted domains are compared with the annotation
-using agreement, per-domain, spatial and cost metrics, summarised with a bootstrap over donors and datasets. Icons: Bioicons (CC0)
-and Servier Medical Art (CC BY 3.0).}
+and other methods build their own graph as documented. The annotated number of domains $K$ is given to every method (B); the
+annotation itself is used only for scoring (E), for choosing the baseline settings on the development sections and for the
+label-selected Spatial-MGCN epoch that we report as a contrast. (\textbf{C}) \nMethodsPub{} published methods and three training-free
+baselines in three families (family colours are used in Figures~\ref{fig:overview}, \ref{fig:matched}, \ref{fig:accuracy} and
+\ref{fig:sim}). (\textbf{D}) Each embedding is clustered with the method's default clustering and with a matched clustering (the same
+20-start Gaussian mixture for every method); single-start refits and R mclust with different random seeds measure the variance of the
+clustering step. Below: one fixed HiSTaR embedding of DLPFC section 151669 refitted from 20 random starts (ARI of each start) and the
+domains of the worst and best start (this embedding has one of the largest ranges; the mean range over all embeddings is \lotMean). (\textbf{E}) Predicted domains are compared with the annotation using agreement, per-domain,
+spatial and cost metrics, summarised with a bootstrap over donors and datasets. Icons from Bioicons: brain, Servier Medical Art
+(CC BY 4.0); mouse, Ben Murrell (CC0); neural network, Simon D\"urr (CC0).
+Alt text: a five-column schematic from example tissue sections through the input graph and the three method families to the two
+clustering protocols and the evaluation; a strip shows the ARI of 20 random starts on one fixed embedding.}
 \label{fig:overview}
 \end{figure*}
 
 \section{Materials and Methods}
 
 \subsection{Data}
-\textbf{DLPFC (10x Visium).} Twelve sections from three donors \citep{maynard2021dlpfc}; seven
-annotated layers (five for donor 2), \texttt{layer\_guess\_reordered}.
-\textbf{STARmap mouse medial prefrontal cortex.} Three sections (about 1050 cells, 166 genes) with
-four annotated layers (L1, L2/3, L5, L6) \citep{wang2018starmap}.
-\textbf{MERFISH mouse hypothalamus.} Animal 1, five sections from Bregma $-0.04$ to $-0.24$ (about
-5500 cells, 155 genes) with eight annotated regions \citep{moffitt2018merfish}. The STARmap and
-MERFISH annotations are those distributed with the BASS analyses \citep{li2022bass}, one of the benchmarked methods
-(see Limitations).
-\textbf{Human breast cancer (10x Visium).} Block A Section 1 of the 10x Genomics demonstration data \citep{tenx2020brca}
-(3798 spots), with the 20 regions (ductal and lobular carcinoma \emph{in situ}, invasive ductal carcinoma, tumour edge and healthy
-tissue) of the annotation distributed with the SEDR analyses \citep{xu2024sedr}.
+\textbf{DLPFC (10x Visium).} Twelve sections from three donors \citep{maynard2021dlpfc}: seven layers (five for donor 2) drawn by hand
+from cytoarchitecture and marker genes, as the \texttt{layer\_guess\_reordered} labels of the spatialLIBD annotation
+\citep{pardo2022spatiallibd} distributed with the SEDR analyses. The 12 sections are two pairs of adjacent sections from each of three
+donors, so the donor is the unit of analysis.
+\textbf{STARmap mouse medial prefrontal cortex.} Three sections (about 1050 cells, 166 genes) \citep{wang2018starmap} with four layers
+(L1, L2/3, L5, L6; the prelimbic cortex has no L4) annotated by the BASS authors from spatial expression patterns and the Allen Mouse
+Brain Atlas \citep{li2022bass}.
+\textbf{MERFISH mouse hypothalamus.} Animal 1, five sections from Bregma $-0.04$ to $-0.24$ (about 5500 cells, 155 genes)
+\citep{moffitt2018merfish} with eight annotated structures (V3, BST, fx, MPA, MPN, PV, PVH, PVT), which mix nuclei, a fibre tract and a
+ventricle. Both the STARmap and the MERFISH annotations were drawn by the BASS authors \citep{li2022bass}, whose method is benchmarked
+here; we therefore also report the main analysis with both datasets (and Stereo-seq, whose annotation is a clustering) left out.
+\textbf{Human breast cancer (10x Visium).} Block A Section 1 of the 10x Genomics demonstration data \citep{tenx2020brca} (3798 spots),
+with 20 regions drawn from the H\&E image by the SEDR authors \citep{xu2024sedr}; these are separate patches of four classes (ductal and
+lobular carcinoma \emph{in situ}, invasive ductal carcinoma, tumour edge and healthy tissue), so the 20-region score mostly rewards
+finding contiguous patches.
 \textbf{Mouse embryo (Stereo-seq).} Three sections of the MOSTA atlas \citep{chen2022mosta} at bin50 resolution (about 25~\textmu m):
-E9.5 E1S1 (5913 bins, 12 annotated tissues), E10.5 E2S1 (8494 bins, 18) and E10.5 E1S1 (18,408 bins, 13), with the published
-tissue annotation. These two datasets were added after the analysis of the first three was complete, without changing any shared setting.
-In total, \nSections{} sections from four technologies (Supplementary Table~\STqc; Supplementary Note~\SNdata).
+E9.5 E1S1 (5913 bins, 12 annotated tissues), E10.5 E2S1 (8494 bins, 18) and E10.5 E1S1 (18,408 bins, 13), with the published tissue
+annotation, which was made by spatially constrained Leiden clustering of the same expression data and then named from marker genes
+\citep{chen2022mosta}. All shared settings were fixed before the breast cancer and Stereo-seq data were analysed.
+In total, \nSections{} sections from four technologies (Supplementary Table~\STqc; Supplementary Note~\SNdata; label provenance in
+Supplementary Table~\STprov).
 
 \subsection{Preprocessing}
-DLPFC, breast cancer and Stereo-seq (whole transcriptome; Stereo-seq bins without counts removed): genes in fewer than 50 spots or with fewer than 10 counts were removed, 2000 highly
-variable genes were selected (Seurat v3 flavour), counts were library-size normalised,
-log-transformed and scaled, and reduced to 200 principal components (PCs). STARmap and MERFISH
-(targeted panels): all genes, same normalisation, 50 PCs. All methods received the same input
-where they accept one; BANKSY used the log-normalised genes, and SpaGCN, GraphST and the other published methods
-used their own documented preprocessing of the same raw counts. The true number of domains was given to every method,
-and unannotated spots were excluded from evaluation.
+DLPFC, breast cancer and Stereo-seq (whole transcriptome; Stereo-seq bins without counts removed): genes in fewer than 50 spots or with
+fewer than 10 counts were removed, 2000 highly variable genes were selected (Seurat v3 flavour \citep{stuart2019seurat}), counts were
+library-size normalised, log-transformed and scaled, and reduced to 200 principal components (PCs). STARmap and MERFISH (targeted
+panels): all genes, same normalisation, 50 PCs. All methods received the same input where they accept one; BANKSY used the
+log-normalised genes, and SpaGCN, GraphST and the other published methods used their own documented preprocessing of the same raw
+counts. No method used the histology image \citep{noman2026histology}. The true number of domains was given to every method, and
+unannotated spots were excluded from evaluation.
 
 \subsection{Methods}
-Methods were chosen to cover the main families of spatial domain identification with maintained public code that runs on
-CPU: deep graph encoders, statistical and neighbourhood methods, and Bayesian models. Every method was run with its released
-code (HiSTaR was run as our PyTorch port and CCST as our re-implementation, because the released code does not run in the shared environment) and default or tutorial settings on one CPU thread (except the reruns on the second server, see below); none was tuned by us per dataset, but some tutorial settings are technology-specific (GraphST's Stereo-seq mode; BASS selects its own 3000 spatially variable genes and reuses its DLPFC settings on breast cancer and Stereo-seq; Supplementary Table~\STmethods). Versions, settings and deviations from
-the tutorials (for example the neighbourhood radius, expressed in spot spacings so that it transfers across technologies) are
-listed in Supplementary Table~\STmethods.
+Methods were chosen to cover the main families of spatial domain identification with maintained public code that runs on CPU; this
+rule leaves out methods that need a GPU, which we note as a limit. Eleven methods were run with their released code. HiSTaR was
+re-implemented in PyTorch from the released code and CCST was re-implemented, because the released code does not run in the shared
+environment; the HiSTaR port was checked against the official code (Results), CCST was not checked against the original. Methods ran
+with default or tutorial settings on one CPU thread (except the reruns on the second server, see below); none was tuned by us per
+dataset, but some tutorial settings are technology-specific (GraphST's Stereo-seq mode; BASS selects its own 3000 spatially variable
+genes and reuses its DLPFC settings on breast cancer and Stereo-seq). Versions, settings and deviations from the tutorials (for example
+the neighbourhood radius, expressed in spot spacings so that it transfers across technologies) are listed in Supplementary
+Table~\STmethods{} and Supplementary Note~\SNmethods.
 \begin{itemize}
-\item \textbf{Deep graph encoders.} HiSTaR \citep{yu2025histar} (PyTorch port of the official code with the published
-defaults: cross-level weight 0.3, 200+200 epochs), GraphST \citep{long2023graphst} (official package and tutorial: 600 epochs,
-20-PC projection, R mclust; with and without its label refinement; on Stereo-seq its documented setting for Stereo-seq data,
-\texttt{datatype='Stereo'}), SpaGCN \citep{hu2021spagcn} (tutorial without histology,
-Louvain resolution search to the true number of domains), STAGATE \citep{dong2022stagate}, SEDR \citep{xu2024sedr},
-SpaceFlow \citep{ren2022spaceflow}, CCST \citep{li2022ccst}, Spatial-MGCN \citep{wang2023spatialmgcn} and DeepST
-\citep{xu2022deepst}. Spatial-MGCN's released test script reports the epoch with the highest ARI against the annotation;
-in the benchmark we report its final epoch (label-free) and give the label-selected value separately.
-\item \textbf{Statistical and neighbourhood methods.} BANKSY \citep{singhal2024banksy} (official \texttt{pybanksy},
-18 neighbours, $m_{\max}=1$, 20 PCs; $\lambda=0.8$, recommended for domain segmentation, and $\lambda=0.2$, recommended for cell
-typing, included for reference), NichePCA \citep{nichepca2025} (a published training-free method: neighbour aggregation and PCA),
-and the Bayesian models BASS \citep{li2022bass} and BayesSpace \citep{zhao2021bayesspace}, which cluster internally. In the main benchmark BayesSpace
-was run on the Visium sections only: its square-lattice mode for other platforms was designed for larger spots, and STARmap and MERFISH have no lattice; that mode on the Stereo-seq bin50 grid is reported as a separate sensitivity analysis (Further checks (iv)).
-\item \textbf{Training-free baselines.} \emph{Linear diffusion} is standard neighbourhood smoothing (graph Laplacian
-smoothing): the top 30 PCs are smoothed on the spatial six-nearest-neighbour graph,
-$H^{(t+1)}=(1-\alpha)H^{(t)}+\alpha D^{-1}AH^{(t)}$, $\alpha=0.5$, $T=10$. \emph{AnisoST} uses the same scheme with edge weights
-recomputed at every step, $w_{ij}^{(t)}=\exp(-\|h_i^{(t)}-h_j^{(t)}\|^2/\kappa^{(t)})$ (Perona--Malik-type edge-preserving
-diffusion \citep{perona1990}; $\kappa^{(t)}$ the median squared edge difference); a similar idea has been used inside a deep
-model \citep{wang2024pearlst}. \emph{PCA} without smoothing is the non-spatial reference. All baseline settings were fixed on
-DLPFC donor 1 before any other data were analysed (sensitivity: Supplementary Figure~\SFsens).
+\item \textbf{Deep graph encoders.} HiSTaR \citep{yu2025histar} (PyTorch re-implementation of the released code with the published
+defaults: cross-level weight 0.3, 200+200 epochs), GraphST \citep{long2023graphst} (official package and tutorial: 600 epochs, 20-PC
+projection, R mclust; with and without its label refinement; on Stereo-seq its documented setting for Stereo-seq data,
+\texttt{datatype='Stereo'}), SpaGCN \citep{hu2021spagcn} (tutorial without histology, Louvain \citep{blondel2008louvain} resolution
+search to the true number of domains), STAGATE \citep{dong2022stagate}, SEDR \citep{xu2024sedr}, SpaceFlow \citep{ren2022spaceflow},
+CCST \citep{li2022ccst}, Spatial-MGCN \citep{wang2023spatialmgcn} and DeepST \citep{xu2022deepst}. Spatial-MGCN's released test script
+reports the epoch with the highest ARI against the annotation. In the benchmark we use its final epoch (label-free); the label-selected
+value and three label-free stopping rules are reported separately.
+\item \textbf{Statistical and neighbourhood methods.} BANKSY \citep{singhal2024banksy} (official \texttt{pybanksy}, 18 neighbours on
+every dataset, $m_{\max}=1$, 20 PCs; $\lambda=0.8$, its setting for domain segmentation, and $\lambda=0.2$, its setting for cell typing,
+included for reference), NichePCA \citep{nichepca2025} (a published training-free method: neighbour aggregation and PCA), and the
+Bayesian models BASS \citep{li2022bass} and BayesSpace \citep{zhao2021bayesspace}, which cluster internally. In the main benchmark
+BayesSpace was run on the Visium sections (STARmap and MERFISH have no lattice); its square-lattice setting on the Stereo-seq bin50 grid
+is reported as a separate analysis (Further analyses).
+\item \textbf{Training-free baselines.} \emph{Linear diffusion} is standard neighbourhood smoothing (graph Laplacian smoothing): the top
+30 PCs $H^{(0)}$ are smoothed on the spatial six-nearest-neighbour graph, with $A$ its adjacency matrix and $D$ its degree matrix,
+\begin{equation*}
+H^{(t+1)}=(1-\alpha)H^{(t)}+\alpha D^{-1}AH^{(t)},
+\end{equation*}
+for $t=0,\dots,T-1$, with $\alpha=0.5$ and $T=10$.
+On the square Stereo-seq grid the same six-nearest-neighbour rule includes ties among equidistant bins. \emph{AnisoST} uses the same
+scheme with edge weights recomputed at every step,
+\begin{equation*}
+w_{ij}^{(t)}=\exp\!\left(-\|h_i^{(t)}-h_j^{(t)}\|^2/\kappa^{(t)}\right),
+\end{equation*}
+with $\kappa^{(t)}$ the median squared edge difference (Perona--Malik-type edge-preserving diffusion \citep{perona1990}; a similar idea
+has been used inside a deep model \citep{wang2024pearlst}). \emph{PCA} without smoothing is the non-spatial reference. All baseline
+settings were fixed on DLPFC donor 1 before any other data were analysed (sensitivity on DLPFC: Supplementary Figure~\SFsens).
 \end{itemize}
-Seeds: three per section for most methods; one for STAGATE, CCST, Spatial-MGCN and BASS in the published pipelines and for
-GraphST on DLPFC, and one run per section for BayesSpace (Supplementary Table~\STcov). The breast cancer and Stereo-seq sections
-were run only in the standardised runner described below, with three seeds per method (two for CCST on the largest Stereo-seq
-section, where one run takes more than 5 h; one run for BayesSpace).
+Seeds: three per section for most methods; one for STAGATE, CCST, Spatial-MGCN and BASS in the published pipelines and for GraphST on
+DLPFC, and one run per section for BayesSpace (Supplementary Table~\STcov). The breast cancer and Stereo-seq sections were run only in
+the standardised runner described below, with three seeds per method (two for CCST on the largest Stereo-seq section, where one run
+takes more than 5 h; one run for BayesSpace).
 
-\emph{Memory-capped jobs.} On these two datasets jobs ran one at a time with a memory
-cap of \memCap{} GB on a 15 GB machine; the earlier runs on the first three datasets had no cap (the largest, BayesSpace on DLPFC,
-used 12.5 GB). BASS, GraphST, NichePCA, Spatial-MGCN and DeepST exceeded the cap on the largest Stereo-seq section (18,408 bins), and
-DeepST seeds 1 and 2 on E10.5 E2S1; these 17 jobs were rerun with the same code and settings on a second server with 125 GB RAM
-(CPU only, a different processor; the thread count was not restricted). Failed jobs were repeated with unchanged settings; the only change was the GraphST wrapper below. Their accuracy and peak memory are reported with the rest; their run times are not compared
-with the others. For GraphST, the call to R mclust was wrapped for the newer software stack of that server (the wrapper is now part of the adapter for every host; the earlier GraphST records used the original call); it gave identical labels
-on two test embeddings (Supplementary Note~\SNcompute). The reruns gave 20 records for the 17 jobs, because three GraphST jobs failed once before the wrapper was added and were repeated. DeepST on E10.5 E2S1 has seed 0 from the benchmark machine and seeds 1 and 2 from the second server (ARI \deepstEtwoSeedZero{}, \deepstEtwoSeedOne{}, \deepstEtwoSeedTwo{}), so host and seed are confounded for that section. Rerunning seed 0 on the second server gave the same ARI for linear diffusion
-(difference \rvAtenLin) and a difference of \rvAtenDeepst{} for DeepST, so the host effect is of the size of seed variation for that method.
+\emph{Memory-capped jobs.} On these two datasets jobs ran one at a time with a memory cap of \memCap{} GB on a 15 GB machine; the earlier
+runs on the first three datasets had no cap (the largest, BayesSpace on DLPFC, used 12.5 GB). BASS, GraphST, NichePCA, Spatial-MGCN and
+DeepST exceeded the cap or were stopped by the free-memory guard on the largest Stereo-seq section (18,408 bins), as did DeepST seeds 1 and 2 on E10.5 E2S1; these 17
+jobs were rerun with the same code and settings on a second server with 125 GB RAM (CPU only, a different processor; the thread count
+was not restricted). On that server, GraphST's call to R mclust was wrapped for a newer software stack; it gave identical labels on two
+test embeddings (Supplementary Note~\SNcompute). Their accuracy and peak memory are reported with the rest; their run times are not
+compared with the others. DeepST on E10.5 E2S1 has seed 0 from the benchmark machine and seeds 1 and 2 from the second server (ARI
+\deepstEtwoSeedZero{}, \deepstEtwoSeedOne{}, \deepstEtwoSeedTwo{}), so host and seed are confounded for that section. Rerunning seed 0
+on the second server gave the same ARI for linear diffusion (difference \rvAtenLin) and a difference of \rvAtenDeepst{} for DeepST, so
+the host effect is of the size of seed variation for that method.
 
-\paragraph{Neutrality.} The authors developed AnisoST, and linear diffusion and PCA are its ablations; the authors did not
-develop any of the published methods. To limit bias, all baseline settings were frozen on the four sections of DLPFC donor 1, every
-published method was run with its authors' defaults, and all comparisons are repeated without the six development sections
-(those four and the first STARmap and MERFISH sections, used to test the pipelines).
+\paragraph{Neutrality.} The authors developed AnisoST, and linear diffusion and PCA are its ablations; the authors did not develop any of
+the published methods. To limit bias, all baseline settings were frozen on the four sections of DLPFC donor 1, every published method was
+run with its authors' defaults, and all comparisons are repeated without the six development sections (those four and the first STARmap
+and MERFISH sections, used to test the pipelines).
 
 \subsection{Clustering protocols}
 We distinguish four kinds of implementation: native code (the released package or repository), ports (HiSTaR, our PyTorch port of the
-official code, also compared with the official code below; CCST, our re-implementation), wrappers (the R mclust call of GraphST and STAGATE on
+released code, also compared with the official code; CCST, our re-implementation), wrappers (the R mclust call of GraphST and STAGATE on
 the second server, equivalence-checked) and benchmark-assigned clustering (the 3-start Gaussian mixture we use as default for HiSTaR and
-BANKSY, whose pipelines use R mclust and Leiden). \emph{Default clustering}: the clustering step of each method's pipeline. This is R mclust (EEE) for GraphST, STAGATE and
-SEDR; a 3-start scikit-learn Gaussian mixture with tied covariance \citep{pedregosa2011sklearn} for the three baselines and, as our choice, for
-HiSTaR and BANKSY (whose own pipelines use R mclust and Leiden, respectively; HiSTaR with R mclust is reported in the reproduction section); Leiden or $k$-means for SpaceFlow, NichePCA, CCST, Spatial-MGCN and DeepST; and the internal model for SpaGCN, BASS and
-BayesSpace. \emph{Matched clustering} (primary analysis): every embedding clustered with the same tied-covariance Gaussian mixture
-(the mclust EEE model) from 20 random starts, keeping the fit with the highest log-likelihood (label-free). SpaGCN, BASS and
-BayesSpace output no embedding and keep their own clustering under both protocols. Every Gaussian mixture in this study (default, matched,
-initialisation and crossed-seed fits) was fitted with scikit-learn 1.9.1 to the embedding as output by the method, without rescaling or a
-further dimension reduction (20 dimensions for GraphST and BANKSY, 28 for DeepST, 30 for the three baselines, NichePCA, STAGATE and CCST, 32
-for SEDR, 40 for HiSTaR, 50 for SpaceFlow and 64 for Spatial-MGCN), with a tied covariance matrix, $10^{-5}$ added to its diagonal
-(covariance regularisation), each start initialised by one $k$-means run with the start's random seed, and EM stopped when the mean
-log-likelihood changed by less than $10^{-3}$ or after 100 iterations. On the seed-0 embeddings of the crossed experiment (\vfGmmNEmb{}
-embeddings), \vfGmmConv{} of \vfGmmNFits{} single-start fits converged before the iteration limit (median \vfGmmMedIter{} iterations,
-maximum \vfGmmMaxIter), as did \vfGmmMatchedConv{} of \vfGmmNEmb{} matched (20-start) fits.
-\emph{Initialisation experiment}: one seed-0 embedding per section and method, refitted 20 times with a single random start
-each (\lotNMethods{} methods and baselines that output an embedding). \emph{R mclust experiment}: R mclust 6.0.1
-(\texttt{Mclust(Z, G = k, modelNames = "EEE")}) on the same embeddings, (i) with its default initialisation under ten R random
-seeds and fixed row order, (ii) initialised on all observations (\texttt{initialization = list(subset = 1:n)}), and (iii) the
-same after adding Gaussian noise with 1\% of each feature's standard deviation, five times.
+BANKSY, whose pipelines use R mclust and Leiden). \emph{Default clustering}: the clustering step of each method's pipeline. This is R
+mclust (EEE) for GraphST, STAGATE and SEDR; a 3-start scikit-learn Gaussian mixture with tied covariance \citep{pedregosa2011sklearn} for
+the three baselines and, as our choice, for HiSTaR and BANKSY (whose own pipelines use R mclust and Leiden, respectively; HiSTaR with R
+mclust is reported in the reproduction section); Leiden \citep{traag2019leiden} or $k$-means for SpaceFlow, NichePCA, CCST,
+Spatial-MGCN and DeepST (how each reaches the number of domains is given in Supplementary Table~\STmethods); and the internal model for
+SpaGCN, BASS and BayesSpace. \emph{Matched clustering} (primary analysis): every embedding clustered with the same tied-covariance
+Gaussian mixture (the model that R mclust calls EEE, fitted in scikit-learn with $k$-means starts) from 20 random starts, keeping the fit
+with the highest log-likelihood (label-free). SpaGCN, BASS and BayesSpace output no embedding and keep their own clustering under both
+protocols. Because this mixture is also the baselines' own clustering, we repeated the comparison of methods with $k$-means on the seven
+sections of the crossed design (below). Every Gaussian mixture in this study (default, matched, initialisation and crossed-seed fits) was
+fitted with scikit-learn 1.9.1 to the embedding as output by the method, without rescaling or a further dimension reduction (20
+dimensions for GraphST and BANKSY, 28 for DeepST, 30 for the three baselines, NichePCA, STAGATE and CCST, 32 for SEDR, 40 for HiSTaR, 50
+for SpaceFlow and 64 for Spatial-MGCN), with a tied covariance matrix, $10^{-5}$ added to its diagonal (covariance regularisation), each
+start initialised by one $k$-means run with the start's random seed, and EM stopped when the mean log-likelihood changed by less than
+$10^{-3}$ or after 100 iterations. On the seed-0 embeddings of the crossed experiment (\vfGmmNEmb{} embeddings), \vfGmmConv{} of
+\vfGmmNFits{} single-start fits converged before the iteration limit (median \vfGmmMedIter{} iterations, maximum \vfGmmMaxIter), as did
+\vfGmmMatchedConv{} of \vfGmmNEmb{} matched (20-start) fits.
+\emph{Initialisation experiment}: one seed-0 embedding per section and method, refitted 20 times with a single random start each
+(\lotNMethods{} methods and baselines that output an embedding). \emph{R mclust experiment}: R mclust 6.0.1 (\texttt{Mclust(Z, G = k,
+modelNames = "EEE")}) on the same embeddings, (i) with its default initialisation under ten R random seeds and fixed row order, (ii)
+initialised on all observations (\texttt{initialization = list(subset = 1:n)}), and (iii) the same after adding Gaussian noise with 1\%
+of each feature's standard deviation, five times.
 
 \subsection{Evaluation and statistics}
-ARI against the reference annotation (manual for DLPFC and breast cancer; for STARmap, MERFISH and Stereo-seq see Limitations) is the primary metric; NMI gave a nearly identical ranking of methods (Spearman $\rho=\rhoNmiAri$ between method means; Supplementary Table~\STnmi), and
-further agreement, spatial and label-free metrics are in Supplementary Table~\STmetrics{} (definitions in Supplementary
-Note~\SNmetrics). For every method and section we average over seeds. Sections are not independent (the 12 DLPFC sections come
-from three donors; the STARmap, MERFISH and Stereo-seq sections come from one study each), so the unit of analysis is the group:
-\statClusters{} groups (three DLPFC donors, STARmap, MERFISH, breast cancer and Stereo-seq). Five of the seven groups are brain
-tissue, so the overall comparison weights brain data most; we therefore also report each dataset separately. For each method we estimate the difference in mean ARI from
-linear diffusion, the reference, which was chosen after the means were seen, so these comparisons are exploratory. Intervals
-come from a hierarchical bootstrap (\statBoot{} resamples of groups, then of sections within a group; the estimate is the
-equal-weight mean of group means) with 95\% percentile intervals (Supplementary Note~\SNstats). A method is called equivalent
-to the reference if the 90\% interval lies within $\pm\statMargin$ ARI, about the seed-to-seed standard deviation. Ranks and the
-probability of ranking first come from a separate loop of the same design. The analysis is repeated without the development sections (DLPFC donor 1
-and the first section of STARmap and MERFISH). With \statClusters{} groups the intervals are wide; we report
-uncorrected 95\% intervals and, as a check, Bonferroni-corrected intervals over the 16 comparisons (from a separate bootstrap of 20000 resamples; ranks come from their own loop of 5000), and interpret only consistent
-patterns. Run time and peak memory were measured in a standardised runner that
-gives every method the same input (process-tree sampling, one CPU thread per job; Supplementary Note~\SNcompute); its accuracy
-agrees with the published pipelines to within the differences listed in Supplementary Table~\STagree. For the first three datasets
-the accuracy analyses use the published pipelines; for breast cancer and Stereo-seq they use the runner, which records both the
-method's own clustering and matched clustering.
+ARI against the reference annotation (drawn by hand for DLPFC and breast cancer, by the BASS authors for STARmap and MERFISH, and by
+clustering for Stereo-seq; see Data) is the primary metric; NMI \citep{strehl2002nmi} gave a nearly identical ranking of methods
+(Spearman $\rho=\rhoNmiAri$ between method means; Supplementary Table~\STnmi), and further agreement, spatial and label-free metrics are
+in Supplementary Table~\STmetrics{} (definitions in Supplementary Note~\SNmetrics). Clusters are matched to annotated domains with the
+Hungarian algorithm \citep{kuhn1955hungarian} only for per-domain metrics and display. For every method and section we average over
+seeds. Sections are not independent (the 12 DLPFC sections come from three donors; the STARmap, MERFISH and Stereo-seq sections come
+from one study each), so the unit of analysis is the group: \statClusters{} groups (three DLPFC donors, STARmap, MERFISH, breast cancer
+and Stereo-seq). Five of the seven groups are brain tissue and three are DLPFC (43\% of the weight), so the overall comparison weights
+brain data most; we therefore also report each dataset separately, an equal-weight mean over datasets, and the analysis without DLPFC.
+For each method we estimate the difference in mean ARI from linear diffusion. This reference was chosen after the means were seen,
+which makes the differences larger than they would be with a reference fixed in advance, so these comparisons are exploratory.
+Intervals come from a hierarchical bootstrap \citep{saravanan2020hbootstrap} (\statBoot{} resamples of groups, then of sections within a
+group; the estimate is the equal-weight mean of group means) with 95\% percentile intervals (Supplementary Note~\SNstats). Because 7
+groups are few for percentile intervals, we also give an exact sign-flip test over groups for each comparison (all $2^7$ sign patterns
+of the group effects; smallest possible two-sided $P=\vyMinPSeven$, and \vyMinPFour{} with four groups), with Holm adjustment
+\citep{holm1979} over the 16 comparisons. A method is called equivalent to the reference if the 90\% interval lies within
+$\pm\statMargin$ ARI \citep{lakens2017equivalence}, about the size of the improvements usually reported. With 7 groups this margin cannot
+be reached: for a zero difference the 90\% interval would fit within it only with about \vyEquivLo{} to \vyEquivHi{} groups (between-group
+standard deviations of the differences at their 25th and 75th percentiles). Ranks and the probability of ranking first come from a
+separate loop of the same design. The analysis is repeated without the development sections (DLPFC donor 1 and the first section of
+STARmap and MERFISH). Changes between clustering protocols are tested over sections with the Wilcoxon signed-rank test
+\citep{wilcoxon1945}, Holm-adjusted over the 14 methods, and over groups with the exact sign-flip test. Run time and peak memory were
+measured in a standardised runner that gives every method the same input (process-tree sampling, one CPU thread per job; Supplementary
+Note~\SNcompute); its accuracy agrees with the published pipelines to within the differences listed in Supplementary Table~\STagree. For
+the first three datasets the accuracy analyses use the published pipelines; for breast cancer and Stereo-seq they use the runner, which
+records both the method's own clustering and matched clustering. In the runner the three baselines are clustered with the 20-start mixture (their runner value equals matched clustering), not the 3-start mixture of their pipelines.
 
-\subsection{Extensions tested after the first analysis}
-These analyses were added after the first analysis was complete; each was specified in a file committed to the repository before any of
-its results existed (\texttt{docs/PREREGISTERED\_SIM.md}, \texttt{docs/PREREGISTERED\_TUNING.md}, \texttt{docs/PREREGISTERED\_A9.md}). They
-ran on the second server (125 GB RAM, CPU only) with a cap of 30 GB per job; jobs above the cap are reported as memory-limit failures, and
-failed jobs were repeated with unchanged settings only when the failure was an infrastructure kill (peak memory below 80\% of the cap).
-No setting of any earlier method was changed.
+\subsection{Further analyses}
+Each further analysis was planned in a file written before it was run (file names, commit hashes and dates are listed in the code
+release); these plans were made after the main results were known and were not registered with a third party. They ran on the second
+server (125 GB RAM, CPU only) with a cap of 30 GB per job; jobs above the cap are reported as memory-limit failures, and failed jobs were
+repeated with unchanged settings only when the failure was an infrastructure kill (the server's guard stops jobs when the shared machine
+runs low on memory; peak memory below 80\% of the cap). No setting of any earlier method was changed.
 
 \textbf{Added methods.} CellCharter \citep{varrone2024cellcharter} (scVI latent space, neighbour aggregation over three layers, Gaussian
-mixture), MENDER \citep{yuan2024mender} (tutorial workflow), SpatialPCA \citep{shang2022spatialpca} (DLPFC tutorial settings; its fast
-approximation above 5000 spots), PRECAST \citep{liu2023precast} and DR-SC \citep{liu2022drsc} (package tutorials), Novae
-\citep{blampey2025novae} (zero-shot use of the pretrained human or mouse model, no fine-tuning) and a multi-sample BASS fit of all sections
-of a DLPFC donor or of the MERFISH animal (the authors' setting; the single-section BASS of the main benchmark is unchanged). All were run
-on the 24 sections with three seeds where they apply, with their own clustering. GraphBG could not be installed (it requires a Python
-version not available on the server) and is not reported.
+mixture), MENDER \citep{yuan2024mender} (tutorial workflow), SpatialPCA \citep{shang2022spatialpca} (DLPFC tutorial settings on every
+dataset; its fast approximation above 5000 spots), PRECAST \citep{liu2023precast} and DR-SC \citep{liu2022drsc} (package tutorials),
+Novae \citep{blampey2025novae} (zero-shot use of the pretrained human or mouse model, no fine-tuning) and a multi-sample BASS fit of all
+sections of a DLPFC donor or of the MERFISH animal (the authors' setting; the single-section BASS of the main benchmark is unchanged). All
+were run on the 24 sections with three seeds where they apply, with their own clustering. GraphBG could not be installed (it requires a
+Python version not available on the server) and is not reported.
 
 \textbf{Held-out data.} Three coronal sections of one adult mouse brain profiled by MERFISH (Allen Brain Cell Atlas, Zhuang-ABCA-1, 1122
-genes) \citep{zhang2023abca}, chosen by a fixed rule (the 25th, 50th and 75th percentile along the anterior--posterior axis among sections with
-more than 20,000 cells; 26,940, 32,047 and 29,220 cells), labelled by the registration of each cell to the Allen Common Coordinate Framework
-(CCF divisions; 11, 11 and 7 domains). This is a reference-atlas annotation, not derived from expression clustering. All \nMethodsPub{}
-methods and the baselines ran with unchanged settings (targeted-panel path) and three seeds. Two further datasets from the SDMBench release
+genes) \citep{zhang2023abca}, chosen by a fixed rule (the 25th, 50th and 75th percentile along the anterior--posterior axis among sections
+with more than 20,000 cells; 26,940, 32,047 and 29,220 cells). Labels are the CCF divisions (11, 11 and 7 domains) of the registration of
+each cell to the Allen Common Coordinate Framework made by the atlas authors and distributed with the data \citep{zhang2023abca}; this is a
+reference-atlas annotation, not derived from expression clustering. Cells without a CCF assignment were excluded from scoring; fibre
+tracts and the ventricles are CCF divisions and were scored as domains. All \nMethodsPub{} methods and the baselines ran with unchanged
+settings (targeted-panel path) and three seeds, with their own clustering. Two further datasets from the SDMBench release
 \citep{yuan2024benchmark}, osmFISH somatosensory cortex \citep{codeluppi2018osmfish} (one section, 33 genes) and BaristaSeq visual cortex
-\citep{sun2021baristaseq} (three slices, 79 genes), are reported separately and descriptively, because the derivation of their labels is not
-documented.
+\citep{sun2021baristaseq} (three slices, 79 genes), are reported separately and descriptively, because the derivation of their labels is
+not documented in that release.
 
-\textbf{Simulation of domain size.} 120~$\times$~120 lattices with six domains whose expression profiles are those of the six cortical layers
-of DLPFC section 151507 (a development section), with negative binomial counts (dispersion 0.5). Geometry A repeats the six layers as bands
-$m\in\{1,2,4,7\}$ times (narrower bands with larger $m$); geometry B cuts the lattice into square blocks of side $w\in\{3,5,8,12,20\}$
-spot spacings with random domain labels. Five tissues per setting and three seeds per method. The primary contrast is
-$\Delta=$ ARI(linear diffusion) $-$ ARI(PCA), with 95\% intervals from a bootstrap over the five tissues. Hypotheses: H1, $\Delta$ falls from
-$m=1$ to $m=7$ by more than 0.03; H2, $\Delta$ is smallest for random blocks of side 3 and lower than for $m=7$ by more than 0.03. Eight
-methods ran the full design; the seven most expensive (BASS, STAGATE, GraphST, DeepST, CCST, Spatial-MGCN, SpaceFlow) ran one tissue per
-setting with seed 0 and are reported descriptively. SEDR failed on every simulated tissue (an error inside its R mclust call) and BayesSpace
-does not apply to this lattice.
+\textbf{Simulation of domain size.} 120~$\times$~120 lattices with six domains whose expression profiles are those of the six cortical
+layers of DLPFC section 151507 (a development section), with negative binomial counts (dispersion 0.5). Geometry A repeats the six layers
+as bands $m\in\{1,2,4,7\}$ times (narrower bands with larger $m$); geometry B cuts the lattice into square blocks of side $w\in\{3,5,8,12,
+20\}$ spot spacings with random domain labels. Five tissues per setting and three seeds per method. The primary contrast is $\Delta=$
+ARI(linear diffusion) $-$ ARI(PCA), with 95\% intervals from a bootstrap over the five tissues. Hypotheses: H1, $\Delta$ falls from $m=1$
+to $m=7$ by more than 0.03; H2, $\Delta$ is smallest for random blocks of side 3 and lower than for $m=7$ by more than 0.03. Eight methods
+ran the full design; the seven most expensive (BASS, STAGATE, GraphST, DeepST, CCST, Spatial-MGCN, SpaceFlow) ran one tissue per setting
+with seed 0 and are reported descriptively. SEDR failed on every simulated tissue (an error inside its R mclust call). BayesSpace was not
+part of the planned design and was not run on the simulated lattice; its square-lattice setting was run on the Stereo-seq sections
+(below).
 
 \textbf{Equal-tuning arm.} Every training-free method (linear diffusion, AnisoST, PCA, BANKSY and NichePCA) received the same budget: ten
-settings fixed in advance (setting 0 is the benchmark setting; for BANKSY the grid contains both recommended $\lambda$), each run once on the
-six development sections. A rule fixed in advance chose for each method the setting with the highest mean, over the three development
-datasets, of the per-dataset mean ARI; the choice was committed before the tuned run, which used all 24 sections and three seeds. The primary
-comparison is tuned linear diffusion minus each tuned method on the 18 test sections (six groups), with the hierarchical bootstrap above. The
-deep and Bayesian methods were not tuned.
+settings fixed in advance (setting 0 is the benchmark setting; for BANKSY the grid contains both recommended $\lambda$), each run once on
+the six development sections. A rule fixed in advance chose for each method the setting with the highest mean, over the three
+development datasets, of the per-dataset mean ARI; the choice was committed before the tuned run, which used all 24 sections and three
+seeds. The primary comparison is tuned linear diffusion minus each tuned method on the 18 test sections (six groups), with the
+hierarchical bootstrap above. The deep and Bayesian methods were not tuned.
 
 \textbf{Crossed training and clustering seeds.} On seven sections (one per DLPFC donor, STARmap BZ9, MERFISH Bregma $-0.14$, breast
-cancer and Stereo-seq E9.5 E1S1) we trained nine methods with five seeds each (linear diffusion, AnisoST, PCA, BANKSY $\lambda=0.8$, NichePCA,
-HiSTaR, GraphST, STAGATE and SpaceFlow; the others were excluded for cost or because they return no embedding), saved every embedding, and
-clustered each with 20 single-start tied Gaussian mixtures and 20 single-start $k$-means fits (k-means++ seeding) without rescaling. For each
-section and method we report the standard deviation of ARI over starts within an embedding (averaged over seeds) and the standard deviation over
-seeds of the restart-averaged ARI, corrected for finite restart sampling (variance minus mean within-variance/20, truncated at zero). For the
-training-free methods the only source of seed variation is the randomised PCA. Likelihood (or inertia) selection was evaluated over the first 1,
-3 and 20 of the same starts.
+cancer and Stereo-seq E9.5 E1S1) we trained nine methods with five seeds each (linear diffusion, AnisoST, PCA, BANKSY $\lambda=0.8$,
+NichePCA, HiSTaR, GraphST, STAGATE and SpaceFlow; SEDR, DeepST, CCST and Spatial-MGCN were not part of the planned design, and SpaGCN, BASS
+and BayesSpace return no embedding), saved every embedding, and clustered each with 20 single-start tied Gaussian mixtures and 20
+single-start $k$-means fits ($k$-means++ seeding) without rescaling. For each section and method we report the standard deviation of ARI
+over starts within an embedding (averaged over seeds) and the standard deviation over seeds of the restart-averaged ARI, corrected for
+finite restart sampling (variance minus mean within-variance/20, truncated at zero). For the training-free methods the only source of
+seed variation is the randomised PCA. Likelihood (or inertia) selection was evaluated over the first 1, 3 and 20 of the same starts.
 
-\textbf{MOSTA Cavity sensitivity.} The original methods were rerun with seed 0 and unchanged settings on the three Stereo-seq sections, and each
-prediction was scored on all annotated bins and with the Cavity bins excluded from scoring only (prediction and graph unchanged).
+\textbf{MOSTA Cavity sensitivity.} The original methods were rerun with seed 0 and unchanged settings on the three Stereo-seq sections,
+and each prediction was scored on all annotated bins and with the Cavity bins excluded from scoring only (prediction and graph unchanged).
 
-\textbf{Further checks.} (i) Spatial-MGCN with three label-free stopping rules applied to one run per section and seed: its default epoch,
-a loss-plateau rule and the final epoch. (ii) The official HiSTaR code (its own environment, pinned commit) on the 12 DLPFC sections with
-three seeds, against our port. (iii) Linear diffusion and DeepST rerun with seed 0 on one Stereo-seq section on the second server, to measure
-the effect of the host. (iv) BayesSpace with its square-lattice platform setting (\texttt{platform = "ST"}, which also sets the package
-default smoothing parameter $\gamma=2$ instead of 3; other settings as on Visium) on the three Stereo-seq sections with three seeds and the
-30 GB cap of the second server, compared with the benchmark methods on the sections it completed (matched clustering where a method outputs
-an embedding, its own clustering otherwise). (v) Spatial-MGCN rerun with seed 0 on the \mgcnLeakN{} sections of the label-selection comparison
-and the breast cancer section, recording the ARI of the $k$-means clustering after each of its \vfMgNEpochs{} epochs (the adapter was not
-changed; its call to the ARI function was logged). (vi) The comparison of linear diffusion and PCA by distance to the nearest annotation
-boundary and by domain size (Results) repeated in physical units where the coordinate unit is documented: Visium (100~\textmu m between spot
-centres), Stereo-seq bin50 (25~\textmu m bins) and MERFISH (coordinates in micrometres); STARmap, whose coordinates have no documented unit,
-is excluded. Distance to the nearest spot of another domain was binned at 100, 250 and 500~\textmu m, and the area of each annotated domain
-(its number of spots times the convex-hull area of the section divided by its number of annotated spots) at 0.1, 0.5 and 2~mm$^2$; the bins
-were set before this analysis was run.
+\textbf{Further checks.} (i) Spatial-MGCN with three label-free stopping rules applied to one run per section and seed: its default
+epoch, a loss-plateau rule and the final epoch. (ii) The official HiSTaR code (its own environment, pinned commit) on the 12 DLPFC
+sections with three seeds, against our port. (iii) Linear diffusion and DeepST rerun with seed 0 on one Stereo-seq section on the second
+server, to measure the effect of the host. (iv) BayesSpace with its square-lattice platform setting (\texttt{platform = "ST"}, which also
+sets the package default smoothing parameter $\gamma=2$ instead of 3; other settings as on Visium) on the three Stereo-seq sections with
+three seeds and the 30 GB cap, compared with the benchmark methods on the sections it completed (matched clustering where a method outputs
+an embedding, its own clustering otherwise). (v) Spatial-MGCN rerun with seed 0 on the \mgcnLeakN{} sections of the label-selection
+comparison and the breast cancer section, recording the ARI of the $k$-means clustering after each of its \vfMgNEpochs{} epochs (the
+adapter was not changed; its call to the ARI function was logged). (vi) The comparison of linear diffusion and PCA by distance to the
+nearest annotation boundary and by domain size repeated in physical units where the coordinate unit is documented: Visium (100~\textmu m
+between spot centres), Stereo-seq bin50 (25~\textmu m bins) and MERFISH (coordinates in micrometres); STARmap, whose coordinate unit is not
+documented in the distributed data, is excluded. Distance to the nearest spot of another domain was binned at 100, 250 and 500~\textmu m,
+and the area of each annotated domain (its number of spots times the convex-hull area of the section divided by its number of annotated
+spots) at 0.1, 0.5 and 2~mm$^2$; the bins were set before this analysis was run. (vii) For the added methods, the number of predicted
+clusters of every run and the share of the largest cluster, to find collapsed outputs.
 
 \section{Results}
 
-\subsection{Linear diffusion is among the most accurate methods on brain tissue}
-Every method completed every section it applies to (all \nSections{} sections; BayesSpace, the 13 Visium sections), including the 17 jobs that first exceeded the memory cap, so the comparisons below have no missing cells (Supplementary Table~\STcov).
-With matched clustering, linear diffusion had a mean ARI of \meanLinDlpfc, \meanLinStarmap{} and \meanLinMerfish{} on DLPFC,
-STARmap and MERFISH, \meanLinBrca{} on breast cancer and \meanLinStereo{} on Stereo-seq (\figref{fig:accuracy}A; per-dataset
-values for both protocols in Supplementary Table~\STari). Across all methods and both protocols, the highest dataset means were
-reached by \bestDlpfc{} on DLPFC (\bestDlpfcVal), \bestStarmap{} on STARmap (\bestStarmapVal), \bestMerfish{} on MERFISH
-(\bestMerfishVal), \bestBrca{} on breast cancer (\bestBrcaVal) and \bestStereo{} on Stereo-seq (\bestStereoVal). Linear diffusion had a higher mean ARI than
-\nRobBetter{} of \nRobTot{} comparators (95\% interval above zero; \figref{fig:accuracy}B; Supplementary Table~\STstatsrob), and
-this held for \nRobBetterTest{} of them without the development sections. The baseline was ahead of \listRobBetter{} (all but PCA are published methods, so 7 of the 14 published entries; BayesSpace was run on four groups only and its lower limit is very close to zero). The other
-\nRobUnres{} comparisons were unresolved (\listRobUnres; for example BASS $\Delta$ \robDBass, 95\% interval \robLoBass{} to
-\robHiBass, and BANKSY $\lambda=0.8$ \robDBanksyHi, \robLoBanksyHi{} to \robHiBanksyHi), and no comparator was equivalent to the
-baseline within $\pm\statMargin$ ARI. With a Bonferroni correction only \nRobBetterBonf{} comparisons (\listRobBetterBonf)
-remained above zero (the lower limits of PCA, and of SpaceFlow just below zero, are within 0.01 of zero, so this count can vary between two and four with the resampling seed). Because the reference was chosen after the means were inspected, these comparisons are exploratory; the Bonferroni adjustment addresses
-multiplicity within the comparison family but not the post hoc choice of reference. The same records give a consistent picture when the groups
-are weighted differently (Supplementary Table~\STpaired, which lists the effect in each donor and study and the eligible sections of each
-contrast; seeds averaged within sections, sections paired, groups and sections resampled jointly for each pair): weighting the five datasets
-equally, \vtNBetterD{} of \vtNComp{} comparisons favoured diffusion and \vtNUnresD{} were unresolved; omitting all twelve DLPFC sections (four
-groups), \vtNBetterN{} favoured diffusion, \vtNWorseN{} (BASS, \vtBassN, 95\% interval \vtBassNLo{} to \vtBassNHi) favoured the comparator and
-\vtNUnresN{} were unresolved. BayesSpace was compared on its 13 Visium sections only, and without DLPFC on a single section, for which no
-interval is given. The overall result therefore depends on the DLPFC donors. Ranked on all \rankSections{} sections (rank frequencies are
-conditional on the datasets and methods included), BASS was first in \pBestBass{} of the
-bootstrap resamples, linear diffusion in \pBestLin{} and no other method in more than \pBestThirdVal; \nTopRank{} methods had rank 1 within
-their 95\% interval (\figref{fig:accuracy}C; Supplementary Table~\STranks). Leaving out one dataset at a time (STARmap, MERFISH, breast cancer or Stereo-seq; the DLPFC donors count as three groups and were always kept), the baseline remained ahead of \nDropMin{} to \nDropMax{} of the 16 comparators (\nDropStarmap, \nDropMerfish, \nDropBrca{} and \nDropStereo{} respectively), against \nRobBetter{} with all datasets. Taking all datasets from the standardised
-runner instead of the published pipelines gave a similar picture, with a different verdict only for \listRunnerFlip{} (\nRobBetterRunner{} comparisons favouring the baseline,
-\nRobUnresRunner{} unresolved; first rank BASS \pBestBassRunner, linear diffusion \pBestLinRunner; Supplementary
-Table~\STstatsrunner). With each method's default clustering \nStdBetter{}
-of \nStdTot{} comparisons favoured the baseline and \nStdUnres{} (\listStdUnres) were unresolved (Supplementary
-Table~\STstats).
-
-\subsection{The lead of the baseline depends on the tissue}
-With matched clustering, no comparator had a higher mean ARI than linear
-diffusion on DLPFC, \nAheadStarmap{} on STARmap and \nAheadMerfish{} on MERFISH (BASS in both cases; BASS was also ahead in an
-equal-weight average of the three brain datasets, \overallBass{} against \overallLin), but \nAheadBrca{} of \nCmpBrca{} comparators were ahead on breast
-cancer and \nAheadStereo{} of \nCmpStereo{} on Stereo-seq (some by less than 0.01). Averaged over comparators, linear diffusion exceeded the
-comparators by \dBrain{} ARI on the three brain datasets and trailed them by \dOtherAbs{} on the other two. On these two datasets the methods were close to each
-other (\figref{fig:accuracy}A), and PCA without any smoothing was also ahead of linear diffusion (\meanPcaBrca{} against
-\meanLinBrca{} on breast cancer, \meanPcaStereo{} against \meanLinStereo{} on Stereo-seq): smoothing with the settings fixed on
-DLPFC did not help on these tissues, and most methods lay within a narrow range. The breast cancer annotation has 20 numbered regions of four histological classes (each region belongs to one class: ductal or
-lobular carcinoma \emph{in situ}, invasive carcinoma, tumour edge or healthy tissue); we report both endpoints together: against the 20
-regions linear diffusion reached \meanLinBrca, and scored against the four classes with $K=4$, every method with an embedding reached a low ARI (\brcaCoarseLo--\brcaCoarseHi; \brcaCoarseNear{} of \brcaCoarseN{} within 0.18--0.21) and the order changed (\brcaCoarseTop{} highest;
-linear diffusion \brcaCoarseLin; Supplementary Table~\STbrca). On the largest Stereo-seq section (18,408 bins) BASS, GraphST,
-NichePCA, Spatial-MGCN and DeepST needed \peakBigMin--\peakBigMax{} GB of RAM (BASS \peakBigBass, NichePCA \peakBigNichepca, GraphST
-\peakBigGraphst, Spatial-MGCN \peakBigMgcn, DeepST \peakBigDeepst{} GB; measured on the larger server with 20 threads, where DeepST and NichePCA used several cores), reaching or exceeding the \memCap{} GB cap of the benchmark machine on the first attempt. GraphST, Spatial-MGCN and DeepST build dense graphs or matrices over all bins; for NichePCA the demand follows from its default workflow, which also has a sparse option that we did not use. BayesSpace, not run on Stereo-seq in the main benchmark, completed
-\vfBsStSecOk{} of the \vfBsStSecAll{} Stereo-seq sections with its square-lattice setting (on \vfBsStFailSec{}, the largest section, every
-seed exceeded the 30 GB cap); on those two sections its mean ARI was \vfBsStMean{}, rank \vfBsStRank{} of \vfBsStNMeth{} configurations
-(\vfBsStBest{} \vfBsStBestV, linear diffusion \vfBsStLin; seed standard deviation \vfBsStSeedSD; Supplementary Table~\STbsst), so a lattice-based
-Bayesian model was among the most accurate methods on this grid. Excluding the
-MOSTA Cavity bins from scoring (seed-0 reruns of the original methods, \vcCavN{} predictions; SEDR failed on these sections) raised ARI by
-\vcCavMeanChange{} on average and changed the order of methods (Spearman \vcCavRho{} between the two orders; Supplementary Table~\STcavity);
-linear diffusion rose from \vcCavLinAll{} to \vcCavLinNo{} but fell from rank \vcCavRankAll{} to \vcCavRankNo{} of \vcCavNMethods, so its
-position on these sections is not explained by the low-count Cavity class. Restricting the comparison to the datasets whose annotation is not known to be derived from clustering (dropping STARmap,
-whose annotation provenance is unknown, and Stereo-seq, whose annotation was derived partly by clustering) gave the same picture:
-\nRobBetterExpert{} comparisons favoured the baseline and \nRobUnresExpert{} were unresolved (the verdict changed for \listExpertFlip{} compared with the main analysis); BASS and linear diffusion each ranked
-first in about \pBestBassExpert{} and \pBestLinExpert{} of the resamples (Supplementary Table~\STstatsexpert). On the three brain datasets alone, the baseline was ahead of \nRobBetterBrain{} of \nRobTotBrain{} comparators, and BASS and linear diffusion ranked first in \pBestBassBrain{} and \pBestLinBrain{} of the resamples (Supplementary Table~\STstatsbrain). Example partitions are
-shown in \figref{fig:maps} and, for breast cancer and Stereo-seq, in Supplementary Figure~\SFmapsnew.
-
-Where on the tissue does smoothing gain? Scoring each annotated spot or cell as correct when its cluster maps to its
-domain under a one-to-one matching, and comparing linear diffusion with PCA on all 24 sections (three seeds; Supplementary Table~\STbound),
-the gain of diffusion was small next to annotation boundaries (\vcBoundOne{} accuracy for spots one spacing from another domain, equal-weight
-mean of the seven groups) and grew with the distance from the boundary (\vcBoundTwo{} at two spacings, \vcBoundMid{} at three to four,
-\vcBoundFar{} at five to eight and \vcBoundDeep{} beyond eight). In the breast cancer section and the Stereo-seq sections the gain was close
-to zero or negative at every distance (beyond eight spacings \vcBoundDeepBrca{} and \vcBoundDeepStereo{}). In physical units (Visium, MERFISH and Stereo-seq, \vxNGroups{} groups; Further checks (vi); Supplementary Table~\STboundphys) the
-gain was \vxDOne{} within 100~\textmu m of a boundary, \vxDTwo{} at 100--250~\textmu m, \vxDThree{} at 250--500~\textmu m and \vxDFour{}
-beyond 500~\textmu m. By the area of the annotated domain, however, the gain was largest for the smallest domains in each of the
-\vxAMulti{} groups with domains in more than one size class (group means \vxAOne{} below 0.1~mm$^2$, in \vxAOneN{} groups, \vxATwo{} at
-0.1--0.5~mm$^2$, \vxAThree{} at 0.5--2~mm$^2$ and \vxAFour{} above 2~mm$^2$), and it was negative for the largest domains of the breast
-cancer section (\vxALargeBrca) and the Stereo-seq sections (\vxALargeStereo); domain prevalence, the share of the section's spots,
-showed no consistent pattern (\vcPrevSmall{} for domains with less than 5\% of the spots, in the \vcPrevSmallN{} groups that have them,
-against \vcPrevLarge{} for domains above 20\%). These are descriptive, and the size classes are unevenly filled across datasets. The
-six-nearest-neighbour graph spans about one spot spacing on Visium (median \vcKnnVisium{}~\textmu m), about \vxKnnMerfish{}~\textmu m on
-MERFISH and \vxKnnStereo{}~\textmu m on Stereo-seq, and ten smoothing steps reach further. Smoothing therefore helps mainly away from
-boundaries; on these sections we found no sign that it does worse than PCA on small domains, so the effect of narrowing seen in the
-simulation (below) did not appear as an effect of domain area on real tissue.
-
-The edge-preserving variant AnisoST did not improve on linear diffusion overall (MERFISH: 0.363 vs 0.497), although on DLPFC it
-was more accurate on spots at layer boundaries (by \vsBoundMean{} on average; \vsBoundBrA, \vsBoundBrB{} and \vsBoundBrC{} in the three donors, descriptive with three
-groups; Supplementary Figure~\SFboundary); at single-cell resolution neighbouring cells often differ by cell type, so an edge-preserving
-rule blocks the smoothing needed to reveal regions.
-
-\subsection{Number of domains, seed variability and cost}
-
-Every method was given the annotated number of domains $K$. Changing $K$ by one changed ARI by \kOneAvg{} on average (\kOneMean{} in the
-worse direction, up to \kOneMax{}; Supplementary Table~\STk). As a sensitivity analysis centred on the annotated $K$, BIC within $K\pm2$ selected the upper endpoint for \kBicEdge{} of \kN{}
-embeddings, so it did not provide a usable label-free choice in this range. At that choice the ranking of methods was largely preserved (Spearman $\rho=\kRankRho$ between method
-means), but \kAboveLinBic{} moved ahead of linear diffusion (\kLinBic, rank \kLinBicRank), so the lead of the baseline depends on giving every method the annotated $K$; our conclusions apply to this known-$K$ setting.
-
-Seed-to-seed variability differed between methods: HiSTaR's standard deviation of ARI was \sdHistarDlpfc{} on DLPFC and \sdHistarStarmap{} on
-STARmap, against \sdBaseLo--\sdBaseHi{} for the training-free baselines (Supplementary Table~\STseeds). The median time per job on one CPU
-thread ranged from under 30 s for the baselines and BANKSY to about \timeMinCcst{} min for CCST, and CCST took more than 5 h on the largest
-Stereo-seq section (Supplementary Table~\STres).
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{nar_fig2_accuracy.pdf}
-\caption{Accuracy with matched clustering (every embedding clustered with the same 20-start Gaussian mixture; SpaGCN, BASS and
-BayesSpace use their internal clustering). $n=\nSections$ sections (12 DLPFC, 3 STARmap, 5 MERFISH, 1 breast cancer, 3 Stereo-seq);
-values are means over seeds. STARmap: mouse medial prefrontal cortex; MERFISH: mouse hypothalamus; Stereo-seq: mouse embryo.
-(\textbf{A}) Mean ARI per dataset, brain datasets left of the white rule; rows ordered by the mean over datasets, BayesSpace (Visium
-only) last; dots mark the method family. (\textbf{B}) Linear diffusion minus each
-method, with 95\% intervals from a hierarchical bootstrap over \statClusters{} groups (three DLPFC donors, STARmap, MERFISH, breast
-cancer, Stereo-seq; five of the seven groups are brain tissue). Circles and lines: filled, interval above zero; open, unresolved.
-Small grey marks: mean difference on the three brain datasets (filled triangle) and on breast cancer and Stereo-seq (open
-triangle), without intervals (per dataset in Supplementary Table~\STstatsrob). Grey band: equivalence margin of
-$\pm\statMargin$ ARI. BayesSpace was run on the Visium data only (not run on the other datasets). BANKSY was run with two $\lambda$ values, so the 17 rows are 16 comparators and the reference. (\textbf{C}) Rank in the bootstrap (dot: median; line: 95\%
-interval; 16 methods ranked); numbers give the probability of ranking first when at least 0.01. Ranks use all \rankSections{} sections (BayesSpace, run
-on the Visium data only, is not ranked). Linear diffusion was chosen as the reference after seeing the
-means, so this comparison is exploratory.}
-\label{fig:accuracy}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\linewidth]{nar_fig5_maps.pdf}
-\includegraphics[width=\linewidth]{nar_fig3_allen_v3.pdf}
-\caption{Domains on DLPFC section 151673 (donor 3, not used for development; seed 0, default clustering in the standardised runner;
-GraphST without label refinement). (\textbf{A}) The manual annotation and the partitions of nine methods spanning the accuracy range,
-ordered by ARI (given in each title); predicted clusters were matched to the annotated layers with the Hungarian algorithm for display
-only, so a colour means the matched layer. (\textbf{B}) Where each partition disagrees with the annotation (red: misassigned; the title
-gives the percentage of annotated spots), in the same order and positions as in A. Spots without annotation are light grey in A and
-nearly white in B. Colours are not optimised for colour-vision deficiency, but ARI and the misassigned fraction are printed. (\textbf{C}, \textbf{D}) The same for the held-out Allen MERFISH
-section ABCA1-085 (the middle of the three sections chosen by the fixed anterior--posterior rule; seed 0; the nine original methods that
-finished all three sections; CCF divisions as annotation). Maps for breast cancer and Stereo-seq are in Supplementary Figure~\SFmapsnew.}
-\label{fig:maps}
-\end{figure*}
-
-\subsection{Random initialisation of the clustering step changes ARI on a fixed embedding}
-\figref{fig:robust}A shows the ARI of 20 single-start fits of the same mixture model on each fixed embedding. Across the
-\lotN{} embeddings of \lotNMethods{} methods and baselines, the ARI range within an embedding was \lotMean{} on average and reached
-\lotMax{} (\lotWorstMethod, \lotWorstSection). The training-free baselines were not immune: the mean range was \lotMeanLin{} for
-linear diffusion, against \lotLo{} for \lotLoName{} and \lotHi{} for \lotHiName{} (Supplementary Table~\STlottery). The best of
-the 20 fits by ARI exceeded the average single fit by \lotOracle: choosing a clustering run by its agreement with the labels,
-explicitly or implicitly by trying several seeds, would inflate a result by more than the few hundredths typically reported
-between successive methods. Every fit for three representative methods is shown in Supplementary Figure~\SFlottery.
+\subsection{The random start of the clustering step changes ARI on a fixed embedding}
+\figref{fig:robust}A shows the ARI of 20 single-start fits of the same mixture model on each fixed embedding. Across the \lotN{}
+embeddings of \lotNMethods{} methods and baselines, the ARI range over 20 starts within an embedding was \lotMean{} on average and reached
+\lotMax{} (\lotWorstMethod, \lotWorstSection); on the seven sections of the crossed design the standard deviation over starts was
+\vcWithinSDGmm. The training-free baselines were not immune: the mean range was \lotMeanLin{} for linear diffusion, against \lotLo{} for
+\lotLoName{} and GraphST and \lotHi{} for \lotHiName{} (Supplementary Table~\STlottery). The best of the 20 fits by ARI exceeded the
+average single fit by \lotOracle. Choosing a clustering run by its agreement with the labels, even by trying a few seeds, would inflate a
+result by about as much as the gains usually reported between successive methods. Every fit for three representative methods is shown in
+Supplementary Figure~\SFlottery.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{nar_fig3_robustness.pdf}
-\caption{Variability of the clustering step on fixed embeddings (\lotNMethods{} methods and baselines that output an embedding; rows ordered
-by the mean range in A, the same in all panels; columns: dataset with its number of sections, and all sections together).
-(\textbf{A}) Mean ARI range (maximum minus minimum) over 20 single-start fits of the same Gaussian mixture on one fixed embedding.
-(\textbf{B}) Mean ARI range of R mclust with its default initialisation over ten R random seeds. STARmap sections have fewer than
-2000 cells, are initialised on all cells and show no seed variation (zero range, included in the means). The range under 1\% noise
-is given in Supplementary Table~\STmclust. (\textbf{C}) Median Spearman correlation between the log-likelihood and the ARI of the
-20 fits in A (positive: better-fitting mixtures agree better with the annotation). Each cell averages the sections of one dataset; per-embedding
-values, including the largest ranges, are in Supplementary Tables~\STlottery{} and~\STmclust.}
+\caption{The clustering step varies on fixed embeddings (\lotNMethods{} methods and baselines that output an embedding; rows ordered by the
+mean range in A, the same in all panels; columns: dataset with its number of sections, and all sections together). (\textbf{A}) Mean ARI
+range (maximum minus minimum) over 20 single-start fits of the same Gaussian mixture on one fixed embedding. (\textbf{B}) Mean ARI range of
+R mclust with its default initialisation over ten R random seeds. STARmap sections have fewer than 2000 cells, are initialised on all cells
+and show no seed variation; the ``All sections'' column includes their zero range, whereas the text and Supplementary Table~\STmclust{}
+average only the \mcsNBig{} embeddings with more than 2000 observations. The range under 1\% noise is given in Supplementary
+Table~\STmclust. (\textbf{C}) Median Spearman correlation between the log-likelihood and the ARI of the 20 fits in A (positive:
+better-fitting mixtures agree better with the annotation). In A and B each cell is the mean over the sections of one dataset, in C the
+median; per-embedding values, including the largest ranges, are in Supplementary Tables~\STlottery{} and~\STmclust.
+Alt text: three heat maps with methods in rows and datasets in columns; ranges over random starts are large for every method, R mclust
+seed ranges are large except on STARmap, and likelihood correlates with ARI only on the cortex datasets.}
 \label{fig:robust}
 \end{figure*}
 
-\subsection{Clustering starts varied more than training seeds}
+\subsection{Single clustering starts varied more than training seeds of learned methods}
 In the crossed experiment (\vcJobsOk{} of \vcJobs{} training runs finished; Supplementary Table~\STcs), the repeated seeds reproduced the
-benchmark exactly (\vcAgreeExact{} of \vcAgreeN{} runs identical). With the Gaussian mixture, the standard deviation of ARI over starts on a
-fixed embedding was \vcWithinSDGmm{} on average over the seven groups (mean range \vcWithinRangeGmm), against \vcBetweenSDGmm{} between
-training seeds, and the within-embedding variation was the larger for all \vcNMethodsGmm{} methods. For the four learned methods the two were
-\vcWLearned{} and \vcBLearned; they were closest for SpaceFlow (\vcWSpaceflow{} and \vcBSpaceflow) and HiSTaR (\vcWHistar{} and
-\vcBHistar), whereas for GraphST (\vcWGraphst{} and \vcBGraphst) and STAGATE (\vcWStagate{} and \vcBStagate) the clustering start dominated;
-for the training-free methods the seed changes only the randomised PCA, and their between-seed variation was near zero. Keeping the most likely
-of 20 starts rather than one changed mean ARI by \vcSelGainHistar{} for HiSTaR, \vcSelGainLin{} for linear diffusion and \vcSelGainPca{} for
-PCA (\vcSelOneGmm, \vcSelThreeGmm{} and \vcSelTwentyGmm{} for 1, 3 and 20 starts over all methods). With $k$-means as a second clusterer, the
-restart variation was smaller but persisted (standard deviation \vcWithinSDKmeans{} against \vcBetweenSDKmeans{} between seeds; mean range
-\vcKmRangeMerfish--\vcKmRangeStarmap{} per dataset, above 0.03 in every dataset), whereas the order of methods did not persist on every dataset:
-the Spearman correlation between the GMM and $k$-means orderings was \vcRhoStarmap{} on STARmap and \vcRhoMerfish{} on MERFISH but
-\vcRhoDlpfc{} on DLPFC, \vcRhoBrca{} on breast cancer and \vcRhoStereo{} on Stereo-seq; GraphST, whose embedding is designed for an R mclust
-mixture, fell from \vcGmmGraphst{} to \vcKmGraphst. On these seven sections, the random start of the clustering step therefore contributed more
-variation than training, and the choice of clustering algorithm can reorder methods.
+benchmark exactly (\vcAgreeExact{} of \vcAgreeN{} runs identical). For each of the four learned methods, the variation over single
+clustering starts on a fixed embedding was larger than the variation between training seeds (standard deviation \vcWLearned{} against
+\vcBLearned{} on average): it was closest for SpaceFlow (\vcWSpaceflow{} and \vcBSpaceflow) and HiSTaR (\vcWHistar{} and \vcBHistar),
+whereas for GraphST (\vcWGraphst{} and \vcBGraphst) and STAGATE (\vcWStagate{} and \vcBStagate) the clustering start dominated. The
+training-free methods have almost no training-seed variation by design (the seed changes only the randomised PCA; linear diffusion
+\vcBLin), so over all nine methods the contrast was larger (\vcWithinSDGmm{} against \vcBetweenSDGmm{}; mean range over starts
+\vcWithinRangeGmm). Pipelines rarely use a single start. On the same seed-0 embeddings, R mclust with its default initialisation varied
+over its ten R seeds with a standard deviation of \vyMclustSdAll{} (\vyMclustSdLearned{} for the four learned methods), again more than
+between training seeds. Keeping the most likely of 20 starts gave a mean ARI of \vcSelTwentyGmm{} over all methods, against
+\vcSelOneGmm{} for the first start and \vyMeanSingleAll{} for the mean single start (best of 3: \vcSelThreeGmm); relative to the mean
+single start the gain was \vyBestTwentyMinusMeanHistar{} for HiSTaR, \vyBestTwentyMinusMeanLin{} for linear diffusion and
+\vyBestTwentyMinusMeanPca{} for PCA (Supplementary Table~\STcs).
 
 \subsection{The default fit of R mclust depends on its random seed}
-For data with more than 2000 observations, R mclust initialises the EM algorithm by hierarchical agglomeration on a random subset
-of 2000 observations drawn with R's random number generator, so its default fit depends on the R seed. The published pipelines fix
-this seed (2020 in STAGATE and GraphST, 2023 in SEDR), which makes their result reproducible but tied to an arbitrary choice. Across
-the \mcsNBig{} embeddings with more than 2000 spots or cells, changing only the R seed changed ARI by \mcsSeedMeanBig{} on average
-(up to \mcsSeedMax; \figref{fig:robust}B), and the range exceeded 0.1 for \mcsSeedGt\% of them; the STARmap sections, with about
-1050 cells, were initialised on all cells and did not vary. Initialising on all observations makes the fit deterministic, but it remained sensitive to noise far below
-the measurement noise: adding 1\% noise changed ARI by \mcsJitMean{} on average (up to \mcsJitMax; on the 18,408-bin Stereo-seq section, where one
-full-data fit takes about \mcsFullMinBig{} min, only for \mcsJitNBig{} embeddings). Among embeddings with more than 2000 observations, the full-data fit
-fell outside the range of the ten seeded fits for \mcsFullOutside\% (Supplementary Table~\STmclust).
+For data with more than 2000 observations, R mclust initialises the EM algorithm by hierarchical agglomeration on a random subset of 2000
+observations drawn with R's random number generator, so its default fit depends on the R seed \citep{scrucca2023mclustbook}. The published
+pipelines fix this seed (2020 in STAGATE and GraphST, 2023 in SEDR), which makes their result reproducible but tied to an arbitrary choice.
+Across the \mcsNBig{} embeddings with more than 2000 spots or cells, changing only the R seed changed ARI by \mcsSeedMeanBig{} on average
+(up to \mcsSeedMax; \figref{fig:robust}B), and the range exceeded 0.1 for \mcsSeedGt\% of them; the STARmap sections, with about 1050 cells,
+were initialised on all cells and did not vary. Linear diffusion and NichePCA had the largest mean seed range of the 14 embeddings (0.17;
+Supplementary Table~\STmclust). Initialising on all observations makes the fit deterministic, but it remained sensitive to noise far below
+the measurement noise: adding 1\% noise changed ARI by \mcsJitMean{} on average (up to \mcsJitMax; on the 18,408-bin Stereo-seq section,
+where one full-data fit takes about \mcsFullMinBig{} min, only for \mcsJitNBig{} embeddings). Among embeddings with more than 2000
+observations, the full-data fit fell outside the range of the ten seeded fits for \mcsFullOutside\% (Supplementary Table~\STmclust).
 
-\subsection{Selecting fits by likelihood helps on cortex but not on the other tissues}
+\subsection{Fit likelihood tracked ARI on cortex only}
 A natural fix is to run many starts and keep the most likely fit. On the same embedding and model, the best-likelihood fit beat the
-average single start by more than 0.005 ARI for \lotBLUp{} of \lotNMethods{} methods and was worse for \lotBLDown{} (Supplementary Table~\STlottery).
-Replacing each method's default clustering by matched clustering changed the group-level mean ARI (equal weight per donor or
-study) by amounts whose 95\% intervals excluded zero for only \vtNMatchedUp{} of \vtNMatched{} methods (GraphST, upwards); the others were
-unresolved, from upward shifts for HiSTaR, STAGATE and NichePCA to downward shifts for SEDR and CCST (\figref{fig:matched}F; Supplementary
-Table~\STgain). The reason is visible in \figref{fig:robust}C: likelihood and ARI were positively
-related on DLPFC (median Spearman $\rho$ \rhoDlpfcMed) and STARmap (\rhoStarmapMed) but not on MERFISH (median $\rho$
-\rhoMerfishMed; negative for \rhoNegMerfish{} of \lotNMethods{} methods), breast cancer (\rhoBrcaMed) or Stereo-seq
-(\rhoStereoMed). On MERFISH the best-fitting mixture may separate cell types rather than anatomical regions.
-Better optimisation of the mixture model is therefore not the same as better domains, and the clustering protocol alone can
-reorder methods.
+average single start by more than 0.005 ARI for \lotBLUp{} of \lotNMethods{} methods and was worse for \lotBLDown{} (Supplementary
+Table~\STlottery). The reason is visible in \figref{fig:robust}C: over the \vyRhoNMeth{} methods, the median of the per-method median
+Spearman correlation between likelihood and ARI was \vyRhoMedDlpfc{} on DLPFC and \vyRhoMedStarmap{} on STARmap, but \vyRhoMedMerfish{} on
+MERFISH (negative for \rhoNegMerfish{} of \lotNMethods{} methods), \vyRhoMedBrca{} on breast cancer and \vyRhoMedStereo{} on Stereo-seq
+(Supplementary Table~\STlottery). On MERFISH the best-fitting mixture may separate cell types rather than anatomical regions. Better
+optimisation of the mixture model is therefore not the same as better domains.
+
+\subsection{The choice of clustering algorithm reordered methods}
+With $k$-means as a second clusterer on the seven sections of the crossed design, the restart variation was smaller but persisted
+(standard deviation \vcWithinSDKmeans{} against \vcBetweenSDKmeans{} between seeds; mean range \vcKmRangeMerfish--\vcKmRangeStarmap{} per
+dataset, above 0.03 in every dataset), whereas the order of methods did not persist on every dataset: the Spearman correlation between the
+Gaussian-mixture and $k$-means orderings was \vcRhoStarmap{} on STARmap and \vcRhoMerfish{} on MERFISH but \vcRhoDlpfc{} on DLPFC,
+\vcRhoBrca{} on breast cancer and \vcRhoStereo{} on Stereo-seq (Supplementary Table~\STcs); GraphST, whose embedding is designed for an R
+mclust mixture, fell from \vcGmmGraphst{} to \vcKmGraphst. Replacing each method's default clustering by matched clustering on all 24
+sections (\figref{fig:matched}A--E) changed the group-level mean ARI by amounts whose 95\% intervals excluded zero for only
+\vtNMatchedUp{} of \vtNMatched{} methods (GraphST, upwards); the others were unresolved, from upward shifts for HiSTaR, STAGATE and
+NichePCA to downward shifts for SEDR and CCST (\figref{fig:matched}F). Over sections, \vyGainRawSig{} of the \vyGainNMeth{} changes had
+an unadjusted Wilcoxon $P<0.05$ and none remained after Holm adjustment (Supplementary Table~\STgain). The main ranking below therefore
+holds for one clustering model, the one the baselines themselves use.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{nar_fig4_protocol_v3.pdf}
-\caption{Effect of the clustering protocol on mean ARI: (\textbf{A}) DLPFC, (\textbf{B}) STARmap, (\textbf{C}) MERFISH,
-(\textbf{D}) breast cancer, (\textbf{E}) Stereo-seq (means over 12, 3, 5, 1 and 3 sections) and (\textbf{F}) the change in mean ARI when the default clustering is replaced by matched clustering, as the equal-weight mean of the seven
-donor or study effects with its 95\% hierarchical-bootstrap interval (purple: matched higher; brown: matched lower; filled: interval excludes
-zero; the second column gives the number of the seven groups in which matched clustering was higher). HiSTaR and BANKSY use a
-benchmark-assigned 3-start Gaussian mixture as default; SpaGCN, BASS and BayesSpace keep their internal clustering and are not shown. Open circles: default clustering; filled circles: matched clustering of the same embedding; line colour:
-method family. Default values come from the published pipelines (A--C) and from the standardised runner (D, E). Rows are ordered
-by the matched-clustering mean over the five datasets. SpaGCN, BASS and BayesSpace cluster internally and are not shown. Section-level values are in Supplementary Table~\STgain.}
+\caption{The clustering protocol changes mean ARI: (\textbf{A}) DLPFC, (\textbf{B}) STARmap, (\textbf{C}) MERFISH, (\textbf{D}) breast
+cancer, (\textbf{E}) Stereo-seq (means over 12, 3, 5, 1 and 3 sections) and (\textbf{F}) the change in mean ARI when the default
+clustering is replaced by matched clustering, as the equal-weight mean of the seven donor or study effects with its 95\%
+hierarchical-bootstrap interval (purple: matched higher; brown: matched lower; filled: interval excludes zero; the second column gives the
+number of the seven groups in which matched clustering was higher; group-level values in Supplementary Table~\STgain). HiSTaR and BANKSY
+use a benchmark-assigned 3-start Gaussian mixture as default. Open circles: default clustering; filled circles: matched clustering of the
+same embedding; line colour: method family. Default values come from the published pipelines (A--C) and from the standardised runner (D,
+E). Rows are ordered by the matched-clustering mean over the five datasets. SpaGCN, BASS and BayesSpace cluster internally and are not
+shown. The SEDR interval extends below the axis limit (to \vyGainSedrLo).
+Alt text: five dumbbell plots, one per dataset, comparing each method's mean ARI with its default and with matched clustering, and a
+forest plot of the change per method; the protocol changes some methods by more than 0.1 ARI in either direction.}
 \label{fig:matched}
 \end{figure*}
 
-\subsection{HiSTaR's published DLPFC accuracy was not reproduced}
-With our PyTorch port of the official code and its published defaults, HiSTaR reached a median ARI over the twelve DLPFC sections of
-0.509 (mean 0.491, 95\% bootstrap interval over sections 0.454--0.525) with the 3-start GMM, and 0.449 (mean, seed 0)
-when its embedding was clustered with R mclust as in the official pipeline, compared with a reported
-median of 0.65 over the twelve sections and 0.718 on section 151673 \citep{yu2025histar}. Fixing a bug that applies random masking at inference did not change accuracy (0.487; Supplementary Table~\SThistar).
-Possible causes include per-section tuning of the loss weights (described in the HiSTaR supplement), unpublished preprocessing,
-the shared PCA input of this benchmark (our port received the same principal components as the other methods) and the choice of
-seed; the results above show that the clustering step alone can produce per-section differences of this size.
-The official code, run in its own environment with the published defaults (\rvMsixN{} sections, three seeds), gave the same picture:
-a median over the twelve sections of \vsHistarOffMed{} (mean \vsHistarOffMean) with its own clustering, against a median of
-\vsHistarPortMed{} (mean \vsHistarPortMean) for our port in the same runner; paired by section and seed (\vsHistarPairs{} pairs; Supplementary
-Table~\SThistarpairs), the official code was ahead by \vsHistarDiffMean{} on average (SD \vsHistarDiffSD). With matched clustering the means
-were \rvMsixOffMat{} and \rvMsixOursMat. For these settings, neither the official code nor the port reproduced the published median of 0.65. We report these numbers to document what the released code and its defaults give, not to question
-the method itself.
+\subsection{A smoothing baseline was most accurate on DLPFC but not across datasets}
+Every method completed every section it applies to (all \nSections{} sections; BayesSpace, the 13 Visium sections), including the 17 jobs
+that first exceeded the memory cap, so the comparisons below have no missing cells (Supplementary Table~\STcov). With matched clustering,
+linear diffusion had a mean ARI of \meanLinDlpfc, \meanLinStarmap{} and \meanLinMerfish{} on DLPFC, STARmap and MERFISH, \meanLinBrca{} on
+breast cancer and \meanLinStereo{} on Stereo-seq (\figref{fig:accuracy}A; per-dataset values for both protocols in Supplementary
+Table~\STari). Among the original entries and both protocols, the highest dataset means were reached by \bestDlpfc{} on DLPFC
+(\bestDlpfcVal), \bestStarmap{} on STARmap (\bestStarmapVal), \bestMerfish{} on MERFISH (\bestMerfishVal), \bestBrca{} on breast cancer
+(\bestBrcaVal) and \bestStereo{} on Stereo-seq (\bestStereoVal). On DLPFC no comparator had a higher mean ARI than linear diffusion, but
+\nAheadBrca{} of \nCmpBrca{} comparators were ahead on breast cancer and \nAheadStereo{} of \nCmpStereo{} on Stereo-seq (some by less
+than 0.01), and BASS was ahead on STARmap and MERFISH. On breast cancer and Stereo-seq the methods were close to each other, and PCA
+without any smoothing was also ahead of linear diffusion (\meanPcaBrca{} against \meanLinBrca{} on breast cancer, \meanPcaStereo{}
+against \meanLinStereo{} on Stereo-seq): smoothing with the settings fixed on DLPFC did not help on these two datasets, where counts per
+observation are higher (median about 21,000 on breast cancer and 7100 to 14,000 on Stereo-seq, against 2000 to 5300 on DLPFC;
+Supplementary Table~\STqc). Whether depth or tissue explains this was not tested.
 
-\subsection{Released code of one method selects the reported epoch using the labels}
-Spatial-MGCN's released test scripts (repository commit cf4412d: \texttt{DLPFC\_test.py}, line 125, and
-\texttt{HBC\_test.py}, line 123) compute ARI against the annotation at every training epoch and keep the best epoch for reporting. Applying the same selection rule in our runs (seed 0, \mgcnLeakN{} sections),
-this label-selected epoch had a mean ARI of \mgcnOracleDlpfc{} on DLPFC, \mgcnOracleStarmap{} on STARmap and \mgcnOracleMerfish{}
-on MERFISH, against \mgcnFinalDlpfc, \mgcnFinalStarmap{} and \mgcnFinalMerfish{} for the final epoch used in our benchmark, an
-inflation of \mgcnLeakDlpfc{} on DLPFC, the dataset the released scripts target, and \mgcnLeak{} on average over all three datasets (\mgcnLeakStarmap{} on STARmap, where we applied the rule ourselves; Supplementary Table~\STepoch). Recording ARI after every epoch
-(rerun with the unchanged adapter, which reproduced the stored final-epoch and label-selected ARI on all \vfMgN{} sections; Supplementary
-Table~\STmgcnep{} and Supplementary Figure~\SFmgcn) showed that ARI mostly peaked early and then declined: the selected epoch was epoch 0,
-the embedding of the untrained network, on two of the three STARmap sections (range \vfMgBestEpMinStarmap--\vfMgBestEpMaxStarmap), had a median of
-\vfMgBestEpMerfish{} on MERFISH (\vfMgBestEpMinMerfish--\vfMgBestEpMaxMerfish) and \vfMgBestEpDlpfc{} on DLPFC
-(\vfMgBestEpMinDlpfc--\vfMgBestEpMaxDlpfc) of \vfMgNEpochs{} epochs, and with the $k$-means seed fixed, ARI still varied between
-neighbouring late epochs (standard deviation \vfMgEpSD{} over the last 50 epochs). The maximum over epochs therefore selects mostly early,
-unconverged states and favourable clustering noise. We did not verify whether the published numbers were obtained with these scripts; we report what the released scripts do, not the
-reporting workflow of the original paper. Selecting a run, epoch or seed by
-agreement with the labels is a form of label leakage: on DLPFC it makes the method look competitive with the training-free
-baselines (\mgcnOracleDlpfc{} against \meanLinDlpfc) when its label-free result is not. On the breast cancer section, for which
-the released repository provides a configuration, the inflation was smaller (\mgcnLeakBrca{} ARI over \mgcnLeakBrcaN{} seeds), but that is a tuned configuration that can carry its own label influence. The \mgcnLeakN{} sections of that
-comparison are the seed-0 runs on DLPFC, STARmap and MERFISH. With three label-free stopping rules applied to the same runs (\rvAnineNsec{}
-sections: all 24 except Stereo-seq E10.5 E1S1, where every seed exceeded the memory cap; three seeds; the embeddings of all three rules clustered
-with the same $k$-means seed and ten starts, so that clustering randomness is shared between rules), Spatial-MGCN reached \rvAnineF{} with its default
-epoch, \rvAnineP{} with a loss-plateau rule and \rvAnineL{} at the final epoch, against \rvAnineLab{} with the label-selected epoch: no
-label-free rule recovers the reported accuracy (plateau minus default \rvAninePF, 95\% interval \rvAninePFLo{} to \rvAninePFHi). An automated screen of the released
-repositories (11 benchmarked methods and three further spatial methods) for other patterns of label use, with every candidate line read by hand, is reported in Supplementary
-Table~\STaudit{} and Supplementary Note~\SNaudit.
+Over all groups, the 95\% interval of the difference was above zero for \nRobBetter{} of \nRobTot{} comparators (\figref{fig:accuracy}B;
+Supplementary Table~\STstatsrob): \listRobBetter. One of these, BayesSpace, was run on \vyBsGroups{} groups only and its lower limit was
+\vyBsLo, so we regard it as unresolved: \vyNBetterResolved{} of \nRobTot{} comparisons favoured the baseline and \vyNUnresWithBs{} were unresolved (BayesSpace, \listRobUnres; for example BASS $\Delta$
+\robDBass, 95\% interval \robLoBass{} to \robHiBass, and BANKSY $\lambda=0.8$ \robDBanksyHi, \robLoBanksyHi{} to \robHiBanksyHi), and no
+comparator was equivalent to the baseline within $\pm\statMargin$ ARI. With the exact sign-flip test over the seven groups, \vyNSigRaw{}
+comparisons (\vyRawList) had an unadjusted $P$ of \vyRawP{} and none remained significant after Holm adjustment (smallest adjusted $P$
+\vyMinHolm; Supplementary Table~\STpaired). The between-group standard deviation of the differences was \vySdGroups{} (median over
+comparisons), so with 7 groups the exact test reaches 80\% power only for differences of about \vyMde{} ARI; the 0.02 to 0.05 gains usually
+reported would need about \vyNGroupsFive{} to \vyNGroupsThree{} independent datasets or donors to show. Because the reference was chosen
+after the means were inspected, these comparisons are exploratory.
 
-\subsection{Five further methods that ran on every dataset did not change the picture on the original sections}
-On the 24 original sections, linear diffusion was ahead of each of the five added methods that ran on every dataset: CellCharter by
-\rvCellCharterD{} ARI (95\% interval \rvCellCharterLo{} to \rvCellCharterHi), MENDER by \rvMENDERD{} (\rvMENDERLo{} to \rvMENDERHi),
-DR-SC by \rvDRSCD{} (\rvDRSCLo{} to \rvDRSCHi), PRECAST by \rvPRECASTD{} (\rvPRECASTLo{} to \rvPRECASTHi) and SpatialPCA by
-\rvSpatialPCAD{} (\rvSpatialPCALo{} to \rvSpatialPCAHi; Supplementary Table~\STextra). SpatialPCA was the closest on DLPFC
-(\rvSpatialPCADlpfc{} against \rvLinDlpfc{} for linear diffusion in the same runner) but low on the targeted-panel data (STARmap
-\rvSpatialPCAStarmap, MERFISH \rvSpatialPCAMerfish); CellCharter and MENDER were the closest on the single-cell brain data (STARmap
-\rvCellCharterStarmap{} and \rvMENDERStarmap, MERFISH \rvCellCharterMerfish{} and \rvMENDERMerfish). These are five complete comparisons. Zero-shot Novae,
-without fine-tuning, completed \vsNovaeN{} sections in \vsNovaeG{} groups (it failed on the MERFISH sections); paired on those sections, linear
-diffusion was ahead by \vsNovaeD{} (\vsNovaeLo{} to \vsNovaeHi; Supplementary Table~\STextra). The multi-sample BASS fit was more accurate than
-single-section BASS on DLPFC (\rvMfiveDlpfcMulti{} against \rvMfiveDlpfcSingle) and MERFISH (\rvMfiveMerfishMulti{} against
-\rvMfiveMerfishSingle; DLPFC, two jobs exceeded the memory cap) and could not be separated from linear diffusion (\rvBassMultiD,
-\rvBassMultiLo{} to \rvBassMultiHi, four groups); on MERFISH it was the most accurate result of the study, which is in line with the authors'
-design of BASS for multi-sample data.
+The overall picture depends on the DLPFC donors. Leaving out one of the other datasets at a time, the baseline remained ahead of
+\nDropMin{} to \nDropMax{} of the 16 comparators (without STARmap \nDropStarmap, MERFISH \nDropMerfish, breast cancer \nDropBrca{} and
+Stereo-seq \nDropStereo). Leaving out all twelve DLPFC sections (four groups), \vtNBetterN{} comparisons favoured diffusion and \vtNWorseN{}
+favoured the comparator: BASS was ahead in all \vyBassNoDlpfcSigns{} remaining groups (\vtBassN, 95\% interval \vtBassNLo{} to
+\vtBassNHi; exact $P=\vyBassNoDlpfcP$, the smallest possible with four groups). Weighting the five datasets equally, \vtNBetterD{} of
+\vtNComp{} comparisons favoured diffusion and \vtNUnresD{} were unresolved, and BASS was ahead (linear diffusion minus BASS \vtBassD, 95\% interval \vtBassDLo{} to \vtBassDHi; Supplementary
+Table~\STpaired). Ranked on all \rankSections{} sections (rank frequencies are conditional on the datasets and methods included), BASS was
+first in \pBestBass{} of the bootstrap resamples and linear diffusion in \pBestLin, and no other method in more than \pBestThirdVal; this
+order reversed when every dataset was taken from the standardised runner (\pBestBassRunner{} and \pBestLinRunner; Supplementary
+Tables~\STranks{} and~\STstatsrunner). With each method's default clustering \nStdBetter{} of \nStdTot{} comparisons favoured the baseline
+and \nStdUnres{} were unresolved (Supplementary Table~\STstats).
 
-\subsection{On three held-out whole-brain MERFISH sections from one mouse the baseline ranked fifth}
-On the three Allen MERFISH sections (CCF divisions as labels), \rvAllenOk{} of \rvAllenJobs{} jobs of the original methods finished
-(Supplementary Table~\STallen). Linear diffusion reached a mean ARI of \rvAllenLin{} and ranked \rvAllenRankLin{} among the \rvAllenNRanked{} methods with results on all three sections
-(completion by method and seed in Supplementary Table~\STallencomp), behind SpaceFlow (\rvAllenSpaceflow), NichePCA (\rvAllenNichepca), MENDER (\rvAllenMender)
-and CellCharter (\rvAllenCellcharter), and ahead of BASS (\rvAllenBass), BANKSY $\lambda=0.8$ (\rvAllenBanksyHi), STAGATE
-(\rvAllenStagate), HiSTaR (\rvAllenHistar), AnisoST (\rvAllenAnisost) and PCA (\rvAllenPca). With three sections from one animal these
-are descriptive means without intervals. Several methods did not complete: GraphST (8 of 9 jobs) and Spatial-MGCN (9 of 9) exceeded the
-30 GB cap, as did 3 of 9 DeepST jobs; SEDR (an error in its R mclust call) and SpaGCN (its length-scale search did not converge on these
-coordinates) failed on every job; and 7 jobs (DeepST 3, CCST 3, BASS 1) were stopped by the server and failed again on every repeat. The
-methods that ranked ahead of the baseline aggregate neighbourhood composition (NichePCA, MENDER, CellCharter) or learn with spatial
-regularisation (SpaceFlow), We hypothesise, without having tested it, that on single-cell data regions are defined partly by cell composition,
-which plain smoothing of expression does not capture. On the osmFISH and BaristaSeq sections, whose labels are of undocumented origin, results
-are given in Supplementary Table~\STsdm{} without interpretation.
+Leaving out the datasets whose labels were drawn by a benchmarked method's authors or made by clustering (STARmap, MERFISH and
+Stereo-seq; DLPFC and breast cancer remain), \vyNoLabBetter{} of \vyNoLabTot{} comparisons favoured the baseline (\vyNoLabList) and
+\vyNoLabUnres{} were unresolved (Supplementary Table~\STstatsexpert). Restricted to the three brain datasets, \nRobBetterBrain{} of \nRobTotBrain{} favoured the baseline and \nRobUnresBrain{} were unresolved (Supplementary Table~\STstatsbrain). Excluding the MOSTA Cavity bins from scoring (seed-0 reruns of the
+original methods, \vcCavN{} predictions; SEDR failed on these sections) raised ARI by \vcCavMeanChange{} on average and changed the order of
+methods (Spearman \vcCavRho{} between the two orders; Supplementary Table~\STcavity); linear diffusion rose from \vcCavLinAll{} to
+\vcCavLinNo{} but fell from rank \vcCavRankAll{} to \vcCavRankNo{} of \vcCavNMethods. BayesSpace, not run on Stereo-seq in the main
+benchmark, completed \vfBsStSecOk{} of the \vfBsStSecAll{} Stereo-seq sections with its square-lattice setting (on \vfBsStFailSec{}, the
+largest section, every seed exceeded the 30 GB cap); on those two sections its mean ARI was \vfBsStMean, rank \vfBsStRank{} of
+\vfBsStNMeth{} configurations (\vfBsStBest{} \vfBsStBestV; seed standard deviation \vfBsStSeedSD), while linear diffusion was
+\vyStLinRank{}th (\vfBsStLin), below PCA (\vyStPca; Supplementary Table~\STbsst). The breast cancer annotation has 20 regions of four
+histological classes; scored against the four classes with $K=4$, every method with an embedding reached a low ARI
+(\brcaCoarseLo--\brcaCoarseHi; \vyBrcaNear{} of \vyBrcaN{} between 0.18 and 0.21) and the order changed (\brcaCoarseTop{} highest; linear
+diffusion \brcaCoarseLin; Supplementary Table~\STbrca). Example partitions are shown in \figref{fig:maps}A and, for breast cancer and
+Stereo-seq, in Supplementary Figure~\SFmapsnew.
 
-\subsection{In simulation, the advantage of smoothing fell as layered domains narrowed}
-In the simulation (\figref{fig:sim}; \rvSimN{} finished jobs), linear diffusion recovered wide layered bands almost perfectly (ARI
-\rvSimFullLinAone{} at $m=1$, against \rvSimFullPcaAone{} for PCA), and its advantage over PCA fell steadily as the bands narrowed, to
-\rvSimDAseven{} at $m=7$: $\Delta(m=1)-\Delta(m=7)=\rvSimHone$ (95\% interval \rvSimHoneLo{} to \rvSimHoneHi; H1 supported). On random blocks
-of side 3, smoothing was harmful: linear diffusion reached \rvSimFullLinBthree{} against \rvSimFullPcaBthree{} for PCA ($\Delta$
-\rvSimDBthree), and the contrast with $m=7$ was \rvSimHtwo{} (\rvSimHtwoLo{} to \rvSimHtwoHi; H2 supported); the advantage returned as the
-blocks grew (\rvSimDBtwenty{} at $w=20$). The edge-preserving variant AnisoST did not collapse on small blocks (\rvSimFullAnisostBthree{} at
-$w=3$), and several deep and Bayesian methods also stayed accurate there in the reduced design (one tissue, seed 0, no interval): DeepST
-\rvSimRedDeepstBthree, STAGATE \rvSimRedStagateBthree, GraphST \rvSimRedGraphstBthree{} and BASS \rvSimRedBassBthree, whereas CCST
-(\rvSimRedCcstBthree), Spatial-MGCN (\rvSimRedMgcnBthree) and SpaceFlow (\rvSimRedSpaceflowBthree) did not. Within the band geometry the simulation isolates narrowing: under this simulator, the advantage of smoothing fell as layered
-domains narrowed. The contrast between narrow bands and small random blocks also changes the geometry and fragmentation of the domains, so it
-does not isolate domain size, and the tier-3 entries are single tissues with seed 0 and are descriptive. The simulation uses one expression
-profile (DLPFC section 151507); tissues are paired by replicate index and resampled with replacement for each contrast. In this simulation domains differ only by expression and not by cell composition, so it does not address the
-single-cell results above.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{nar_fig2_accuracy.pdf}
+\caption{Accuracy with matched clustering (every embedding clustered with the same 20-start Gaussian mixture; SpaGCN, BASS and BayesSpace
+use their internal clustering). $n=\nSections$ sections (12 DLPFC, 3 STARmap, 5 MERFISH, 1 breast cancer, 3 Stereo-seq); values are means
+over seeds. STARmap: mouse medial prefrontal cortex; MERFISH: mouse hypothalamus; Stereo-seq: mouse embryo. (\textbf{A}) Mean ARI per
+dataset, brain datasets left of the white rule; rows ordered by the mean over datasets, BayesSpace (Visium only) last; dots mark the method
+family. (\textbf{B}) Linear diffusion minus each method, with 95\% intervals from a hierarchical bootstrap over \statClusters{} groups
+(three DLPFC donors, STARmap, MERFISH, breast cancer, Stereo-seq; five of the seven groups are brain tissue). Circles and lines: filled,
+interval above zero; open, unresolved; BayesSpace (four groups, lower limit \vyBsLo) is drawn filled but is unresolved in practice. Small
+dark triangles: mean difference on the three brain datasets (filled) and on breast cancer and Stereo-seq (open), without intervals (per
+dataset in Supplementary Table~\STstatsrob). Grey band: equivalence margin of $\pm\statMargin$ ARI. BANKSY was run with two $\lambda$
+values, so the 17 rows are 16 comparators and the reference. (\textbf{C}) Rank in the bootstrap (dot: median; line: 95\% interval; 16
+methods ranked); numbers give the probability of ranking first when at least 0.01 (all values in Supplementary Table~\STranks). Ranks use
+all \rankSections{} sections (BayesSpace, run on the Visium data only, is not ranked). Linear diffusion was chosen as the reference after
+seeing the means, so this comparison is exploratory.
+Alt text: a heat map of mean ARI for 17 methods across five datasets, a forest plot of the ARI difference between linear diffusion and each
+method with 95\% bootstrap intervals, and bootstrap rank intervals in which BASS and linear diffusion most often rank first.}
+\label{fig:accuracy}
+\end{figure*}
+
+\subsection{Smoothing helped away from domain boundaries and failed on small simulated domains}
+Scoring each annotated spot or cell as correct when its cluster maps to its domain under a one-to-one matching, and comparing linear
+diffusion with PCA on all 24 sections (three seeds; Supplementary Table~\STbound), the gain of diffusion was small next to annotation
+boundaries (\vcBoundOne{} accuracy for spots one spacing from another domain, equal-weight mean of the seven groups) and grew with the
+distance from the boundary (\vcBoundTwo{} at two spacings, \vcBoundMid{} at three to four, \vcBoundFar{} at five to eight and \vcBoundDeep{}
+beyond eight). In the breast cancer section and the Stereo-seq sections the gain was close to zero or negative at every distance (beyond
+eight spacings \vcBoundDeepBrca{} and \vcBoundDeepStereo{}). In physical units (Visium, MERFISH and Stereo-seq, \vxNGroups{} groups; Further
+checks (vi); Supplementary Table~\STboundphys) the gain was \vxDOne{} within 100~\textmu m of a boundary, \vxDTwo{} at 100--250~\textmu m,
+\vxDThree{} at 250--500~\textmu m and \vxDFour{} beyond 500~\textmu m. By the area of the annotated domain, however, the gain was largest for
+the smallest domains in each of the \vxAMulti{} groups with domains in more than one size class (group means \vxAOne{} below 0.1~mm$^2$, in
+\vxAOneN{} groups, \vxATwo{} at 0.1--0.5~mm$^2$, \vxAThree{} at 0.5--2~mm$^2$ and \vxAFour{} above 2~mm$^2$), and it was negative for the
+largest domains of the breast cancer section (\vxALargeBrca) and the Stereo-seq sections (\vxALargeStereo); domain prevalence showed no
+consistent pattern (\vcPrevSmall{} for domains with less than 5\% of the spots, in the \vcPrevSmallN{} groups that have them, against
+\vcPrevLarge{} for domains above 20\%). These are descriptive, the size classes are unevenly filled across datasets, and distance from a
+boundary and domain size are not separated by this analysis. The six-nearest-neighbour graph spans about one spot spacing on Visium
+(median \vcKnnVisium{}~\textmu m), about \vxKnnMerfish{}~\textmu m on MERFISH and \vxKnnStereo{}~\textmu m on Stereo-seq, and ten smoothing
+steps reach further. The edge-preserving variant AnisoST did not improve on linear diffusion overall (MERFISH: 0.363 vs 0.497), although on
+DLPFC it was more accurate on spots at layer boundaries (by \vsBoundMean{} on average; \vsBoundBrA, \vsBoundBrB{} and \vsBoundBrC{} in the
+three donors, descriptive with three groups; Supplementary Figure~\SFboundary). A possible reason is that at single-cell resolution
+neighbouring cells often differ by cell type, so an edge-preserving rule may block the smoothing needed to reveal regions.
+
+In the simulation (\figref{fig:sim}; \rvSimN{} finished jobs), which illustrates a fixed smoothing scale rather than tissue biology, linear
+diffusion recovered wide layered bands almost perfectly (ARI \rvSimFullLinAone{} at $m=1$, against \rvSimFullPcaAone{} for PCA), and its
+advantage over PCA fell steadily as the bands narrowed, to \rvSimDAseven{} at $m=7$: $\Delta(m=1)-\Delta(m=7)=\rvSimHone$ (95\% interval
+\rvSimHoneLo{} to \rvSimHoneHi; H1 supported). On random blocks of side 3, smoothing was harmful: linear diffusion reached
+\rvSimFullLinBthree{} against \rvSimFullPcaBthree{} for PCA ($\Delta$ \rvSimDBthree), and the contrast with $m=7$ was \rvSimHtwo{}
+(\rvSimHtwoLo{} to \rvSimHtwoHi; H2 supported); the advantage returned as the blocks grew (\rvSimDBtwenty{} at $w=20$). On these small
+blocks AnisoST (\rvSimFullAnisostBthree) and HiSTaR (\rvSimFullHistarBthree) stayed accurate, and so did four of the seven methods of the
+reduced design (one tissue, seed 0, no interval): DeepST \rvSimRedDeepstBthree, STAGATE \rvSimRedStagateBthree, GraphST
+\rvSimRedGraphstBthree{} and BASS \rvSimRedBassBthree, whereas CCST (\rvSimRedCcstBthree), Spatial-MGCN (\rvSimRedMgcnBthree) and SpaceFlow
+(\rvSimRedSpaceflowBthree) did not. The contrast between narrow bands and small random blocks also changes the geometry and fragmentation
+of the domains, so it does not isolate domain size, and the reduced-design entries are single tissues with seed 0 and are descriptive. The
+simulation uses one expression profile (DLPFC section 151507, a development section), its noise level let PCA reach \rvSimFullPcaAone{}
+against \meanPcaDlpfc{} on real DLPFC, and domains differ only by expression and not by cell composition.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth,trim=0 207.5 0 10.5,clip]{nar_fig5_maps.pdf}\\[-1pt]
+\includegraphics[width=0.7\linewidth,trim=60 0 60 374.5,clip]{nar_fig5_maps.pdf}\\[3pt]
+{\raggedright\sffamily\fontsize{9.5}{11}\selectfont\textbf{B}\par}
+\includegraphics[width=\linewidth]{nar_fig_allen_maps_v7.pdf}
+\caption{Domains found by the methods on two sections (seed 0; each method's default clustering; ARI in each title; predicted clusters
+were matched to the annotated domains with the Hungarian algorithm for display only, so a colour means the matched domain).
+(\textbf{A}) DLPFC section 151673 (donor 3, not used for development; standardised runner; GraphST without label refinement): the
+manual annotation and nine of the 16 methods, chosen to span the accuracy range, ordered by ARI (default clustering; the primary analysis uses matched clustering); spots without annotation are light grey. (\textbf{B}) The
+held-out Allen MERFISH section ABCA1-085 (the middle of the three sections chosen by the fixed anterior--posterior rule) with the CCF
+divisions as annotation and the eleven methods with results on it, including MENDER and CellCharter; section-level ARI, whereas over the
+three sections linear diffusion ranked fifth (Supplementary Table~\STallen). CTXsp, cortical subplate; HPF, hippocampal formation; HY,
+hypothalamus; OLF, olfactory areas; STR, striatum; TH, thalamus; VL, lateral ventricle; cm, cranial nerves; lfbs, lateral forebrain
+bundle system; mfbs, medial forebrain bundle system. Where each partition disagrees with the annotation is shown in Supplementary
+Figure~\SFmisassign; maps for breast cancer and Stereo-seq are in Supplementary Figure~\SFmapsnew.
+Alt text: two grids of tissue maps, one for a DLPFC section and one for a whole-brain MERFISH section, each starting with the annotation
+and followed by the domains of each method ordered by ARI.}
+\label{fig:maps}
+\end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{nar_fig6_simulation.pdf}
-\caption{Pre-registered simulation of domain size (120~$\times$~120 spots, six domains with the expression profiles of the six layers of DLPFC
-section 151507). (\textbf{A}, \textbf{B}) Mean ARI of the eight methods of the full design (five tissues $\times$ three seeds per setting)
-against the number of band repeats $m$ (A; larger $m$ = narrower bands) and the side $w$ of random square blocks (B). (\textbf{C}) Linear
-diffusion minus PCA per setting with 95\% intervals from a bootstrap over the five tissues (blue: above zero). (\textbf{D}) The seven most
-expensive methods in the reduced design (one tissue per setting, seed 0): single values, no interval. SEDR failed on every tissue and is
-not shown.}
+\caption{Simulation of domain size (120~$\times$~120 spots, six domains with the expression profiles of the six layers of DLPFC section
+151507). (\textbf{A}, \textbf{B}) Mean ARI of the eight methods of the full design (five tissues $\times$ three seeds per setting) against
+the number of band repeats $m$ (A; larger $m$ = narrower bands) and the side $w$ of random square blocks (B). (\textbf{C}) Linear diffusion
+minus PCA per setting with 95\% intervals from a bootstrap over the five tissues (blue: point estimate above zero; brown: below zero;
+intervals narrower than the dot are not visible). (\textbf{D}) The seven most expensive methods in the reduced design (one tissue per
+setting, seed 0): single values, no interval. SEDR failed on every tissue and is not shown; BayesSpace was not run on the simulated lattice.
+Alt text: line plots of ARI against band repeats and block size for eight methods, a dot plot of the diffusion-minus-PCA difference per
+setting that is positive for wide bands and strongly negative for small blocks, and a table of single values for seven further methods.}
 \label{fig:sim}
 \end{figure*}
 
-\subsection{Equal tuning of the training-free methods did not change their order}
+\subsection{Neighbourhood-composition methods led on whole-brain MERFISH sections}
+Six added methods were run (five on every dataset, and Novae, zero-shot, on \vsNovaeN{} sections); none of their \vyAddRuns{} finished runs
+collapsed to one or two clusters (Further checks (vii)). On the 24 original sections, each with its own clustering, the five added methods
+that ran on every dataset had lower mean ARI than linear diffusion: CellCharter by \rvCellCharterD{} ARI (95\% interval
+\rvCellCharterLo{} to \rvCellCharterHi), MENDER by \rvMENDERD{} (\rvMENDERLo{} to \rvMENDERHi), DR-SC by \rvDRSCD{} (\rvDRSCLo{} to
+\rvDRSCHi), PRECAST by \rvPRECASTD{} (\rvPRECASTLo{} to \rvPRECASTHi) and SpatialPCA by \rvSpatialPCAD{} (\rvSpatialPCALo{} to
+\rvSpatialPCAHi; Supplementary Table~\STextra). Most of that gap came from DLPFC (CellCharter \rvCellCharterDlpfc{} and MENDER
+\rvMENDERDlpfc{} against \rvLinDlpfc{} for linear diffusion in the same runner); CellCharter and MENDER were the closest on the single-cell
+brain data (STARmap \rvCellCharterStarmap{} and \rvMENDERStarmap, MERFISH \rvCellCharterMerfish{} and \rvMENDERMerfish). SpatialPCA was the
+closest on DLPFC (\rvSpatialPCADlpfc) but low on the targeted-panel and Stereo-seq data (STARmap \rvSpatialPCAStarmap, MERFISH
+\rvSpatialPCAMerfish); there its largest cluster held a median of \vySpcaShareMerfish\% of the MERFISH cells and \vySpcaShareStereo\% of the
+Stereo-seq bins (\vySpcaShareDlpfc\% on DLPFC). Because we ran it with its DLPFC tutorial settings everywhere and its kernel bandwidth
+depends on the coordinate scale, its low values outside Visium may reflect a setting that did not transfer, and we do not interpret the
+baseline's lead over SpatialPCA there. Zero-shot Novae completed \vsNovaeN{} sections in \vsNovaeG{} groups (it failed on the MERFISH
+sections); paired on those sections, linear diffusion was ahead by \vsNovaeD{} (\vsNovaeLo{} to \vsNovaeHi). Multi-sample BASS, which pools
+the sections of a donor or animal and so uses more data per fit, was more accurate than single-section BASS on DLPFC
+(\rvMfiveDlpfcMulti{} against \rvMfiveDlpfcSingle) and MERFISH (\rvMfiveMerfishMulti{} against \rvMfiveMerfishSingle) and could not be
+separated from linear diffusion (\rvBassMultiD, \rvBassMultiLo{} to \rvBassMultiHi, four groups); on DLPFC the records of two sections of
+donor Br5595 for seed 2 were stopped by the server's memory guard (peak 7.7 GB, below the cap) and failed again on repeat, so the DLPFC mean
+uses the other 34 of 36 section and seed results.
+
+On the three held-out Allen MERFISH sections (CCF divisions as labels), \rvAllenOk{} of \rvAllenJobs{} jobs of the original methods finished
+(Supplementary Table~\STallen). Four methods had higher mean ARI than linear diffusion (SpaceFlow \rvAllenSpaceflow, NichePCA
+\rvAllenNichepca, MENDER \rvAllenMender{} and CellCharter \rvAllenCellcharter, against \rvAllenLin); the gaps were small and no interval is
+possible with one animal. Behind it were BASS (\rvAllenBass), BANKSY $\lambda=0.8$ (\rvAllenBanksyHi), STAGATE (\rvAllenStagate), HiSTaR
+(\rvAllenHistar), AnisoST (\rvAllenAnisost) and PCA (\rvAllenPca; \rvAllenNRanked{} methods with results on all three sections, completion
+by method and seed in Supplementary Table~\STallencomp). On the middle section linear diffusion had the highest ARI, followed closely by
+NichePCA, CellCharter and MENDER (\figref{fig:maps}B). The ranking is among methods that ran on CPU within 30 GB: GraphST (8 of 9 jobs) and
+Spatial-MGCN (9 of 9) exceeded the cap, as did 3 of 9 DeepST jobs; SEDR (an error in its R mclust call) and SpaGCN (its length-scale search
+did not converge on these coordinates) failed on every job; and 7 jobs (DeepST 3, CCST 3, BASS 1) were stopped by the server and failed
+again on every repeat. The methods with higher means aggregate neighbourhood composition (NichePCA, MENDER, CellCharter) or learn with
+spatial regularisation (SpaceFlow). We hypothesise that on single-cell data regions are defined partly by cell composition, which plain
+smoothing of expression does not capture. On the osmFISH and BaristaSeq sections, whose label origin is not documented in the release we
+used, results are given in Supplementary Table~\STsdm{} without interpretation; there SpatialPCA put \vySpcaShareBaristaLo--\vySpcaShareBaristaHi\%
+of the BaristaSeq cells into one cluster, which we regard as a failed run rather than a result.
+
+
+\subsection{Equal tuning left linear diffusion first among training-free methods}
 When each training-free method chose one of ten settings on the development sections (Table~\ref{tab:tuning}), linear diffusion chose 15
 instead of 30 principal components, AnisoST a larger neighbourhood and more steps, NichePCA four instead of six neighbours, PCA 50
-components, and BANKSY kept its benchmark setting. On the 18 test sections the tuned settings changed accuracy little (tuning gain of
-linear diffusion \rvRfiveGainLin, 95\% interval \rvRfiveGainLinLo{} to \rvRfiveGainLinHi; AnisoST \rvRfiveGainAnisost; NichePCA
-\rvRfiveGainNichepca): the gains seen on the development sections did not carry over. Tuned linear diffusion ranked first
-(\rvRfiveTunedLin), followed by AnisoST (\rvRfiveTunedAnisost), BANKSY (\rvRfiveTunedBanksy), NichePCA (\rvRfiveTunedNichepca) and PCA
-(\rvRfiveTunedPca); it was ahead of tuned PCA (\rvRfivePcaD, \rvRfivePcaLo{} to \rvRfivePcaHi) and could not be separated from tuned
-AnisoST (\rvRfiveAnisostD, \rvRfiveAnisostLo{} to \rvRfiveAnisostHi), BANKSY (\rvRfiveBanksyD, \rvRfiveBanksyLo{} to \rvRfiveBanksyHi)
-or NichePCA (\rvRfiveNichepcaD, \rvRfiveNichepcaLo{} to \rvRfiveNichepcaHi). The advantage of the baseline among training-free methods is
-therefore not a result of tuning the baseline alone; the conclusion is limited to the five training-free methods assessed, and whether
-tuning the deep methods would change their position was not tested.
+components, and BANKSY kept its benchmark setting. The baseline's starting setting had already been chosen on DLPFC donor 1, four of the
+six development sections, whereas the others started from published defaults. On the 18 test sections the tuned settings changed accuracy
+little (tuning gain of linear diffusion \vsGainLin, 95\% interval \vsGainLinLo{} to \vsGainLinHi; AnisoST \vsGainAnisost; NichePCA
+\vsGainNichepca): gains seen on the development sections did not carry over to the test sections, which is expected when clustering starts
+alone vary by \vcWithinSDGmm{} ARI. Tuned linear diffusion ranked first (\rvRfiveTunedLin), followed by AnisoST (\rvRfiveTunedAnisost),
+BANKSY (\rvRfiveTunedBanksy), NichePCA (\rvRfiveTunedNichepca) and PCA (\rvRfiveTunedPca); AnisoST and BANKSY swapped places 2 and 3
+relative to the untuned settings. Tuned linear diffusion was ahead of tuned PCA (\rvRfivePcaD, \rvRfivePcaLo{} to \rvRfivePcaHi) and could
+not be separated from tuned AnisoST (\rvRfiveAnisostD, \rvRfiveAnisostLo{} to \rvRfiveAnisostHi), BANKSY (\rvRfiveBanksyD,
+\rvRfiveBanksyLo{} to \rvRfiveBanksyHi) or NichePCA (\rvRfiveNichepcaD, \rvRfiveNichepcaLo{} to \rvRfiveNichepcaHi). The STARmap and
+MERFISH test sections share their study with a development section. The deep and Bayesian methods were not tuned, so every comparison
+with them in this paper is at published defaults.
 
 \begin{table*}[t]
 \caption{Equal-tuning arm: ten settings per method on the six development sections (seed 0); score = mean over the three development
-datasets of the per-dataset mean ARI. Test columns: the same \vsTabSections{} test sections and seeds 0--2 for both arms, equal weight per donor or study;
-gain = tuned minus untuned; last column: tuned linear diffusion minus the tuned method; 95\% intervals from the hierarchical bootstrap. Some test
-sections come from studies that also contributed development sections (DLPFC donors Br5595 and Br8100 are separate donors, but STARmap and
-MERFISH test sections share their study with a development section).}
+datasets of the per-dataset mean ARI. The starting setting of linear diffusion had been chosen on DLPFC donor 1 (four of the six
+development sections); the other methods started from published defaults. Test columns: the same \vsTabSections{} test sections and
+seeds 0--2 for both arms, equal weight per donor or study; gain = tuned minus untuned; last column: tuned linear diffusion minus the tuned
+method; 95\% intervals from the hierarchical bootstrap; bold: interval excludes zero. DLPFC donors Br5595 and Br8100 are separate donors,
+but the STARmap and MERFISH test sections share their study with a development section.}
 \label{tab:tuning}
-\centering\small
-\begin{tabular}{lccccc}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-Method & Dev. score, untuned $\to$ tuned & Test ARI, untuned & Test ARI, tuned & Gain (95\% interval) & LD $-$ method, tuned (95\% interval) \\
+Method & \begin{tabular}[c]{@{}c@{}}Dev.\ score\\untuned $\to$ tuned\end{tabular} & \begin{tabular}[c]{@{}c@{}}Test ARI\\untuned\end{tabular} &
+\begin{tabular}[c]{@{}c@{}}Test ARI\\tuned\end{tabular} & \begin{tabular}[c]{@{}c@{}}Gain\\(95\% interval)\end{tabular} &
+\begin{tabular}[c]{@{}c@{}}Linear diffusion $-$ method\\(95\% interval)\end{tabular} \\
 \midrule
 Linear diffusion & \rvRfiveDevALin{} $\to$ \rvRfiveDevLin & \vsUntunedLin & \vsTunedLin & \vsGainLin{} (\vsGainLinLo, \vsGainLinHi) & reference \\
 AnisoST & \rvRfiveDevAAnisost{} $\to$ \rvRfiveDevAnisost & \vsUntunedAnisost & \vsTunedAnisost & \vsGainAnisost{} (\vsGainAnisostLo, \vsGainAnisostHi) & \rvRfiveAnisostD{} (\rvRfiveAnisostLo, \rvRfiveAnisostHi) \\
 BANKSY & \rvRfiveDevABanksy{} $\to$ \rvRfiveDevBanksy & \vsUntunedBanksy & \vsTunedBanksy & unchanged setting & \rvRfiveBanksyD{} (\rvRfiveBanksyLo, \rvRfiveBanksyHi) \\
 NichePCA & \rvRfiveDevANichepca{} $\to$ \rvRfiveDevNichepca & \vsUntunedNichepca & \vsTunedNichepca & \vsGainNichepca{} (\vsGainNichepcaLo, \vsGainNichepcaHi) & \rvRfiveNichepcaD{} (\rvRfiveNichepcaLo, \rvRfiveNichepcaHi) \\
-PCA & \rvRfiveDevAPca{} $\to$ \rvRfiveDevPca & \vsUntunedPca & \vsTunedPca & \vsGainPca{} (\vsGainPcaLo, \vsGainPcaHi) & \rvRfivePcaD{} (\rvRfivePcaLo, \rvRfivePcaHi) \\
+PCA & \rvRfiveDevAPca{} $\to$ \rvRfiveDevPca & \vsUntunedPca & \vsTunedPca & \vsGainPca{} (\vsGainPcaLo, \vsGainPcaHi) & \textbf{\rvRfivePcaD{} (\rvRfivePcaLo, \rvRfivePcaHi)} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
+\subsection{Released code of one method selects the reported epoch using the labels}
+Spatial-MGCN's released test scripts (repository commit cf4412d: \texttt{DLPFC\_test.py}, line 125, and \texttt{HBC\_test.py}, line 123)
+compute ARI against the annotation at every training epoch and keep the best epoch for reporting. Applying the same selection rule in our
+runs (seed 0, \mgcnLeakN{} sections), this label-selected epoch had a mean ARI of \mgcnOracleDlpfc{} on DLPFC, \mgcnOracleStarmap{} on
+STARmap and \mgcnOracleMerfish{} on MERFISH, against \mgcnFinalDlpfc, \mgcnFinalStarmap{} and \mgcnFinalMerfish{} for the final epoch used
+in our benchmark, an inflation of \mgcnLeakDlpfc{} on DLPFC, the dataset the released scripts target. Applying the same rule ourselves to
+STARmap and MERFISH, where no released script exists, gave \mgcnLeakStarmap{} and \mgcnLeakMerfish; the mean over the 20 sections was
+\mgcnLeak{} (Supplementary Table~\STepoch). Recording ARI after every epoch (rerun with the unchanged adapter, which reproduced the stored
+final-epoch and label-selected ARI on all \vfMgN{} sections; Supplementary Table~\STmgcnep{} and Supplementary Figure~\SFmgcn) showed that
+ARI mostly peaked early and then declined: the selected epoch was epoch 0, the embedding of the untrained network, on two of the three
+STARmap sections (range \vfMgBestEpMinStarmap--\vfMgBestEpMaxStarmap), had a median of \vfMgBestEpMerfish{} on MERFISH
+(\vfMgBestEpMinMerfish--\vfMgBestEpMaxMerfish) and \vfMgBestEpDlpfc{} on DLPFC (\vfMgBestEpMinDlpfc--\vfMgBestEpMaxDlpfc) of
+\vfMgNEpochs{} epochs, and with the $k$-means seed fixed, ARI still varied between neighbouring late epochs (standard deviation
+\vfMgEpSD{} over the last 50 epochs). The maximum over epochs therefore selects mostly early, unconverged states and favourable clustering
+noise. We do not know whether the published numbers were obtained with these scripts; we report what the released code does. Selecting a
+run, epoch or seed by agreement with the labels is a form of label leakage: on DLPFC it makes the method look competitive with the
+training-free baselines (\mgcnOracleDlpfc{} against \meanLinDlpfc) when its label-free result is not. On the breast cancer section, for
+which the released repository provides a configuration, the inflation was smaller (\mgcnLeakBrca{} ARI over \mgcnLeakBrcaN{} seeds), but that
+is a tuned configuration that can carry its own label influence. With three label-free stopping rules applied to the same runs
+(\rvAnineNsec{} sections: all 24 except Stereo-seq E10.5 E1S1, where all three seeds were stopped by the server's memory guard at 5 to 21 GB,
+below the 30 GB cap, and failed again on repeat; three seeds; the embeddings of all three rules clustered with the same $k$-means seed and
+ten starts, so that clustering randomness is shared between rules), Spatial-MGCN reached \rvAnineF{} with its default epoch, \rvAnineP{}
+with a loss-plateau rule and \rvAnineL{} at the final epoch, against \rvAnineLab{} with the label-selected epoch: no label-free rule
+recovers the reported accuracy (plateau minus default \rvAninePF, 95\% interval \rvAninePFLo{} to \rvAninePFHi). An automated screen of the
+released repositories (11 benchmarked methods and three further spatial methods) for other patterns of label use, with every candidate line
+read by hand, is reported in Supplementary Table~\STaudit{} and Supplementary Note~\SNaudit.
+
+\subsection{The official HiSTaR code gave a median ARI of \vsHistarOffMed{} on DLPFC}
+The official HiSTaR code, run in its own environment with the published defaults (\rvMsixN{} DLPFC sections, three seeds), gave a median
+ARI over the twelve sections of \vsHistarOffMed{} (mean \vsHistarOffMean) with its own clustering, against a reported median of 0.65
+\citep{yu2025histar}. Our PyTorch port, used in the benchmark, agreed with it: median \vsHistarPortMed{} (mean \vsHistarPortMean) in the
+same runner, and paired by section and seed (\vsHistarPairs{} pairs) the official code was ahead by \vsHistarDiffMean{} on average (SD
+\vsHistarDiffSD; Supplementary Table~\SThistarpairs); with matched clustering the means were \rvMsixOffMat{} and \rvMsixOursMat. Neither
+reproduced the published median for these settings; further details, including the port with the 3-start and R mclust clustering and
+possible causes, are in Supplementary Note~\SNhistar{} and Supplementary Table~\SThistar. We report these numbers to document what the
+released code and its defaults give, not to question the method itself.
+
+\subsection{Number of domains and cost}
+Every method was given the annotated number of domains $K$. Changing $K$ by one changed ARI by \kOneAvg{} on average per section in
+absolute value; in the direction that lowered ARI the mean drop was \kOneMean{} (up to \kOneMax{}; per-method means in Supplementary
+Table~\STk). BIC \citep{schwarz1978bic} did not provide a usable label-free choice: within $K\pm2$ it selected the largest value for
+\kBicEdge{} of \kN{} embeddings. At that choice the ranking of methods was largely preserved (Spearman $\rho=\kRankRho$ between method
+means), but \kAboveLinBic{} moved ahead of linear diffusion (\kLinBic, rank \kLinBicRank), so every ranking in this study needs the
+annotated $K$. Seed-to-seed variability differed between methods: HiSTaR's standard deviation of ARI was \sdHistarDlpfc{} on DLPFC and
+\sdHistarStarmap{} on STARmap, against \sdBaseLo--\sdBaseHi{} for the training-free baselines (Supplementary Table~\STseeds). The median time
+per job on one CPU thread ranged from under 30 s for the baselines and BANKSY to about \timeMinCcst{} min for CCST, and CCST took more than 5 h
+on the largest Stereo-seq section (Supplementary Table~\STres). On that section BASS, GraphST, NichePCA, Spatial-MGCN and DeepST needed
+\peakBigMin--\peakBigMax{} GB of RAM (BASS \peakBigBass, NichePCA \peakBigNichepca, GraphST 11.8, Spatial-MGCN \peakBigMgcn, DeepST
+\peakBigDeepst{} GB; measured on the larger server, where DeepST and NichePCA used several cores); on the benchmark machine these jobs
+exceeded the \memCap{} GB cap or, for GraphST, left less than 0.8 GB of system memory and were stopped by the guard (Supplementary
+Note~\SNcompute). GraphST, Spatial-MGCN and DeepST build dense graphs or matrices over all bins; for NichePCA the demand follows from its
+default workflow, which also has a sparse option that we did not use.
 
 \section{Discussion}
-The most robust result of
-this study concerns the clustering step: on \lotN{} fixed embeddings, single-start refits of the same Gaussian mixture spanned \lotMean{} ARI on
-average and up to \lotMax, and in a crossed design on seven sections this restart variation exceeded the variation between training seeds for
-every method tested, while the order of methods depended on the clustering algorithm on three of five datasets. We benchmarked \nMethodsPub{} published methods and three training-free baselines on \nSections{} sections from four
-technologies and three tissue types and separated the learned embedding from the clustering step. When all embeddings were
-clustered in the same way, linear diffusion had a higher mean ARI than \nRobBetter{} of \nRobTot{} comparators and
-could not be separated from the rest; the intervals were too wide to show equivalence with any method, and BASS ranked first more often (\pBestBass{} against \pBestLin) in the primary analysis; the order reversed in the runner sensitivity analysis and the intervals overlap. This lead
-came from the brain datasets: on breast cancer and mouse embryo the baseline was slightly behind most methods, including PCA without
-smoothing, and the methods were close to each other. The clustering step was a larger source of
-variation than most differences between methods: random initialisation of the same mixture model spanned \lotMean{} ARI on a fixed
-embedding, the default fit of R mclust, the final step of GraphST, STAGATE and SEDR, depended on a fixed but arbitrary random seed, and
-better likelihood did not reliably mean better domains. Reproducibility was limited both by the clustering step and by choices in
-released code, including selecting a reported epoch with the labels.
+The most robust result of this study concerns the clustering step: on \lotN{} fixed embeddings, single-start refits of the same Gaussian
+mixture spanned \lotMean{} ARI on average and up to \lotMax; in a crossed design on seven sections, for each of the four learned methods
+tested, the variation over single starts exceeded the variation between training seeds, and so did the variation of R mclust over its
+random seeds; and the order of methods depended on the clustering algorithm on three of five datasets. When all embeddings were clustered in the
+same way, linear diffusion had a higher mean ARI than \vyNBetterResolved{} of \nRobTot{} comparators with intervals above zero (\nRobBetter{} counting BayesSpace, whose
+lower limit was \vyBsLo), and for the rest the 95\% intervals included zero; no difference survived Holm adjustment of the exact tests, and the intervals were too wide to
+show equivalence with any method. BASS ranked first more often (\pBestBass{} against \pBestLin) in the primary analysis; the order reversed
+in the runner sensitivity analysis and the intervals overlap. This lead came from DLPFC: on breast cancer and mouse embryo the baseline was
+slightly behind most methods, including PCA without smoothing, and without DLPFC BASS was ahead in every remaining group. Reproducibility was
+limited both by the clustering step and by choices in released code, including selecting a reported epoch with the labels.
 
-The extensions, each fixed before its results existed, refine this picture without reversing it. Six further methods were behind the
-baseline on the original sections, and equal tuning of the training-free methods left linear diffusion first among them. But on held-out
-whole-brain MERFISH sections with atlas labels, four methods that model neighbourhood composition or regularise a learned embedding were
-ahead of it, and in simulation its advantage over PCA disappeared as domains narrowed and reversed for small random blocks, where an
-edge-preserving variant and several deep and Bayesian methods remained accurate. The baseline is therefore a strong reference for layered tissues
-with contiguous domains such as cortex, not a generally best method.
+The added tests narrowed this picture. Five added methods had lower mean ARI than the baseline on the original sections, each with its own
+clustering, and most of that gap came from DLPFC. Equal tuning left linear diffusion first among the training-free methods, and gains seen
+on the development sections did not carry over to the test sections. CellCharter and MENDER were behind the baseline on the original
+sections, mostly on DLPFC, but ahead of it on the whole-brain MERFISH sections with atlas labels. The ranking of methods therefore changed
+with the data and with how the labels were made. The baseline is therefore a strong reference for layered tissues with contiguous domains
+such as cortex, not a generally best method. Its weak point is the fixed smoothing scale: on small simulated domains it fell to
+\rvSimFullLinBthree{} ARI while most deep and Bayesian methods of the reduced design stayed above 0.7.
 
-Why does simple smoothing do so well on brain tissue? On layered tissue such as cortex, domains are large, contiguous regions, and
-averaging each spot with its neighbours removes most of the sampling noise that separates spots of the same layer; consistent with this,
-its gain over PCA was concentrated away from domain boundaries, although it was not smaller for domains of small area; much of what a
-graph encoder learns may be this smoothing. In the breast cancer section and the embryo sections the methods performed similarly,
-and smoothing gave no gain over PCA alone. We did not test why. Domains there may be interleaved and defined partly by
-cell composition, so that a fixed amount of smoothing tuned on cortex blurs them (domain area alone does not explain it: in these sections
-the gain over PCA was positive for the smallest domains and negative for the largest); the annotation itself may have been derived partly from
-expression clustering (the MOSTA ``Cavity'' class and the Stereo-seq tissues), which would favour methods similar to that clustering; and on the square bin grid the
-six-nearest-neighbour graph has ties and a different physical scale. Neighbourhood-composition methods such as CellCharter \citep{varrone2024cellcharter} and MENDER \citep{yuan2024mender} take a related
-view; they were behind the baseline on the original sections but ahead of it on the whole-brain MERFISH sections. The brain/other contrast also rests on one breast cancer
-section and three embryo sections of one study, and most published defaults were set on DLPFC or similar brain data too, so the pattern is not specific to the
-baseline. The ranking of methods therefore depends on the dataset: five of the seven primary groups are brain tissue, the breast cancer data are one
-section, the embryo data come from one study and the held-out MERFISH sections from one mouse, so we make dataset-specific statements; a
-general brain-versus-non-brain claim would need an independently annotated non-brain cohort with several donors. A benchmark on DLPFC alone
-does not identify a generally best method. The reference annotation of breast cancer is histological and mostly not recoverable from expression (ARI \brcaCoarseLo--\brcaCoarseHi{} against its four classes), so
-differences of a few hundredths on that one section may be close to noise. On single-cell MERFISH data, neighbouring cells often belong to different cell types, and the
-best-fitting mixture can then describe cell types rather than regions, which may explain why likelihood and ARI disagree there. For a
-practitioner, the results suggest including a smoothing baseline as a reference, choosing the clustering step deliberately and reporting its
-variance. These results agree with recent benchmarks \citep{explanatory2026,hu2024gbbench,nar2025bench} and add a direct measurement
-of clustering variance on fixed embeddings for \lotNMethods{} methods across four technologies.
+Smoothing helped most on DLPFC, where layers are large and contiguous. Averaging each spot with its neighbours removes sampling noise
+between spots of the same layer, and the gain over PCA was largest far from layer boundaries. It may also matter that DLPFC spots have few
+counts (median 2000 to 5300, against about 21,000 on the breast cancer section); a depth-matched comparison would separate the two reasons.
+Graph convolution is known to act as a low-pass filter \citep{wu2019sgc,nt2019lowpass}, so part of what graph encoders learn may be this
+smoothing; we did not test this. In the breast cancer section and the embryo sections the methods performed similarly, and smoothing gave
+no gain over PCA alone; domain area alone does not explain it, because in these sections the gain over PCA was positive for the smallest
+domains and negative for the largest. The Stereo-seq annotation is itself a spatial clustering of the same data, and its Cavity class may
+partly reflect low counts; excluding it changed the order of methods, and linear diffusion fell from rank \vcCavRankAll{} to \vcCavRankNo{} of \vcCavNMethods. The breast cancer annotation is
+histological and mostly not recoverable from expression (ARI \brcaCoarseLo--\brcaCoarseHi{} against its four classes), so differences of a
+few hundredths on that one section may be close to noise. The brain/other contrast also rests on one breast cancer section and three
+embryo sections of one study, and tissue, technology and counts per spot change together across these datasets; a general
+brain-versus-non-brain claim would need an independently annotated non-brain cohort with several donors. On single-cell MERFISH data,
+neighbouring cells often belong to different cell types, and the best-fitting mixture may then describe cell types rather than regions,
+which may explain why likelihood and ARI disagree there. For a practitioner, the results suggest including a smoothing baseline as a
+reference, choosing the clustering step deliberately and reporting its variance. These results agree with recent benchmarks
+\citep{nar2025bench,hu2024gbbench,explanatory2026,wu2026instability,sun2026saccelerator}. Kang et al. showed that the choice of clustering
+algorithm changes results, and InSTability showed where repeated runs disagree; this study adds the size of the change from initialisation
+and random seed alone on fixed embeddings of 14 methods, compared with the variance between training seeds. With 7 groups, gains below about
+\vyMde{} ARI could not be detected with 80\% power; the 0.02 to 0.05 gains usually reported would need many more independent datasets or
+donors than any current benchmark has.
 
-\paragraph{Recommendations.}
-(1) Report the clustering protocol: algorithm, implementation and version, initialisation, number of starts, random seeds and how
-they were chosen (\figref{fig:robust}A,B).
-(2) Never select seeds, epochs or runs by agreement with the labels (Supplementary Table~\STepoch).
-(3) Report distributions over training seeds and over clustering runs or R seeds, with per-section values (Supplementary
-Tables~\STseeds--\STmclust).
-(4) Compare encoders under the same clustering, include training-free baselines such as neighbourhood smoothing, and evaluate on
-more than one tissue and on domains of different size (\figref{fig:accuracy}A, \figref{fig:matched}).
-(5) Report run time, memory and seed variance alongside accuracy (Supplementary Table~\STres).
-(6) Release per-run results and seeds so that variance can be recomputed.
-(7) If fits are selected, use a label-free criterion and report how often it agrees with the annotation.
+\begin{table*}[t]
+\caption{Reporting checklist for spatial domain identification methods.}
+\label{tab:checklist}
+\centering\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.02\textwidth}p{0.38\textwidth}p{0.33\textwidth}p{0.17\textwidth}@{}}
+\toprule
+ & What to report & Why & Evidence \\
+\midrule
+1 & The clustering protocol: algorithm, implementation and version, initialisation, number of starts, random seeds and how they were chosen & Starts and seeds alone change ARI by about 0.1 on a fixed embedding & \figref{fig:robust}A, B \\
+2 & Never select seeds, epochs or runs by agreement with the labels & Label selection inflated one method by \mgcnLeak{} ARI & Supplementary Table~\STepoch \\
+3 & Distributions over training seeds and over clustering runs or R seeds, with per-section values & Clustering variation exceeded training-seed variation & Supplementary Tables~\STcs, \STmclust \\
+4 & Encoders compared under the same clustering, with training-free baselines and more than one dataset & The order of methods changed with the protocol and the dataset & \figref{fig:matched}, \figref{fig:accuracy} \\
+5 & Results on domains of different size & A fixed smoothing scale fails on small domains & \figref{fig:sim} \\
+6 & Run time and memory alongside accuracy & Several methods needed 12 to 28 GB on one section & Supplementary Table~\STres \\
+7 & Per-run results and seeds, so that variance can be recomputed & Rankings of this size cannot be checked otherwise & Code release \\
+8 & If fits are selected, a label-free criterion, and on annotated benchmark data how often it agrees with the annotation & Likelihood tracked ARI on cortex only & \figref{fig:robust}C \\
+9 & Which clustering algorithm a ranking uses, checked with a second one & $k$-means reordered methods on three of five datasets & Supplementary Table~\STcs \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{Recommendations.} Table~\ref{tab:checklist} lists what we recommend reporting, why, and the evidence for each item in this study.
 
 \paragraph{Limitations.}
-The published deep and Bayesian methods were run with default or published settings, without a tuning budget; the equal-tuning arm
-covered only the training-free methods, so the results do not show what each deep method can reach with tuning (we could not reproduce
-HiSTaR's per-section tuning). The reference baseline was chosen after the means were seen, and the comparisons with it are
-exploratory; without DLPFC the comparisons change (Supplementary Table~\STpaired). All conclusions apply to the setting in which the annotated
-number of domains is given. The provenance of every label set is in Supplementary Table~\STprov. Four methods (and GraphST on DLPFC) were run with one seed in the published pipelines
-and BayesSpace on Visium only (Supplementary Table~\STcov), so seed variance on the first three datasets is unavailable for them.
-Five methods reached or exceeded the \memCap{} GB cap of the benchmark machine on the largest Stereo-seq section (up to \peakBigMax{} GB) and
-were rerun on a server with 125 GB RAM; those runs used a different CPU, so their run times are not compared with the rest, and the
-memory figures describe these implementations on this section, not the methods in general. NichePCA's default workflow aggregates
-all genes before PCA; its package also offers other orders of these steps. The MOSTA annotation includes a ``Cavity'' class that covers \cavityFracLo--\cavityFracHi\% of the bins of the three sections and has a median UMI count per bin of \cavityRatioLo--\cavityRatioHi{} times that of the other bins, so this class may partly reflect low count depth; excluding it from scoring changed the order of methods but did not improve the
-position of linear diffusion (Supplementary Table~\STcavity). Settings were the same on every dataset except where a tutorial prescribes technology-specific values (GraphST's Stereo-seq mode; BASS's gene selection and cluster number, set on DLPFC and reused on breast cancer and Stereo-seq; Supplementary Table~\STmethods); other dataset-specific tutorial settings (for example SEDR's Stereo-seq graph or Spatial-MGCN's configuration for this breast
-cancer section) were not used, and neighbourhood radii were expressed in spot or bin spacings, which on Stereo-seq bin50 data
-covers a smaller physical area than on Visium; on the square bin grid a six-nearest-neighbour graph also has ties among equidistant
-bins. The initialisation and R
-mclust experiments use one seed-0 embedding per section and method; training-seed variance was measured in the crossed experiment on seven
-sections and nine methods only. Three of the five
-datasets are brain tissue, and the non-brain data comprise one breast cancer section and three embryo sections of one study;
-Slide-seq, Xenium and Visium HD data are not covered; the held-out MERFISH sections (up to 32,047 cells) come from one animal, several
-methods did not finish on them, and their means are descriptive. The simulation varies domain size and shape but not cell composition, and its
-deep methods ran a reduced design without intervals. SEDR failed on the held-out and simulated data with an error in its R mclust call, which we
-did not modify.
-The STARmap and MERFISH annotations were distributed with the BASS analyses, and BASS was among the most accurate methods on these
-data. The MOSTA tissue annotation was derived partly from clustering of the expression data and then curated, which may favour
-methods similar to that clustering, and the breast cancer annotation was distributed with the SEDR analyses; we did not verify
-either annotation independently. The 10x breast cancer and MOSTA data are also the showcase data of several benchmarked methods, and BASS selects its own genes, which may be part of its advantage; both could favour those methods. SpatialPCA, PRECAST, DR-SC, CellCharter, MENDER and Novae were added after the first analysis and ran in the standardised runner only,
-with their own clustering; GraphBG could not be installed. The number of domains was given to every method; results with a misspecified or label-free $K$ are reported in Supplementary Table~\STk. All runs used one CPU thread, except the reruns on the 125 GB server, where DeepST and NichePCA used several cores, so run times are not
-representative of GPU use. ARI is the primary metric; other metrics are in Supplementary Table~\STmetrics.
+The published deep and Bayesian methods were run with default or published settings, without a tuning budget; the equal-tuning arm covered
+only the training-free methods, so the results do not show what each deep method can reach with tuning (we could not reproduce HiSTaR's
+per-section tuning), and every comparison with them is at published defaults. The reference baseline was chosen after the means were seen,
+and the comparisons with it are exploratory; without DLPFC the comparisons change (Supplementary Table~\STpaired). All conclusions apply to
+the setting in which the annotated number of domains is given. The main ranking uses one clustering model, the tied Gaussian mixture that
+is also the baselines' own; the $k$-means check covers seven sections. The provenance of every label set is in Supplementary
+Table~\STprov. Four methods (and GraphST on DLPFC) were run with one seed in the published pipelines and BayesSpace on Visium only
+(Supplementary Table~\STcov), so seed variance on the first three datasets is unavailable for them. Five methods exceeded the
+\memCap{} GB cap of the benchmark machine or were stopped by its free-memory guard on the largest Stereo-seq section (up to \peakBigMax{} GB) and were rerun on a server with 125 GB
+RAM; those runs used a different CPU, so their run times are not compared with the rest, and the memory figures describe these
+implementations on this section, not the methods in general. NichePCA's default workflow aggregates all genes before PCA; its package also
+offers other orders of these steps. The MOSTA annotation includes a ``Cavity'' class that covers \cavityFracLo--\cavityFracHi\% of the bins
+of the three sections and has a median UMI count per bin of \cavityRatioLo--\cavityRatioHi{} times that of the other bins, so this class may
+partly reflect low count depth. Settings were the same on every dataset except where a tutorial prescribes technology-specific values
+(GraphST's Stereo-seq mode; BASS's gene selection and cluster number, set on DLPFC and reused on breast cancer and Stereo-seq; Supplementary
+Table~\STmethods); other dataset-specific tutorial settings (for example SEDR's Stereo-seq graph or Spatial-MGCN's configuration for this
+breast cancer section) were not used, and neighbourhood radii were expressed in spot or bin spacings, which on Stereo-seq bin50 data covers
+a smaller physical area than on Visium; on the square bin grid a six-nearest-neighbour graph also has ties among equidistant bins. The
+initialisation and R mclust experiments use one seed-0 embedding per section and method; training-seed variance was measured in the crossed
+experiment on seven sections and nine methods only. Three of the five datasets are brain tissue, and the non-brain data comprise one breast
+cancer section and three embryo sections of one study; Slide-seq, Xenium and Visium HD data are not covered; the held-out MERFISH sections
+(up to 32,047 cells) come from one animal, several methods did not finish on them, and their means are descriptive. The simulation used the
+expression profiles of a development section on which the baseline settings were chosen, and its noise level made most methods reach ARI
+above 0.8, well above their real-data values; it varies domain size and shape but not cell composition, and its deep methods ran a reduced
+design without intervals. The added methods and the whole-brain MERFISH sections were scored with each method's own clustering only. SEDR
+failed on the held-out and simulated data with an error in its R mclust call, which we did not modify. The STARmap and MERFISH annotations
+were drawn by the BASS authors, and BASS was among the most accurate methods on these data; results without them (and without Stereo-seq) are in Supplementary
+Table~\STstatsexpert. The MOSTA tissue annotation is a spatially constrained Leiden clustering of the same expression data, named from marker
+genes, which may favour methods similar to that clustering, and the breast cancer annotation was drawn by the SEDR authors from the H\&E
+image; we did not verify either annotation independently. The 10x breast cancer and MOSTA data are also the showcase data of several
+benchmarked methods, and BASS selects its own genes, which may be part of its advantage; both could favour those methods. SpatialPCA,
+PRECAST, DR-SC, CellCharter, MENDER and Novae were run with published settings and their own clustering; SpatialPCA used its DLPFC tutorial
+settings on every dataset; GraphBG could not be installed. Results with a misspecified or label-free $K$ are reported in Supplementary
+Table~\STk. All runs used one CPU thread, except the reruns on the 125 GB server, where DeepST and NichePCA used several cores, so run times
+are not representative of GPU use. ARI is the primary metric; other metrics are in Supplementary Table~\STmetrics.
 
 \section*{Data availability}
-DLPFC: spatialLIBD (count matrices; \url{http://spatial.libd.org/spatialLIBD}) and the SEDR analyses repository (layer
-annotations; \url{https://github.com/JinmiaoChenLab/SEDR_analyses}) \citep{maynard2021dlpfc}. STARmap and MERFISH with domain
+DLPFC: spatialLIBD (count matrices; \url{http://spatial.libd.org/spatialLIBD}) and the SEDR analyses repository (layer annotations;
+\url{https://github.com/JinmiaoChenLab/SEDR_analyses}) \citep{maynard2021dlpfc,pardo2022spatiallibd}. STARmap and MERFISH with domain
 annotations: BASS-Analysis repository (\url{https://github.com/zhengli09/BASS-Analysis}) \citep{li2022bass}, for the data of the original
-studies \citep{wang2018starmap,moffitt2018merfish} (the origin of the annotations is discussed in Limitations). Breast cancer: 10x Genomics dataset V1\_Breast\_Cancer\_Block\_A\_Section\_1
-(\url{https://www.10xgenomics.com/datasets/human-breast-cancer-block-a-section-1-1-standard-1-1-0}) \citep{tenx2020brca}, annotation from the SEDR analyses repository \citep{xu2024sedr}.
-Stereo-seq: MOSTA atlas, CNGB STOmics database STDS0000058 (\url{https://db.cngb.org/stomics/mosta/}) \citep{chen2022mosta}.
-Allen MERFISH (Zhuang-ABCA-1) and CCF registration: Allen Brain Cell Atlas
-(\url{https://portal.brain-map.org/atlases-and-data/bkp/abc-atlas}) \citep{zhang2023abca}. osmFISH and BaristaSeq: SDMBench release
-(Figshare articles 22565194 and 22550074) \citep{yuan2024benchmark}. Exact file URLs, repository commits and SHA-256 checksums are listed in \texttt{configs/datasets.yaml} and
-\texttt{data/CHECKSUMS.sha256}. Code, download scripts with checksums, environment lock files,
-per-run records (host, threads, memory limit, failure reason and retries; Supplementary Table~\STfail), the commits and times of every analysis
-specified before its results, and the commands that regenerate every number, table and figure are described in \texttt{docs/RELEASE.md}; a
-fresh environment built from the lock file reproduced the recorded ARI of linear diffusion and PCA exactly and regenerated from the archived
-records the cluster-aware statistics and every number and table file of the manuscript byte for byte (one intermediate file, \texttt{results/mclust\_perturbations\_long.csv}, held the same rows in a different order)
-and Figures 2, 4, 5 and 6 with the same numbers and labels (Figures 5 and 6 pixel-identical; Figures 2 and 4 differ only in glyph
-rendering) (\texttt{results/clean\_env\_check\_v5.txt}): \todo{GitHub release URL and Zenodo DOI}.
+studies \citep{wang2018starmap,moffitt2018merfish}. Breast cancer: 10x Genomics dataset V1\_Breast\_Cancer\_Block\_A\_Section\_1
+(\url{https://www.10xgenomics.com/datasets/human-breast-cancer-block-a-section-1-1-standard-1-1-0}) \citep{tenx2020brca}, annotation from
+the SEDR analyses repository \citep{xu2024sedr}. Stereo-seq: MOSTA atlas, CNGB STOmics database STDS0000058
+(\url{https://db.cngb.org/stomics/mosta/}) \citep{chen2022mosta}. Allen MERFISH (Zhuang-ABCA-1) and CCF registration: Allen Brain Cell
+Atlas (\url{https://portal.brain-map.org/atlases-and-data/bkp/abc-atlas}, accessed 4 November 2026) \citep{zhang2023abca}. osmFISH and
+BaristaSeq: SDMBench release (Figshare articles 22565194 and 22550074) \citep{yuan2024benchmark}. Code, download scripts with checksums,
+environment lock files, per-run records (host, threads, memory limit, failure reason and retries; Supplementary Table~\STfail), the analysis
+plans with their commits and dates, and the commands that regenerate every number, table and figure are described in
+\texttt{docs/RELEASE.md} of the code release; in a check made before the last analyses were added, a fresh environment built from the lock file reproduced the recorded ARI of linear
+diffusion and PCA exactly and regenerated from the archived records every number and table, and Figures~\ref{fig:robust},
+\ref{fig:matched}, \ref{fig:accuracy} and~\ref{fig:sim} with the same numbers and labels; the tables added later are
+produced by the scripts listed in the release: \todo{GitHub release URL and Zenodo DOI}.
 
 \section*{Supplementary data}
 Supplementary Data are available at NAR Online.
@@ -750,7 +840,8 @@ acknowledgements.}
 \todo{Funding, including funding for open access charge.}
 
 \section*{Conflict of interest statement}
-The authors developed AnisoST, one of the training-free baselines, and earlier HiCAST, a modification of HiSTaR that did not improve on it and is not part of the benchmark. No other conflict of interest is declared.
+The authors developed AnisoST, one of the training-free baselines, and earlier an unpublished modification of HiSTaR that did not improve
+on it and is not part of the benchmark. No other conflict of interest is declared.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}

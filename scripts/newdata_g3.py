@@ -1,4 +1,4 @@
-"""G3: re-test the paper's clustering findings (a-e) on the new datasets (docs/PREREGISTERED_SIM.md, section "G3"; docs/NEWDATA_COMMAND.md).
+"""G3: re-test the paper's clustering findings (a-e) on the new datasets (docs/plans/plan_simulation.md, section "G3"; docs/plans/plan_added_data_and_methods.md).
 
 Inputs: seed-0 embeddings saved by the runner (results/newdata_runs/<id>.npz, key emb), the run records (results/newdata_runs_*.jsonl).
 Protocols are those of the original analysis (clustering_lottery.py, k_sensitivity.py, mclust_seed.R), re-implemented here so that no

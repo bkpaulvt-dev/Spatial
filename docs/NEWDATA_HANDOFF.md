@@ -1,7 +1,7 @@
 # New-datasets extension: handoff
 
 Branch `new-datasets`, commit `67bf9fb1f834ebbb2fb2f65f69a6108e4cd99713`. Written by `scripts/newdata_handoff.py` from the result files; the paper and all existing results are untouched.
-Rules and decisions: `docs/NEWDATA_COMMAND.md`, `docs/PREREGISTERED_SIM.md` (with Amendment 1), `docs/NEWDATA_REPORT.md` (deviations, skipped datasets with reasons).
+Rules and decisions: `docs/plans/plan_added_data_and_methods.md`, `docs/plans/plan_simulation.md` (with Amendment 1), `docs/NEWDATA_REPORT.md` (deviations, skipped datasets with reasons).
 
 ## Files produced
 - Run records: `results/newdata_runs_<host>.jsonl` (host tag(s): deepmed2); 1422 jobs (newest record per id); per-job files in `results/newdata_runs/` (git-ignored, copy by hand).

@@ -13,7 +13,7 @@
 | Allen MERFISH real data (3 sections x 16 methods x 3 seeds) | Yes: first new whole-brain real data | 73/144 ok; 58 jobs planned (incl. retries) | ~58 h lower bound, ~2.5-4 days |
 | Simulation tier 1-2 (domain size, full design) | Yes | done for tier 1; tier 2 follows Allen | not re-estimated |
 | Simulation tier 3 (8 deep methods, reduced: 72 jobs) | Yes for "deep methods too" | paused by Amendment 2 | ~106 h from the queue cost model, ~4.5 days |
-| R5 equal-tuning arm, cheap methods | **Yes: reviewers' key request** | not built; docs/PREREGISTERED_TUNING.md missing | ~2 days (REVIEW_QUESTIONS Q9), plus ~0.5-1 day build |
+| R5 equal-tuning arm, cheap methods | **Yes: reviewers' key request** | not built; docs/plans/plan_equal_tuning.md missing | ~2 days (REVIEW_QUESTIONS Q9), plus ~0.5-1 day build |
 | R5 deep methods (GPU) | Desirable | not built | 4-5 days GPU, 8-9 days CPU |
 | M2 CellCharter/MENDER | Yes (new methods) | running, 8-9 of 12 DLPFC sections | hours to ~1 day |
 | M6 HiSTaR official fidelity | Yes (fixes "official code" wording) | built, queued | ~0.5 day |

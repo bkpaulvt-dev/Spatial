@@ -11,7 +11,7 @@ datasets:
     resolution: spot spacing 1 (no physical unit)
     n_sections: 20
     n_domains: 6
-    label_provenance: {class: simulated, verified: true, note: "domains known by construction: 6 domains repeated m times as parallel bands (m = 1, 2, 4, 7; band width about 20, 10, 5, 2.9 rows); design fixed in docs/PREREGISTERED_SIM.md before any simulation result existed"}
+    label_provenance: {class: simulated, verified: true, note: "domains known by construction: 6 domains repeated m times as parallel bands (m = 1, 2, 4, 7; band width about 20, 10, 5, 2.9 rows); design fixed in docs/plans/plan_simulation.md before any simulation result existed"}
     settings_note: "whole-transcriptome path as DLPFC/breast/Stereo-seq (spatialbench.data.WHOLE_TRANSCRIPTOME, not VISIUM so BayesSpace is not run); BASS keeps its DLPFC branch, as for breast cancer and Stereo-seq (scripts/run_r_method.R)"
     source: {counts: "data/Sim/sim_bands/<section>.h5ad written by scripts/simulate_domains.py", citation: "this work; profiles from Maynard et al., Nat Neurosci 2021 (DLPFC 151507)"}
     license: {status: not_applicable, note: "synthetic data; reference profiles from the public spatialLIBD data"}

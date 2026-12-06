@@ -29,13 +29,13 @@ say "review runner start (pid $$, host $(hostname), cap ${SPATIALBENCH_MAX_RSS_G
 [ "$(python -c 'import sys;print(sys.prefix)')" = "$BASE/env" ] || { say "STOP: python is not the project environment"; exit 2; }
 export R_LIBS_USER="$BASE/Rlib"
 
-# Amendment 2 (docs/PREREGISTERED_SIM.md): the gate is open from the start (the simulation pipeline uses 1 heavy slot, the review stages the other); GATE_REQUIRE=1 restores the old gate
+# Amendment 2 (docs/plans/plan_simulation.md): the gate is open from the start (the simulation pipeline uses 1 heavy slot, the review stages the other); GATE_REQUIRE=1 restores the old gate
 gate_open() { [ -z "$GATE_REQUIRE" ] || grep -q "PHASE2_DONE" "$GATE_FILE" 2>/dev/null; }
 STAGES=${STAGES:-scripts/review_stages.txt}; RETRY_SLEEP=${RETRY_SLEEP:-120}      # overridable for tests only (REVIEW_NO_GIT=1 also skips commit and push)
 commit_small() {
   [ -z "$REVIEW_NO_GIT" ] || return 0
   [ "$(git branch --show-current)" = "new-datasets" ] || return 0
-  git add data/CHECKSUMS.sha256 results/review_*.jsonl results/review_*.json results/review_*.csv results/review_*.md results/review_report configs/methods_extra.yaml configs/datasets_newdata.yaml docs/REVIEW_*.md docs/PREREGISTERED_*.md 2>/dev/null
+  git add data/CHECKSUMS.sha256 results/review_*.jsonl results/review_*.json results/review_*.csv results/review_*.md results/review_report configs/methods_extra.yaml configs/datasets_newdata.yaml docs/REVIEW_*.md docs/plans/plan_*.md 2>/dev/null
   git -c user.name="Bikash Kumar Paul" -c user.email="bkpaul.vt@gmail.com" commit -qm "review: $1 (small files only)" 2>/dev/null
   git -c credential.helper= -c credential.helper="!$BASE/bin/gh auth git-credential" push origin new-datasets 2>&1 | tail -1 | tee -a "$STATUS"
 }

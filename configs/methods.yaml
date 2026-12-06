@@ -8,12 +8,12 @@ methods:
   histar:
     publication: "Yu et al., J Transl Med 2025;23:1416"
     kind: deep graph VAE
-    code: {source: "PyTorch port of the official code (hicast/histar.py)", commit: 0039a3b}   # Anglejuebi/HiSTaR 0039a3bdbcd7042ab4def65b41d4666a9dbbf437: upstream HEAD, last changed 2025-08-03, before the port (2026-10-06); inferred, no vendored copy kept
+    code: {source: "PyTorch port of the released code (re-implemented; code path in the release)", commit: 0039a3b}   # Anglejuebi/HiSTaR 0039a3bdbcd7042ab4def65b41d4666a9dbbf437: upstream HEAD, last changed 2025-08-03, before the port (2026-10-06); inferred, no vendored copy kept
     settings_source: paper
     settings: {lambda_sim: 0.3, epochs: "200 + 200", knn: 6, embedding: "[F0,F1,F2] concat"}
     clustering: {official: "R mclust EEE", ours_standard: "3-start tied-covariance GMM", ours_robust: "20-start GMM, best likelihood"}
     deviations: ["masking at inference removed in 'deterministic' variant only; headline uses published behaviour",
-                 "per-section lambda_sim tuning described in the paper's supplement is NOT applied", "run as our PyTorch port (no run of the official code; fidelity not checked against it)", "default clustering in this benchmark is a 3-start GMM (our choice); the official pipeline uses R mclust (reported separately)"]
+                 "per-section lambda_sim tuning described in the paper's supplement is NOT applied", "run as our PyTorch port; checked against the official code run in its own environment (Supplementary Table~\\SThistarpairs)", "default clustering in this benchmark is a 3-start GMM (our choice); the official pipeline uses R mclust (reported separately)"]
   graphst:
     publication: "Long et al., Nat Commun 2023;14:1155"
     kind: deep graph contrastive autoencoder
@@ -86,7 +86,7 @@ methods:
     code: {source: "cs-wangbo/Spatial-MGCN, repository modules used directly", commit: cf4412d}
     settings_source: tutorial
     settings: {lr: 0.001, weight_decay: 5e-4, k: 14, radius: "4.1 spot spacings (560 px)", hidden: [128, 64], alpha_beta_gamma: [1, 10, 0.1], epochs: 201}
-    clustering: {official: "k-means each epoch; the epoch is chosen by ARI against the annotation (label use, Supplementary Note 5)", ours: "final epoch (label-free); label-selected value recorded separately"}
+    clustering: {official: "k-means each epoch; the epoch is chosen by ARI against the annotation (label use, Supplementary Note~\\SNaudit)", ours: "final epoch (label-free); label-selected value recorded separately"}
     deviations: ["unannotated spots kept (the released script deletes them before training)", "label-free epoch rule", "default settings on every dataset (the repository configuration for this breast cancer section and a bin50-specific setting were not used)", "in the label-selected-epoch diagnostic only, non-finite embedding values are replaced by zero (numpy nan_to_num) before k-means"]
   deepst:
     publication: "Xu et al., Nucleic Acids Res 2022;50:e131"
@@ -103,7 +103,7 @@ methods:
     settings_source: tutorial
     settings: {DLPFC: {C: 20, geneSelect: sparkx, nSE: 3000, nPC: 20, scaleFeature: false, nsample: 10000}, STARmap: {C: 15, nPC: 20}, MERFISH: {C: 20, nPC: 20}}
     clustering: {official: "own (joint cell-type and domain model)"}
-    deviations: ["each section analysed separately (the authors' MERFISH/DLPFC analyses are multi-sample)", "selects its own genes (3000 spatially variable genes by SPARK-X on DLPFC); the DLPFC settings (C = 20, SPARK-X) were reused unchanged on breast cancer and Stereo-seq, with the number of domains C set to the annotated K"]
+    deviations: ["each section analysed separately (the authors' MERFISH/DLPFC analyses are multi-sample)", "selects its own genes (3000 spatially variable genes by SPARK-X on DLPFC); C is the number of cell types (20 on DLPFC, reused unchanged with SPARK-X on breast cancer and Stereo-seq; 15 on STARmap and 20 on MERFISH, as in the authors' analyses) and R, the number of domains, is set to the annotated K"]
   bayesspace:
     publication: "Zhao et al., Nat Biotechnol 2021;39:1375"
     kind: Bayesian statistical model
@@ -111,7 +111,7 @@ methods:
     settings_source: package_default
     settings: {platform: Visium, pcs: 15, hvg: 2000, init: mclust, model: t, gamma: 3, nrep: 50000, burn_in: 1000}
     clustering: {official: "own MCMC"}
-    deviations: ["Visium only (its square-lattice mode for other platforms was designed for larger spots and was not used on the Stereo-seq bin50 grid; STARmap and MERFISH have no lattice)", "the clone at this commit reports development version 1.21.2 while the installed package reports 1.5.1, so the exact commit of the run is not recorded"]
+    deviations: ["input: its package default of 15 PCs of 2000 highly variable genes", "main benchmark on Visium only (STARmap and MERFISH have no lattice); its square-lattice setting (platform ST) on the Stereo-seq bin50 grid is a separate sensitivity analysis (Supplementary Table~\\STbsst)", "the clone at this commit reports development version 1.21.2 while the installed package reports 1.5.1, so the exact commit of the run is not recorded"]
   linear_diffusion:
     publication: "this work (baseline)"
     kind: training-free

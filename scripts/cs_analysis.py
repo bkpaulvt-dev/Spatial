@@ -1,4 +1,4 @@
-"""Crossed-seed analysis (docs/PREREGISTERED_CROSSED_SEED.md). Reads the embeddings saved by scripts/review_stage_cs.sh
+"""Crossed-seed analysis (docs/plans/plan_crossed_seeds.md). Reads the embeddings saved by scripts/review_stage_cs.sh
 (results/cs_runs/<id>.npz, key 'emb') and the annotation of each section; fits 20 single-start tied GMMs and 20 single-start k-means per
 embedding; writes results/cs_fits.csv (one row per fit), results/cs_summary.json and results/cs_summary.md.
 python scripts/cs_analysis.py [--workers 4]"""
@@ -72,7 +72,7 @@ if __name__ == "__main__":
     js = [dict(clusterer=k[0], dataset=k[1], section=k[2], group=grp[k[2]], method=k[3], **v) for k, v in S.items()]
     json.dump(js, open(R("cs_summary.json"), "w"), indent=1)
     t = pd.DataFrame(js)
-    lines = ["# Crossed-seed experiment: summary (auto-generated; docs/PREREGISTERED_CROSSED_SEED.md)", "",
+    lines = ["# Crossed-seed experiment: summary (auto-generated; docs/plans/plan_crossed_seeds.md)", "",
              f"Embeddings analysed: {df.groupby(['dataset','section','method','seed']).ngroups} of {len(jobs)} planned.", ""]
     for cl in ("gmm", "kmeans"):
         tt = t[t.clusterer == cl]

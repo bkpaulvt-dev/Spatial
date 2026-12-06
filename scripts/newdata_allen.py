@@ -1,6 +1,6 @@
 """Allen whole-mouse-brain MERFISH (Zhang et al., Nature 2023; Allen Brain Cell Atlas, dataset Zhuang-ABCA-1, coronal) for the new-datasets extension.
 
-Rule fixed before running (docs/NEWDATA_COMMAND.md; owner's answers Q8): sections of Zhuang-ABCA-1 with MORE THAN 20,000 cells; sort them by
+Rule fixed before running (docs/plans/plan_added_data_and_methods.md; owner's answers Q8): sections of Zhuang-ABCA-1 with MORE THAN 20,000 cells; sort them by
 anterior-posterior position (median CCF x of their cells, checked against the section number); take the sections at the 25th, 50th and
 75th percentile (nearest rank, idx = round(q * (n - 1))). Labels: the major CCF DIVISIONS (Allen CCFv3 term set "division") of the
 registered cells, keeping divisions with at least 1% of the section's cells; every other cell gets label "NA" (stays in the data, is not scored).

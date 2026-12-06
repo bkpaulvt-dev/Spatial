@@ -7,7 +7,7 @@
 BASE=${BASE:-/mnt/disk/bikashkumar/SpatialBench}
 . "$(dirname "$(readlink -f "${BASH_SOURCE[0]:-$0}")")/deepmed2_env.sh"   # disk rule: nothing is written to / (CLAUDE.md)
 MIN_RAM=${MIN_RAM:-40}               # GB available before a tier may start
-export SPATIALBENCH_MAX_RSS_GB=${CAP_GB:-30}     # per-job cap (deviation from 12 GB, see docs/PREREGISTERED_SIM.md)
+export SPATIALBENCH_MAX_RSS_GB=${CAP_GB:-30}     # per-job cap (deviation from 12 GB, see docs/plans/plan_simulation.md)
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cd "$BASE/Spatial" || exit 1
 STATUS="$BASE/newdata_status.txt"

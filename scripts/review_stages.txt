@@ -1,6 +1,6 @@
 # Ordered stages of the review runner (scripts/review_runner.sh). Format:  name|phase|script
 #   phase prep  = light work (downloads, installs, source checks); runs at once, one at a time
-#   phase heavy = benchmark runs; one heavy slot (the other slot belongs to the newdata pipeline, Amendment 2 of docs/PREREGISTERED_SIM.md)
+#   phase heavy = benchmark runs; one heavy slot (the other slot belongs to the newdata pipeline, Amendment 2 of docs/plans/plan_simulation.md)
 # A stage whose script does not exist yet is "blocked (not built)" and is picked up as soon as the file appears. Exit code 99 = skipped by decision.
 # Order = owner's build/run order (2026-11-04); M5 (multi-sample BASS, slow) just before R5, R5 last; if cuts are needed drop D6/D7, M3, R5, M1 in that order.
 prep_data|prep|scripts/review_stage_prep_data.sh

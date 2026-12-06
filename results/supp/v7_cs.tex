@@ -1,0 +1,24 @@
+\begin{tabular}{llrrrrrrrrr}\toprule
+Clusterer & Method & \shortstack{Mean single\\start} & \shortstack{First\\start} & \shortstack{Best of 3\\(likelihood)} & \shortstack{Best of 20\\(likelihood)} & \shortstack{Within SD\\(starts)} & \shortstack{Within\\range} & \shortstack{Between SD\\(seeds, corr.)} & \shortstack{R mclust SD\\(10 R seeds)} \\\midrule
+GMM & BANKSY ($\lambda=0.8$) & 0.473 & 0.468 & 0.510 & 0.494 & 0.074 & 0.224 & 0.012 & 0.029 \\
+GMM & Linear diffusion & 0.468 & 0.479 & 0.487 & 0.493 & 0.049 & 0.149 & 0.005 & 0.041 \\
+GMM & AnisoST & 0.450 & 0.469 & 0.464 & 0.478 & 0.050 & 0.155 & 0.002 & 0.028 \\
+GMM & HiSTaR & 0.448 & 0.453 & 0.467 & 0.483 & 0.051 & 0.165 & 0.034 & 0.044 \\
+GMM & STAGATE & 0.448 & 0.450 & 0.463 & 0.460 & 0.041 & 0.133 & 0.017 & 0.026 \\
+GMM & GraphST & 0.443 & 0.441 & 0.454 & 0.453 & 0.030 & 0.100 & 0.015 & 0.022 \\
+GMM & NichePCA & 0.433 & 0.442 & 0.435 & 0.448 & 0.042 & 0.141 & 0.000 & 0.035 \\
+GMM & SpaceFlow & 0.384 & 0.377 & 0.378 & 0.386 & 0.034 & 0.099 & 0.027 & 0.020 \\
+GMM & PCA & 0.364 & 0.373 & 0.378 & 0.355 & 0.036 & 0.126 & 0.005 & 0.036 \\
+GMM & \emph{All (group-weighted)} & 0.434 & 0.439 & 0.449 & 0.450 & 0.045 & 0.144 & 0.013 & 0.031 \\
+\midrule
+$k$-means & BANKSY ($\lambda=0.8$) & 0.435 & 0.431 & 0.451 & 0.448 & 0.062 & 0.200 & 0.008 &  \\
+$k$-means & Linear diffusion & 0.429 & 0.440 & 0.424 & 0.447 & 0.037 & 0.120 & 0.002 &  \\
+$k$-means & AnisoST & 0.402 & 0.420 & 0.418 & 0.422 & 0.040 & 0.124 & 0.002 &  \\
+$k$-means & NichePCA & 0.382 & 0.393 & 0.392 & 0.383 & 0.038 & 0.127 & 0.000 &  \\
+$k$-means & SpaceFlow & 0.378 & 0.369 & 0.377 & 0.390 & 0.030 & 0.087 & 0.033 &  \\
+$k$-means & HiSTaR & 0.375 & 0.375 & 0.376 & 0.377 & 0.036 & 0.128 & 0.024 &  \\
+$k$-means & STAGATE & 0.345 & 0.345 & 0.349 & 0.344 & 0.033 & 0.107 & 0.013 &  \\
+$k$-means & GraphST & 0.328 & 0.328 & 0.332 & 0.333 & 0.020 & 0.073 & 0.005 &  \\
+$k$-means & PCA & 0.282 & 0.290 & 0.286 & 0.297 & 0.025 & 0.095 & 0.003 &  \\
+$k$-means & \emph{All (group-weighted)} & 0.373 & 0.377 & 0.378 & 0.382 & 0.036 & 0.118 & 0.010 &  \\
+\bottomrule\end{tabular}

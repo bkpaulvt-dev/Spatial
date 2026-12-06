@@ -1,4 +1,4 @@
-"""Simulated tissues for the domain-size experiment of the new-datasets extension (docs/PREREGISTERED_SIM.md).
+"""Simulated tissues for the domain-size experiment of the new-datasets extension (docs/plans/plan_simulation.md).
 
 120 x 120 square lattice (14,400 spots, spacing 1), K = 6 domains, per-domain mean expression profiles taken from the layers L1-L6 of
 DLPFC section 151507 (a dev section), negative-binomial counts (phi = 0.5, lognormal size factors, sigma = 0.3). Self-written generator
@@ -104,7 +104,7 @@ if __name__ == "__main__":
     t0 = time.time(); mu, genes, L0 = profiles(); print(f"profiles: {len(genes)} genes, L0 = {L0:.0f}", flush=True)
     man = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     man.update(generator="self-written numpy gamma-Poisson (SRTsim / scDesign3 not used)", lattice=N, K=K, phi=PHI, size_factor_sigma=SIGMA,
-               n_genes=N_GENES, reference=f"DLPFC {REF_SECTION} layers L1-L6", L0=L0, replicates=REPS, preregistration="docs/PREREGISTERED_SIM.md")
+               n_genes=N_GENES, reference=f"DLPFC {REF_SECTION} layers L1-L6", L0=L0, replicates=REPS, preregistration="docs/plans/plan_simulation.md")
     man.setdefault("sections", {})
     for ds, tag, param, geometry in SETTINGS:
         for rep in range(REPS):

@@ -1,6 +1,6 @@
 #!/bin/bash
 # STATUS 2026-11-22: dry run PASSED (2026-11-20): configuration 0 reproduces Arm A exactly on DLPFC 151507 seed 0 for all 5 methods (diff 0.0000); stage enabled.
-# R5 equal-tuning arm, cheap methods (docs/PREREGISTERED_TUNING.md, committed before any R5 result).
+# R5 equal-tuning arm, cheap methods (docs/plans/plan_equal_tuning.md, committed before any R5 result).
 # 1) dry run: configuration 0 (= Arm A) of each method on DLPFC 151507 seed 0, scratch only; must reproduce the Arm A ARI (|diff| <= 0.001).
 # 2) tuning phase: 5 methods x 10 configurations x 6 dev sections, seed 0 (300 jobs).
 # 3) selection (scripts/r5_select.py, rule S), results/r5_selected.json committed BEFORE the tuned run.

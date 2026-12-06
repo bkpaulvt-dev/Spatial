@@ -1,5 +1,5 @@
 #!/bin/bash
-# A9: Spatial-MGCN with the three pre-registered label-free stopping rules (docs/PREREGISTERED_A9.md; scripts/review_methods.py::spatial_mgcn_a9) on the 24 original sections x 3 seeds.
+# A9: Spatial-MGCN with the three pre-registered label-free stopping rules (docs/plans/plan_mgcn_stopping_rules.md; scripts/review_methods.py::spatial_mgcn_a9) on the 24 original sections x 3 seeds.
 # dry run (smallest STARmap section, seed 0, scratch; its rule-F ARI is compared with the existing label-free record) -> real run (24 h / 30 GB per job) -> report.
 set -e
 source "$(dirname "$0")/review_stage_common.sh"

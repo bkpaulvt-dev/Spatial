@@ -23,7 +23,7 @@ def main():
     except Exception: commit = "unknown"
     o = ["# New-datasets extension: handoff", "",
          f"Branch `new-datasets`, commit `{commit}`. Written by `scripts/newdata_handoff.py` from the result files; the paper and all existing results are untouched.",
-         "Rules and decisions: `docs/NEWDATA_COMMAND.md`, `docs/PREREGISTERED_SIM.md` (with Amendment 1), `docs/NEWDATA_REPORT.md` (deviations, skipped datasets with reasons).", "",
+         "Rules and decisions: `docs/plans/plan_added_data_and_methods.md`, `docs/plans/plan_simulation.md` (with Amendment 1), `docs/NEWDATA_REPORT.md` (deviations, skipped datasets with reasons).", "",
          "## Files produced", f"- Run records: `results/newdata_runs_<host>.jsonl` (host tag(s): {', '.join(hosts)}); {len(last)} jobs (newest record per id); per-job files in `results/newdata_runs/` (git-ignored, copy by hand).",
          "  Run times are NOT comparable with the paper's timing table (other host); accuracy and peak memory are reportable.", "",
          "| dataset | design | outcomes |", "|---|---|---|"]

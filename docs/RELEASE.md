@@ -1,4 +1,4 @@
-# Release for reviewers (manuscript V6 = "SP-Ben-Main_v3"; V5 = "SP-Ben-Main_v2"; V4 = "SP-Ben-Main_v1")
+# Release for reviewers (manuscript V7 = "SP-Ben-Main_v4"; V6 = "SP-Ben-Main_v3"; V5 = "SP-Ben-Main_v2"; V4 = "SP-Ben-Main_v1")
 
 Everything needed to check or regenerate the results of the manuscript. Repository: github.com/bkpaulvt-dev/Spatial, branch `new-datasets`;
 the release tag and Zenodo DOI are created by the authors at submission (placeholders in the manuscript until then).
@@ -45,14 +45,17 @@ the release tag and Zenodo DOI are created by the authors at submission (placeho
   or the 24 h limit is final.
 
 ## Analyses specified before their results (commit and time of the specification; first job of the analysis)
+These plans were written after the main results were known and were not registered with a third party; see `docs/plans/README.md`
+(the plan files were renamed in V7 from their earlier review labels; content unchanged except the first line).
+
 | Specification | Commit, time (EST) | First job |
 |---|---|---|
-| Simulation, `docs/PREREGISTERED_SIM.md` | c9222cf, 2026-11-04 11:35 | pipeline start 2026-11-04 11:43 |
+| Simulation, `docs/plans/plan_simulation.md` | c9222cf, 2026-11-04 11:35 | pipeline start 2026-11-04 11:43 |
 | Amendment 1 (reduced tier-3 design) | 89fa31c, 2026-11-04 12:00 | before any tier-3 job |
 | Amendment 2 (slot use) | d2a2177, 2026-11-04 16:13 | cost only |
-| Spatial-MGCN stopping rules, `docs/PREREGISTERED_A9.md` | e9b6f1e, 2026-11-04 19:07 | stage start 2026-11-09 22:28 |
-| Equal-tuning arm, `docs/PREREGISTERED_TUNING.md` | 4d288f4, 2026-11-20 00:38 | stage start 2026-11-22 12:11 |
-| Crossed seeds, `docs/PREREGISTERED_CROSSED_SEED.md` | 964eb10, 2026-11-28 11:23:09 | stage start 2026-11-28 11:23:19 |
+| Spatial-MGCN stopping rules, `docs/plans/plan_mgcn_stopping_rules.md` | e9b6f1e, 2026-11-04 19:07 | stage start 2026-11-09 22:28 |
+| Equal-tuning arm, `docs/plans/plan_equal_tuning.md` | 4d288f4, 2026-11-20 00:38 | stage start 2026-11-22 12:11 |
+| Crossed seeds, `docs/plans/plan_crossed_seeds.md` | 964eb10, 2026-11-28 11:23:09 | stage start 2026-11-28 11:23:19 |
 | Cavity and boundary/size analyses, `docs/V3_REVISION_WORKPLAN.md` | 3715c70, 2026-11-28 11:24 | after the commit |
 
 ## Regenerating the manuscript numbers, tables and figures
@@ -73,5 +76,11 @@ python scripts/v5_numbers.py               # V5: BayesSpace square-lattice (Tabl
 bash scripts/clean_env_check_v5.sh         # V5: clean-environment regeneration check
 python scripts/v6_boundary_physical.py      # V6: boundary distance (um) and domain area (mm2) on Visium, MERFISH, Stereo-seq (Table S37)
 python scripts/v6_numbers.py               # V6: macros
+python scripts/v7_exact_tests.py           # V7: exact group-level sign-flip tests, Holm, power, equivalence groups
+STATS_EXCLUDE=starmap,merfish,stereo python scripts/stats_cluster_aware.py   # V7: analysis without method-drawn / clustering-derived labels
+python scripts/v7_numbers.py               # V7: macros (paper_macros_v7.tex) and tables v7_*.tex (crossed seeds, protocol change, paired effects, analysis without method-drawn labels, Cavity); v7_provenance.tex and v7_failures_summary.tex are written by hand from the sources and v3 failure counts
+python scripts/make_fig_allen_maps_v7.py   # V7: Allen MERFISH maps (Figure 6B) and misassignment maps (Supplementary Figure S5)
+python scripts/v7_renumber_supp.py         # V7: supplementary items numbered by first citation (rewrites paper/supp_labels_v7.tex)
+sh scripts/package_overleaf_v7.sh          # V7: Overleaf bundle in deliverables/overleaf_V7
 cd paper && tectonic main.tex && tectonic supplementary.tex
 ```

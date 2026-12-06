@@ -1,4 +1,4 @@
-"""Primary analysis of the domain-size simulation, exactly as pre-registered in docs/PREREGISTERED_SIM.md.
+"""Primary analysis of the domain-size simulation, exactly as pre-registered in docs/plans/plan_simulation.md.
 
 Reads results/newdata_runs_*.jsonl (newest record per run id, status ok) and writes NEW files only:
   results/newdata_sim_delta.csv        Delta = ARI(linear_diffusion) - ARI(pca_gmm) per setting with a 95% bootstrap interval over replicates

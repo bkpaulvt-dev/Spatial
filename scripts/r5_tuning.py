@@ -1,4 +1,4 @@
-"""R5 equal-tuning arm (Arm B, docs/PROTOCOL.md section 5; plan 15.2), cheap methods only. Pre-registered in docs/PREREGISTERED_TUNING.md.
+"""R5 equal-tuning arm (Arm B, docs/PROTOCOL.md section 5; plan 15.2), cheap methods only. Pre-registered in docs/plans/plan_equal_tuning.md.
 
 Every method gets the same budget: 10 configurations (configuration 0 = its Arm A setting), each run once (seed 0) on the six
 development sections (DLPFC donor Br5292 x 4, STARmap 1, MERFISH 1; configs/datasets.yaml split: dev). The configuration with the

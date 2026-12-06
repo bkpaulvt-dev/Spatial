@@ -1,4 +1,4 @@
-# Pre-registration: R5 equal-tuning arm (Arm B), cheap methods
+# Analysis plan: equal-tuning arm (Arm B), cheap methods
 
 Written and committed on 2026-11-20, **before any R5 result exists** (no R5 job has run; the dry run below only reproduces Arm A settings and
 goes to scratch files that are never counted). Owner approval: "go" on 2026-11-20 (APPROVE_R5, budget of docs/REVIEW_QUESTIONS.md Q9:

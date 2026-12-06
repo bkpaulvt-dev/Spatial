@@ -1,4 +1,4 @@
-"""R5 selection (docs/PREREGISTERED_TUNING.md, rule S): from the tuning-phase records (seed 0, six development sections), choose per method the
+"""R5 selection (docs/plans/plan_equal_tuning.md, rule S): from the tuning-phase records (seed 0, six development sections), choose per method the
 configuration with the highest score = mean over the 3 development datasets (DLPFC, STARmap, MERFISH) of the per-dataset mean ARI (method's own
 clustering, field metrics.ARI). A configuration that is missing or failed on any development section is not eligible. Ties (difference < 1e-9)
 go to the lower configuration index (configuration 0 = Arm A). Writes results/r5_selected.json and prints the full score table.

@@ -1,4 +1,4 @@
-"""A9 report (docs/PREREGISTERED_A9.md): per section and seed the ARI of the rules F, P, L next to the existing label-free value (final epoch, original records) and the existing
+"""A9 report (docs/plans/plan_mgcn_stopping_rules.md): per section and seed the ARI of the rules F, P, L next to the existing label-free value (final epoch, original records) and the existing
 label-selected-epoch value; mean over sections and the paired difference to F with a section-level bootstrap (10,000 draws, seed 0; draws saved).
 Writes results/review_a9_table.csv, results/review_a9_summary.json, results/review_a9_summary.md, results/review_a9_draws.npz."""
 import json, os
@@ -35,5 +35,5 @@ if out["n_ok"]:
         dd = (sec["ARI_F"] - sec["ARI_existing_final"]).dropna(); out["reproducibility_F_minus_existing_final"] = {"mean": float(dd.mean()), "max_abs": float(dd.abs().max())}
     np.savez(os.path.join(ROOT, "results", "review_a9_draws.npz"), **draws)
 json.dump(out, open(os.path.join(ROOT, "results", "review_a9_summary.json"), "w"), indent=1)
-open(os.path.join(ROOT, "results", "review_a9_summary.md"), "w").write("# A9 summary (auto-generated)\n\n```\n" + json.dumps(out, indent=1) + "\n```\nRules and pre-registration: docs/PREREGISTERED_A9.md\n")
+open(os.path.join(ROOT, "results", "review_a9_summary.md"), "w").write("# A9 summary (auto-generated)\n\n```\n" + json.dumps(out, indent=1) + "\n```\nRules and pre-registration: docs/plans/plan_mgcn_stopping_rules.md\n")
 print(json.dumps(out, indent=1))

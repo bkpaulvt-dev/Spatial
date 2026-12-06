@@ -169,8 +169,10 @@ for m in STD:
     cells, ns = [], []
     for ds in DS:
         q = sd[(sd.method == key) & (sd.dataset == ds) & (sd["count"] > 1)]
-        cells.append(f3(q["std"].mean())); ns.append(int(sd[(sd.method == key) & (sd.dataset == ds)]["count"].max()) if len(sd[(sd.method == key) & (sd.dataset == ds)]) else 0)
-    rows.append([LAB[m]] + cells + ["/".join(str(n) for n in ns)])
+        cells.append(f3(q["std"].mean()))
+        c_ = sd[(sd.method == key) & (sd.dataset == ds)]["count"]   # V7 (M22): show the range when sections differ, e.g. CCST "2--3" on Stereo-seq
+        ns.append("0" if not len(c_) else str(int(c_.max())) if c_.min() == c_.max() else f"{int(c_.min())}--{int(c_.max())}")
+    rows.append([LAB[m]] + cells + ["/".join(ns)])
 write("seeds.tex", ["Method", *[DSN[x] for x in DS], "Seeds per dataset"], rows, "l" + "r" * (len(DS) + 1), "\\footnotesize")
 items.append(("table", "STseeds", "Seed-to-seed standard deviation of ARI (mean over sections; default clustering). Methods run with one seed have no value.", "seeds.tex"))
 

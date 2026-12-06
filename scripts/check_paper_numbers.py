@@ -1,4 +1,4 @@
-"""Check that numbers quoted in paper/main.tex match results/paper_numbers*.json.
+"""Check that numbers quoted in paper/main.tex and paper/supplementary.tex match results/paper_numbers*.json.
 
 Each claim = (text that must appear in main.tex, value computed from the JSON, decimals).
 Run after scripts/paper_numbers.py and scripts/paper_v2.py.
@@ -7,7 +7,7 @@ import json, os, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 v1 = json.load(open(os.path.join(ROOT, "results", "paper_numbers.json")))
 v2 = json.load(open(os.path.join(ROOT, "results", "paper_numbers_v2.json")))
-tex = re.sub(r"\s+", " ", open(os.path.join(ROOT, "paper", "main.tex")).read())
+tex = re.sub(r"\s+", " ", open(os.path.join(ROOT, "paper", "main.tex")).read() + open(os.path.join(ROOT, "paper", "supplementary.tex")).read())
 f = lambda x, d=3: f"{x:.{d}f}"
 rng = lambda *xs: f"{min(xs):.2f}--{max(xs):.2f}"
 claims = [
