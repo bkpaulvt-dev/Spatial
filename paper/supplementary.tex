@@ -13,7 +13,7 @@
 \input{../results/paper_macros_v3b.tex}
 \input{../results/paper_macros_v5.tex}
 \input{../results/paper_macros_v6.tex}
-\input{../results/paper_macros_v7.tex}
+\input{../results/paper_macros_v7.tex}\input{../results/paper_macros_v8.tex}
 \begin{document}
 \begin{center}{\Large\bfseries Supplementary Information}\\[4pt]
 The clustering step shapes the accuracy and ranking of spatial domain identification methods\end{center}
@@ -89,7 +89,7 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 \end{table}
 
 \begin{table}[!htbp]\centering
-\caption*{\textbf{Supplementary Table \STgain.} Change in mean ARI when each method's default clustering is replaced by matched clustering (20-start best-likelihood Gaussian mixture) on the same embedding (all sections with both results; the two protocols can differ in algorithm and number of starts). Section level: mean change over sections, number of sections where matched clustering was higher, Wilcoxon signed-rank $P$ over sections and its Holm adjustment over the 14 methods. Group level: equal-weight mean over the seven groups with a 95\% hierarchical bootstrap interval (the weighting of Figure~3F), number of groups where matched clustering was higher and the exact sign-flip $P$ over groups. The two weightings can differ in sign for small changes (SpaceFlow).}
+\caption*{\textbf{Supplementary Table \STgain.} Change in mean ARI when each method's default clustering is replaced by matched clustering (20-start best-likelihood Gaussian mixture) on the same embedding (all sections with both results; the two protocols can differ in algorithm and number of starts). Section level: mean change over sections, number of sections where matched clustering was higher, Wilcoxon signed-rank $P$ over sections and its Holm adjustment over the 14 methods. Group level: equal-weight mean over the seven groups with a 95\% hierarchical bootstrap interval (the weighting of Figure~3B), number of groups where matched clustering was higher and the exact sign-flip $P$ over groups. The two weightings can differ in sign for small changes (SpaceFlow).}
 \resizebox{\linewidth}{!}{\input{../results/supp/v7_gain.tex}}
 \end{table}
 
@@ -238,58 +238,29 @@ deviation over the last 50 epochs. The rerun used the unchanged benchmark adapte
 
 \clearpage\section*{Supplementary Figures}
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth,height=0.78\textheight,keepaspectratio]{fig3_sensitivity.png}
-\caption*{\textbf{Supplementary Figure \SFsens.} Sensitivity of linear diffusion (diffusion steps $T$, neighbours $k$, number of PCs, step size $\alpha$) and of AnisoST (edge-scale quantile $q$) on the 12 DLPFC sections, one hyper-parameter at a time (open circle: default; dashed line: HiSTaR mean ARI).}
+\includegraphics[width=\linewidth]{nar_figS1_sensitivity_v8.pdf}
+\caption*{\textbf{Supplementary Figure \SFsens.} Sensitivity of linear diffusion (diffusion steps $T$, neighbours $k$, number of PCs, step size $\alpha$) and of AnisoST (edge-scale quantile $q$) on the 12 DLPFC sections, one hyper-parameter at a time: (\textbf{A}) diffusion steps, (\textbf{B}) neighbours, (\textbf{C}) number of PCs, (\textbf{D}) step size
+(linear diffusion) and (\textbf{E}) edge-scale quantile (AnisoST); open circle: default; dashed line: HiSTaR mean ARI.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth,height=0.78\textheight,keepaspectratio]{v2_fig1_lottery.png}
-\caption*{\textbf{Supplementary Figure \SFlottery.} Initialisation experiment for three representative methods (HiSTaR, GraphST and AnisoST), per section: ARI of 20 single-start fits of one fixed embedding (grey), the best-likelihood fit (blue) and R mclust with default settings (open circle); DLPFC, STARmap and MERFISH (all datasets: Figure 2A of the main text). MERFISH sections are ordered by Bregma position. R mclust's default fit gave an ARI of about 0.06 for AnisoST on all three STARmap sections (the fit is deterministic there; we did not investigate the cause, and the 20-start Gaussian mixture does not show it).}
+\includegraphics[width=\linewidth]{nar_figS2_lottery_v8.pdf}
+\caption*{\textbf{Supplementary Figure \SFlottery.} Initialisation experiment for three representative methods, (\textbf{A}) HiSTaR, (\textbf{B}) GraphST and (\textbf{C}) AnisoST, per section: ARI of 20 single-start fits of one fixed embedding (grey dots; grey bar: range), the best-likelihood fit (dark diamond) and R mclust with default settings (open circle); DLPFC, STARmap (sections BZ5, BZ9, BZ14) and MERFISH (Bregma position in mm); all datasets: Figure 2A of the main text. R mclust's default fit gave an ARI of about 0.06 for AnisoST on all three STARmap sections (the fit is deterministic there; we did not investigate the cause, and the 20-start Gaussian mixture does not show it).}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth,height=0.78\textheight,keepaspectratio]{nar_figS_maps_new.png}
-\caption*{\textbf{Supplementary Figure \SFmapsnew.} Domains on the breast cancer section and on Stereo-seq section E9.5 E1S1 (seed 0, default clustering in the standardised runner; GraphST with its Stereo-seq setting on Stereo-seq): annotation and five methods; predicted clusters matched to the annotated domains with the Hungarian algorithm for display only; ARI in parentheses. The 20 breast cancer regions and the Stereo-seq tissues are shown with a 20-colour palette, so a colour can repeat across distant domains.}
+\includegraphics[width=\linewidth]{nar_figS3_maps_v8.pdf}
+\caption*{\textbf{Supplementary Figure \SFmapsnew.} Domains on the breast cancer section and on Stereo-seq section E9.5 E1S1 (seed 0, default clustering in the standardised runner; GraphST with its Stereo-seq setting on Stereo-seq): (\textbf{A}) breast cancer, (\textbf{B}) Stereo-seq: annotation and five methods; predicted clusters matched to the annotated domains with the Hungarian algorithm for display only; ARI after each method name. The 20 breast cancer regions are coloured by type (DCIS/LCIS purple, healthy green, IDC red, tumour edge blue) and the 12 Stereo-seq tissues with a 12-colour palette; every class has its own colour (keys below the maps).}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=0.9\linewidth,height=0.78\textheight,keepaspectratio]{fig4_boundary.png}
-\caption*{\textbf{Supplementary Figure \SFboundary.} Accuracy on spots at layer boundaries and in layer interiors on the 12 DLPFC sections, linear diffusion versus AnisoST; one line per section; Wilcoxon signed-rank test, $n=12$ sections.}
+\includegraphics[width=0.64\linewidth]{nar_figS4_boundary_v8.pdf}
+\caption*{\textbf{Supplementary Figure \SFboundary.} Accuracy (share of spots whose matched cluster equals the annotated layer) on (\textbf{A}) spots at layer boundaries and (\textbf{B}) spots in layer interiors on the 12 DLPFC sections, linear diffusion (filled) versus AnisoST (open), mean over seeds; one line per section. A spot is a boundary spot if any of its six nearest annotated neighbours has another layer (\vzBoundFrac\% of the annotated spots on average). Difference AnisoST minus linear diffusion: \vzBoundD{} on boundary spots (exact Wilcoxon signed-rank $P=\vzBoundP$) and \vzInteriorD{} on interior spots ($P=\vzInteriorP$), $n=12$ sections, not adjusted; the sections are nested in three donors.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\begin{tikzpicture}
-\node[anchor=south west,inner sep=0] (a) at (0,0) {\includegraphics[width=0.62\linewidth,trim=0 28 0 195.0,clip]{nar_fig5_maps.pdf}};
-\fill[white] (a.north west) rectangle ++(0.6,-0.6);
-\begin{scope}[x={(a.south east)},y={(a.north west)}]
-\fill[white] (0.03,0.775) rectangle (0.18,0.825);
-\node[font=\scriptsize] at (0.104,0.80) {Spot};
-\fill[white] (0.212,0.910) rectangle (0.392,0.975);
-\node[font=\scriptsize] at (0.302,0.940) {BASS, 23\%};
-\fill[white] (0.410,0.910) rectangle (0.590,0.975);
-\node[font=\scriptsize] at (0.500,0.940) {GraphST, 24\%};
-\fill[white] (0.608,0.910) rectangle (0.788,0.975);
-\node[font=\scriptsize] at (0.698,0.940) {Linear diffusion, 27\%};
-\fill[white] (0.806,0.910) rectangle (0.986,0.975);
-\node[font=\scriptsize] at (0.896,0.940) {STAGATE, 24\%};
-\fill[white] (0.014,0.420) rectangle (0.194,0.485);
-\node[font=\scriptsize] at (0.104,0.450) {HiSTaR, 32\%};
-\fill[white] (0.212,0.420) rectangle (0.392,0.485);
-\node[font=\scriptsize] at (0.302,0.450) {SEDR, 36\%};
-\fill[white] (0.410,0.420) rectangle (0.590,0.485);
-\node[font=\scriptsize] at (0.500,0.450) {SpaGCN, 39\%};
-\fill[white] (0.608,0.420) rectangle (0.788,0.485);
-\node[font=\scriptsize] at (0.698,0.450) {BANKSY $\lambda=0.8$, 35\%};
-\fill[white] (0.806,0.420) rectangle (0.986,0.485);
-\node[font=\scriptsize] at (0.896,0.450) {NichePCA, 51\%};
-\end{scope}
-\node[anchor=south east,font=\bfseries] at ($(a.north west)+(0,0.1)$) {A};
-\end{tikzpicture}\par\bigskip
-\begin{tikzpicture}
-\node[anchor=north west,inner sep=0] (b) at (0,0) {\includegraphics[width=0.62\linewidth]{nar_figS_allen_misassigned_v7.pdf}};
-\node[anchor=north east,font=\bfseries] at (b.north west) {B};
-\end{tikzpicture}
-\caption*{\textbf{Supplementary Figure \SFmisassign.} Where each partition disagrees with the annotation. (\textbf{A}) DLPFC section 151673 (donor 3, not used for development; standardised runner, seed 0; the methods of Figure~5A): spots whose matched cluster differs from the annotated layer (red: misassigned; this panel is the earlier rendering and keeps its colours). (\textbf{B}) Held-out Allen MERFISH section ABCA1-085 (seed 0, each method's own clustering; clusters matched one-to-one to the CCF divisions with the Hungarian algorithm): misassigned cells (magenta), correctly assigned cells (grey) and cells without a CCF division (light grey); percentage of misassigned annotated cells in each title. Methods ordered by ARI as in Figure~5.}
+\includegraphics[width=\linewidth]{nar_figS_misassigned_v8.pdf}
+\caption*{\textbf{Supplementary Figure \SFmisassign.} Where each partition disagrees with the annotation, for the methods of Figure~5 of the main text (seed 0, default clustering; clusters matched one to one to the annotated domains with the Hungarian algorithm): misassigned spots or cells (magenta), correctly assigned (grey) and without annotation (light grey); method and percentage of misassigned annotated spots or cells in each title, ordered by ARI as in Figure~5. (\textbf{A}) DLPFC section 151673 (donor 3, not used for development; standardised runner). (\textbf{B}) Held-out Allen MERFISH section ABCA1-085 (CCF divisions as annotation).}
 \end{figure}
 
 \begin{figure}[H]\centering

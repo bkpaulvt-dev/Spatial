@@ -1,0 +1,11 @@
+{
+ "n_embeddings": 336,
+ "sd_mean": 0.050369903890314545,
+ "two_start_mean": 0.0511184780632489,
+ "hist_starmap_A": 0.40978944131361494,
+ "ld_dlpfc_B": 0.19014429338191144,
+ "ld_merfish_B": 0.1912357125098076,
+ "merfish_C_neg": 10,
+ "merfish_C_n": 14,
+ "B_all_note": "STARmap excluded"
+}
