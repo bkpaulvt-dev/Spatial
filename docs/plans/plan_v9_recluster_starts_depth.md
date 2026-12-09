@@ -75,3 +75,21 @@ with a third party; like the other files in docs/plans/ it is a plan committed b
   - scripts/v9_b2_depth.py
   - driver: scripts/v9_run_all.sh
 - Outputs go to results/v9_b1/, results/v9_b4a/ and results/v9_b2/.
+
+## Amendment 1 (2026-12-09, after the co-author's V8 to-do PDF)
+
+Written while B1 was running. For debugging, the analysis script had been run on the first 63 of 312 complete embeddings (STARmap
+and part of DLPFC); the changes below follow the to-do and were not chosen from those partial numbers.
+
+- **B1, k-means.** k-means with **50 starts** (random_state 0) is the primary k-means, as the to-do asks. The 20-start fit already
+  run is kept and reported as a check.
+- **B1, whole-brain MERFISH.** The seed-0 embeddings of the original methods on the three held-out Allen MERFISH sections
+  (results/newdata_runs) are reclustered in the same way. These sections have 26,940 to 32,047 cells, so R mclust initialised on
+  all observations would take hours per fit. There R mclust uses its default initialisation with `set.seed(1)` instead, and this
+  is reported as a deviation. The whole-brain sections are analysed separately from the seven groups.
+- **B4a.** The primary spread is the SD of the best-likelihood pick over **50 random sets of 20** of the 200 starts (rng seed 0),
+  as the to-do asks; the 10 disjoint sets are kept as a check.
+- **Added methods under matched clustering (to-do run 4, optional).** The runner already saved matched-clustering labels and
+  metrics for CellCharter, MENDER, SpatialPCA, PRECAST and DR-SC on the 24 sections and on the whole-brain sections. So the same
+  comparison as Figure 4B (linear diffusion minus method, hierarchical bootstrap over the seven groups, 5000 resamples) is made from
+  these records, with no new runs. The hemisphere crop for GraphST and Spatial-MGCN on whole-brain sections is not run.
