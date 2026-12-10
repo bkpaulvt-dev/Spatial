@@ -1,0 +1,2810 @@
+[
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "anisost",
+"n": 3798,
+"dim_in": 30,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__anisost__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "banksy_l0.2",
+"n": 3798,
+"dim_in": 20,
+"K": 20,
+"file": "results/b1_runs/brca__block_a_1__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "banksy_l0.8",
+"n": 3798,
+"dim_in": 20,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "ccst",
+"n": 3798,
+"dim_in": 30,
+"K": 20,
+"file": "results/b1_runs/brca__block_a_1__ccst__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "deepst",
+"n": 3798,
+"dim_in": 28,
+"K": 20,
+"file": "results/b1_runs/brca__block_a_1__deepst__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "graphst",
+"n": 3798,
+"dim_in": 20,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__graphst__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "histar",
+"n": 3798,
+"dim_in": 40,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__histar__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "linear_diffusion",
+"n": 3798,
+"dim_in": 30,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__linear_diffusion__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "nichepca",
+"n": 3798,
+"dim_in": 30,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__nichepca__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "pca_gmm",
+"n": 3798,
+"dim_in": 30,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__pca_gmm__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "spaceflow",
+"n": 3798,
+"dim_in": 50,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__spaceflow__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "spatial_mgcn",
+"n": 3798,
+"dim_in": 64,
+"K": 20,
+"file": "results/b1_runs/brca__block_a_1__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "brca",
+"section": "block_a_1",
+"method": "stagate",
+"n": 3798,
+"dim_in": 30,
+"K": 20,
+"file": "results/cs_runs/brca__block_a_1__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "anisost",
+"n": 4226,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "banksy_l0.2",
+"n": 4226,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151507__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "banksy_l0.8",
+"n": 4226,
+"dim_in": 20,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "ccst",
+"n": 4226,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151507__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "deepst",
+"n": 4226,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151507__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "graphst",
+"n": 4226,
+"dim_in": 20,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "histar",
+"n": 4226,
+"dim_in": 40,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "linear_diffusion",
+"n": 4226,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "nichepca",
+"n": 4226,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "pca_gmm",
+"n": 4226,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "spaceflow",
+"n": 4226,
+"dim_in": 50,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "spatial_mgcn",
+"n": 4226,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151507__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151507",
+"method": "stagate",
+"n": 4226,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151507__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "anisost",
+"n": 4384,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "banksy_l0.2",
+"n": 4384,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "banksy_l0.8",
+"n": 4384,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "ccst",
+"n": 4384,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "deepst",
+"n": 4384,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "graphst",
+"n": 4384,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "histar",
+"n": 4384,
+"dim_in": 40,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "linear_diffusion",
+"n": 4384,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "nichepca",
+"n": 4384,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "pca_gmm",
+"n": 4384,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "spaceflow",
+"n": 4384,
+"dim_in": 50,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "spatial_mgcn",
+"n": 4384,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151508",
+"method": "stagate",
+"n": 4384,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151508__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "anisost",
+"n": 4789,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "banksy_l0.2",
+"n": 4789,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "banksy_l0.8",
+"n": 4789,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "ccst",
+"n": 4789,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "deepst",
+"n": 4789,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "graphst",
+"n": 4789,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "histar",
+"n": 4789,
+"dim_in": 40,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "linear_diffusion",
+"n": 4789,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "nichepca",
+"n": 4789,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "pca_gmm",
+"n": 4789,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "spaceflow",
+"n": 4789,
+"dim_in": 50,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "spatial_mgcn",
+"n": 4789,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151509",
+"method": "stagate",
+"n": 4789,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151509__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "anisost",
+"n": 4634,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "banksy_l0.2",
+"n": 4634,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "banksy_l0.8",
+"n": 4634,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "ccst",
+"n": 4634,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "deepst",
+"n": 4634,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "graphst",
+"n": 4634,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "histar",
+"n": 4634,
+"dim_in": 40,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "linear_diffusion",
+"n": 4634,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "nichepca",
+"n": 4634,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "pca_gmm",
+"n": 4634,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "spaceflow",
+"n": 4634,
+"dim_in": 50,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "spatial_mgcn",
+"n": 4634,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151510",
+"method": "stagate",
+"n": 4634,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151510__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "anisost",
+"n": 3661,
+"dim_in": 30,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "banksy_l0.2",
+"n": 3661,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151669__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "banksy_l0.8",
+"n": 3661,
+"dim_in": 20,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "ccst",
+"n": 3661,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151669__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "deepst",
+"n": 3661,
+"dim_in": 28,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151669__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "graphst",
+"n": 3661,
+"dim_in": 20,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "histar",
+"n": 3661,
+"dim_in": 40,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "linear_diffusion",
+"n": 3661,
+"dim_in": 30,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "nichepca",
+"n": 3661,
+"dim_in": 30,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "pca_gmm",
+"n": 3661,
+"dim_in": 30,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "spaceflow",
+"n": 3661,
+"dim_in": 50,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "spatial_mgcn",
+"n": 3661,
+"dim_in": 64,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151669__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151669",
+"method": "stagate",
+"n": 3661,
+"dim_in": 30,
+"K": 5,
+"file": "results/cs_runs/dlpfc__151669__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "anisost",
+"n": 3498,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "banksy_l0.2",
+"n": 3498,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "banksy_l0.8",
+"n": 3498,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "ccst",
+"n": 3498,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "deepst",
+"n": 3498,
+"dim_in": 28,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "graphst",
+"n": 3498,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "histar",
+"n": 3498,
+"dim_in": 40,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "linear_diffusion",
+"n": 3498,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "nichepca",
+"n": 3498,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "pca_gmm",
+"n": 3498,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "spaceflow",
+"n": 3498,
+"dim_in": 50,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "spatial_mgcn",
+"n": 3498,
+"dim_in": 64,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151670",
+"method": "stagate",
+"n": 3498,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151670__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "anisost",
+"n": 4110,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "banksy_l0.2",
+"n": 4110,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "banksy_l0.8",
+"n": 4110,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "ccst",
+"n": 4110,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "deepst",
+"n": 4110,
+"dim_in": 28,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "graphst",
+"n": 4110,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "histar",
+"n": 4110,
+"dim_in": 40,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "linear_diffusion",
+"n": 4110,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "nichepca",
+"n": 4110,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "pca_gmm",
+"n": 4110,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "spaceflow",
+"n": 4110,
+"dim_in": 50,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "spatial_mgcn",
+"n": 4110,
+"dim_in": 64,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151671",
+"method": "stagate",
+"n": 4110,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151671__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "anisost",
+"n": 4015,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "banksy_l0.2",
+"n": 4015,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "banksy_l0.8",
+"n": 4015,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "ccst",
+"n": 4015,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "deepst",
+"n": 4015,
+"dim_in": 28,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "graphst",
+"n": 4015,
+"dim_in": 20,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "histar",
+"n": 4015,
+"dim_in": 40,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "linear_diffusion",
+"n": 4015,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "nichepca",
+"n": 4015,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "pca_gmm",
+"n": 4015,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "spaceflow",
+"n": 4015,
+"dim_in": 50,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "spatial_mgcn",
+"n": 4015,
+"dim_in": 64,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151672",
+"method": "stagate",
+"n": 4015,
+"dim_in": 30,
+"K": 5,
+"file": "results/b1_runs/dlpfc__151672__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "anisost",
+"n": 3639,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "banksy_l0.2",
+"n": 3639,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151673__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "banksy_l0.8",
+"n": 3639,
+"dim_in": 20,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "ccst",
+"n": 3639,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151673__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "deepst",
+"n": 3639,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151673__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "graphst",
+"n": 3639,
+"dim_in": 20,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "histar",
+"n": 3639,
+"dim_in": 40,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "linear_diffusion",
+"n": 3639,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "nichepca",
+"n": 3639,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "pca_gmm",
+"n": 3639,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "spaceflow",
+"n": 3639,
+"dim_in": 50,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "spatial_mgcn",
+"n": 3639,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151673__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151673",
+"method": "stagate",
+"n": 3639,
+"dim_in": 30,
+"K": 7,
+"file": "results/cs_runs/dlpfc__151673__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "anisost",
+"n": 3673,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "banksy_l0.2",
+"n": 3673,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "banksy_l0.8",
+"n": 3673,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "ccst",
+"n": 3673,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "deepst",
+"n": 3673,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "graphst",
+"n": 3673,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "histar",
+"n": 3673,
+"dim_in": 40,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "linear_diffusion",
+"n": 3673,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "nichepca",
+"n": 3673,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "pca_gmm",
+"n": 3673,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "spaceflow",
+"n": 3673,
+"dim_in": 50,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "spatial_mgcn",
+"n": 3673,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151674",
+"method": "stagate",
+"n": 3673,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151674__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "anisost",
+"n": 3592,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "banksy_l0.2",
+"n": 3592,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "banksy_l0.8",
+"n": 3592,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "ccst",
+"n": 3592,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "deepst",
+"n": 3592,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "graphst",
+"n": 3592,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "histar",
+"n": 3592,
+"dim_in": 40,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "linear_diffusion",
+"n": 3592,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "nichepca",
+"n": 3592,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "pca_gmm",
+"n": 3592,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "spaceflow",
+"n": 3592,
+"dim_in": 50,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "spatial_mgcn",
+"n": 3592,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151675",
+"method": "stagate",
+"n": 3592,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151675__stagate__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "anisost",
+"n": 3460,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__anisost__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "banksy_l0.2",
+"n": 3460,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "banksy_l0.8",
+"n": 3460,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "ccst",
+"n": 3460,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__ccst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "deepst",
+"n": 3460,
+"dim_in": 28,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__deepst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "graphst",
+"n": 3460,
+"dim_in": 20,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__graphst__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "histar",
+"n": 3460,
+"dim_in": 40,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__histar__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "linear_diffusion",
+"n": 3460,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__linear_diffusion__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "nichepca",
+"n": 3460,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__nichepca__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "pca_gmm",
+"n": 3460,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__pca_gmm__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "spaceflow",
+"n": 3460,
+"dim_in": 50,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__spaceflow__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "spatial_mgcn",
+"n": 3460,
+"dim_in": 64,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "dlpfc",
+"section": "151676",
+"method": "stagate",
+"n": 3460,
+"dim_in": 30,
+"K": 7,
+"file": "results/b1_runs/dlpfc__151676__stagate__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "anisost",
+"n": 5488,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__anisost__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "banksy_l0.2",
+"n": 5488,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "banksy_l0.8",
+"n": 5488,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "ccst",
+"n": 5488,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__ccst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "deepst",
+"n": 5488,
+"dim_in": 28,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__deepst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "graphst",
+"n": 5488,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__graphst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "histar",
+"n": 5488,
+"dim_in": 40,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__histar__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "linear_diffusion",
+"n": 5488,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__linear_diffusion__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "nichepca",
+"n": 5488,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__nichepca__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "pca_gmm",
+"n": 5488,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__pca_gmm__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "spaceflow",
+"n": 5488,
+"dim_in": 50,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__spaceflow__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "spatial_mgcn",
+"n": 5488,
+"dim_in": 64,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.04",
+"method": "stagate",
+"n": 5488,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.04__stagate__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "anisost",
+"n": 5557,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__anisost__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "banksy_l0.2",
+"n": 5557,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "banksy_l0.8",
+"n": 5557,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "ccst",
+"n": 5557,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__ccst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "deepst",
+"n": 5557,
+"dim_in": 28,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__deepst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "graphst",
+"n": 5557,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__graphst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "histar",
+"n": 5557,
+"dim_in": 40,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__histar__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "linear_diffusion",
+"n": 5557,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__linear_diffusion__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "nichepca",
+"n": 5557,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__nichepca__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "pca_gmm",
+"n": 5557,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__pca_gmm__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "spaceflow",
+"n": 5557,
+"dim_in": 50,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__spaceflow__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "spatial_mgcn",
+"n": 5557,
+"dim_in": 64,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.09",
+"method": "stagate",
+"n": 5557,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.09__stagate__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "anisost",
+"n": 5926,
+"dim_in": 30,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__anisost__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "banksy_l0.2",
+"n": 5926,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.14__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "banksy_l0.8",
+"n": 5926,
+"dim_in": 20,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "ccst",
+"n": 5926,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.14__ccst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "deepst",
+"n": 5926,
+"dim_in": 28,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.14__deepst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "graphst",
+"n": 5926,
+"dim_in": 20,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__graphst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "histar",
+"n": 5926,
+"dim_in": 40,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__histar__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "linear_diffusion",
+"n": 5926,
+"dim_in": 30,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__linear_diffusion__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "nichepca",
+"n": 5926,
+"dim_in": 30,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__nichepca__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "pca_gmm",
+"n": 5926,
+"dim_in": 30,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__pca_gmm__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "spaceflow",
+"n": 5926,
+"dim_in": 50,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__spaceflow__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "spatial_mgcn",
+"n": 5926,
+"dim_in": 64,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.14__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.14",
+"method": "stagate",
+"n": 5926,
+"dim_in": 30,
+"K": 8,
+"file": "results/cs_runs/merfish__-0.14__stagate__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "anisost",
+"n": 5803,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__anisost__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "banksy_l0.2",
+"n": 5803,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "banksy_l0.8",
+"n": 5803,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "ccst",
+"n": 5803,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__ccst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "deepst",
+"n": 5803,
+"dim_in": 28,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__deepst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "graphst",
+"n": 5803,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__graphst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "histar",
+"n": 5803,
+"dim_in": 40,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__histar__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "linear_diffusion",
+"n": 5803,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__linear_diffusion__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "nichepca",
+"n": 5803,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__nichepca__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "pca_gmm",
+"n": 5803,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__pca_gmm__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "spaceflow",
+"n": 5803,
+"dim_in": 50,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__spaceflow__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "spatial_mgcn",
+"n": 5803,
+"dim_in": 64,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.19",
+"method": "stagate",
+"n": 5803,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.19__stagate__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "anisost",
+"n": 5543,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__anisost__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "banksy_l0.2",
+"n": 5543,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "banksy_l0.8",
+"n": 5543,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "ccst",
+"n": 5543,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__ccst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "deepst",
+"n": 5543,
+"dim_in": 28,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__deepst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "graphst",
+"n": 5543,
+"dim_in": 20,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__graphst__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "histar",
+"n": 5543,
+"dim_in": 40,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__histar__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "linear_diffusion",
+"n": 5543,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__linear_diffusion__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "nichepca",
+"n": 5543,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__nichepca__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "pca_gmm",
+"n": 5543,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__pca_gmm__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "spaceflow",
+"n": 5543,
+"dim_in": 50,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__spaceflow__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "spatial_mgcn",
+"n": 5543,
+"dim_in": 64,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "merfish",
+"section": "-0.24",
+"method": "stagate",
+"n": 5543,
+"dim_in": 30,
+"K": 8,
+"file": "results/b1_runs/merfish__-0.24__stagate__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "anisost",
+"n": 1049,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__anisost__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "banksy_l0.2",
+"n": 1049,
+"dim_in": 20,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "banksy_l0.8",
+"n": 1049,
+"dim_in": 20,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "ccst",
+"n": 1049,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__ccst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "deepst",
+"n": 1049,
+"dim_in": 28,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__deepst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "graphst",
+"n": 1049,
+"dim_in": 20,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__graphst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "histar",
+"n": 1049,
+"dim_in": 40,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__histar__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "linear_diffusion",
+"n": 1049,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__linear_diffusion__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "nichepca",
+"n": 1049,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__nichepca__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "pca_gmm",
+"n": 1049,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__pca_gmm__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "spaceflow",
+"n": 1049,
+"dim_in": 50,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__spaceflow__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "spatial_mgcn",
+"n": 1049,
+"dim_in": 64,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180417_BZ5_control",
+"method": "stagate",
+"n": 1049,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180417_BZ5_control__stagate__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "anisost",
+"n": 1053,
+"dim_in": 30,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__anisost__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "banksy_l0.2",
+"n": 1053,
+"dim_in": 20,
+"K": 4,
+"file": "results/b1_runs/starmap__20180419_BZ9_control__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "banksy_l0.8",
+"n": 1053,
+"dim_in": 20,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "ccst",
+"n": 1053,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180419_BZ9_control__ccst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "deepst",
+"n": 1053,
+"dim_in": 28,
+"K": 4,
+"file": "results/b1_runs/starmap__20180419_BZ9_control__deepst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "graphst",
+"n": 1053,
+"dim_in": 20,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__graphst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "histar",
+"n": 1053,
+"dim_in": 40,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__histar__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "linear_diffusion",
+"n": 1053,
+"dim_in": 30,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__linear_diffusion__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "nichepca",
+"n": 1053,
+"dim_in": 30,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__nichepca__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "pca_gmm",
+"n": 1053,
+"dim_in": 30,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__pca_gmm__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "spaceflow",
+"n": 1053,
+"dim_in": 50,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__spaceflow__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "spatial_mgcn",
+"n": 1053,
+"dim_in": 64,
+"K": 4,
+"file": "results/b1_runs/starmap__20180419_BZ9_control__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180419_BZ9_control",
+"method": "stagate",
+"n": 1053,
+"dim_in": 30,
+"K": 4,
+"file": "results/cs_runs/starmap__20180419_BZ9_control__stagate__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "anisost",
+"n": 1088,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__anisost__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "banksy_l0.2",
+"n": 1088,
+"dim_in": 20,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "banksy_l0.8",
+"n": 1088,
+"dim_in": 20,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "ccst",
+"n": 1088,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__ccst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "deepst",
+"n": 1088,
+"dim_in": 28,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__deepst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "graphst",
+"n": 1088,
+"dim_in": 20,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__graphst__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "histar",
+"n": 1088,
+"dim_in": 40,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__histar__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "linear_diffusion",
+"n": 1088,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__linear_diffusion__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "nichepca",
+"n": 1088,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__nichepca__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "pca_gmm",
+"n": 1088,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__pca_gmm__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "spaceflow",
+"n": 1088,
+"dim_in": 50,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__spaceflow__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "spatial_mgcn",
+"n": 1088,
+"dim_in": 64,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "starmap",
+"section": "20180424_BZ14_control",
+"method": "stagate",
+"n": 1088,
+"dim_in": 30,
+"K": 4,
+"file": "results/b1_runs/starmap__20180424_BZ14_control__stagate__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "anisost",
+"n": 18408,
+"dim_in": 30,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__anisost__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "banksy_l0.2",
+"n": 18408,
+"dim_in": 20,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "banksy_l0.8",
+"n": 18408,
+"dim_in": 20,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "ccst",
+"n": 18408,
+"dim_in": 30,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__ccst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "deepst",
+"n": 18408,
+"dim_in": 28,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__deepst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "graphst",
+"n": 18408,
+"dim_in": 20,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__graphst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "histar",
+"n": 18408,
+"dim_in": 40,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__histar__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "linear_diffusion",
+"n": 18408,
+"dim_in": 30,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__linear_diffusion__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "nichepca",
+"n": 18408,
+"dim_in": 30,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__nichepca__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "pca_gmm",
+"n": 18408,
+"dim_in": 30,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__pca_gmm__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "spaceflow",
+"n": 18408,
+"dim_in": 50,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__spaceflow__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "spatial_mgcn",
+"n": 18408,
+"dim_in": 64,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E1S1",
+"method": "stagate",
+"n": 18408,
+"dim_in": 30,
+"K": 13,
+"file": "results/b1_runs/stereo__E10.5_E1S1__stagate__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "anisost",
+"n": 8494,
+"dim_in": 30,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__anisost__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "banksy_l0.2",
+"n": 8494,
+"dim_in": 20,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "banksy_l0.8",
+"n": 8494,
+"dim_in": 20,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "ccst",
+"n": 8494,
+"dim_in": 30,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__ccst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "deepst",
+"n": 8494,
+"dim_in": 28,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__deepst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "graphst",
+"n": 8494,
+"dim_in": 20,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__graphst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "histar",
+"n": 8494,
+"dim_in": 40,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__histar__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "linear_diffusion",
+"n": 8494,
+"dim_in": 30,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__linear_diffusion__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "nichepca",
+"n": 8494,
+"dim_in": 30,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__nichepca__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "pca_gmm",
+"n": 8494,
+"dim_in": 30,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__pca_gmm__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "spaceflow",
+"n": 8494,
+"dim_in": 50,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__spaceflow__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "spatial_mgcn",
+"n": 8494,
+"dim_in": 64,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E10.5_E2S1",
+"method": "stagate",
+"n": 8494,
+"dim_in": 30,
+"K": 18,
+"file": "results/b1_runs/stereo__E10.5_E2S1__stagate__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "anisost",
+"n": 5913,
+"dim_in": 30,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__anisost__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "banksy_l0.2",
+"n": 5913,
+"dim_in": 20,
+"K": 12,
+"file": "results/b1_runs/stereo__E9.5_E1S1__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "banksy_l0.8",
+"n": 5913,
+"dim_in": 20,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "ccst",
+"n": 5913,
+"dim_in": 30,
+"K": 12,
+"file": "results/b1_runs/stereo__E9.5_E1S1__ccst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "deepst",
+"n": 5913,
+"dim_in": 28,
+"K": 12,
+"file": "results/b1_runs/stereo__E9.5_E1S1__deepst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "graphst",
+"n": 5913,
+"dim_in": 20,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__graphst__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "histar",
+"n": 5913,
+"dim_in": 40,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__histar__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "linear_diffusion",
+"n": 5913,
+"dim_in": 30,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__linear_diffusion__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "nichepca",
+"n": 5913,
+"dim_in": 30,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__nichepca__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "pca_gmm",
+"n": 5913,
+"dim_in": 30,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__pca_gmm__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "spaceflow",
+"n": 5913,
+"dim_in": 50,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__spaceflow__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "spatial_mgcn",
+"n": 5913,
+"dim_in": 64,
+"K": 12,
+"file": "results/b1_runs/stereo__E9.5_E1S1__spatial_mgcn__s0.npz"
+},
+{
+"dataset": "stereo",
+"section": "E9.5_E1S1",
+"method": "stagate",
+"n": 5913,
+"dim_in": 30,
+"K": 12,
+"file": "results/cs_runs/stereo__E9.5_E1S1__stagate__s0.npz"
+}
+]

@@ -1,0 +1,250 @@
+[
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "anisost",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__anisost__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "banksy_l0.2",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "banksy_l0.8",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "ccst",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__ccst__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "graphst",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__graphst__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "histar",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__histar__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "linear_diffusion",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__linear_diffusion__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "nichepca",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__nichepca__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "pca_gmm",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__pca_gmm__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "spaceflow",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__spaceflow__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-066",
+"method": "stagate",
+"n": 26940,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-066__stagate__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "anisost",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__anisost__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "banksy_l0.2",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "banksy_l0.8",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "ccst",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__ccst__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "histar",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__histar__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "linear_diffusion",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__linear_diffusion__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "nichepca",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__nichepca__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "pca_gmm",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__pca_gmm__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "spaceflow",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__spaceflow__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-085",
+"method": "stagate",
+"n": 32047,
+"K": 11,
+"file": "results/newdata_runs/allenmerfish__ABCA1-085__stagate__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "anisost",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__anisost__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "banksy_l0.2",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__banksy_l0.2__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "banksy_l0.8",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__banksy_l0.8__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "deepst",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__deepst__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "histar",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__histar__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "linear_diffusion",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__linear_diffusion__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "nichepca",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__nichepca__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "pca_gmm",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__pca_gmm__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "spaceflow",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__spaceflow__s0.npz"
+},
+{
+"dataset": "allenmerfish",
+"section": "ABCA1-103",
+"method": "stagate",
+"n": 29220,
+"K": 7,
+"file": "results/newdata_runs/allenmerfish__ABCA1-103__stagate__s0.npz"
+}
+]

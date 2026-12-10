@@ -73,7 +73,7 @@ if E:
         if not g:
             continue
         A = np.array([e["epoch_ari"] for e in g])
-        M[f"vfMgBestEp{key}"] = str(int(np.median([e["best_epoch"] for e in g])))
+        M[f"vfMgBestEp{key}"] = f"{np.median([e['best_epoch'] for e in g]):g}"   # V9: was int(), which printed 29 for a median of 29.5
         M[f"vfMgBestEpMin{key}"] = str(int(min(e["best_epoch"] for e in g))); M[f"vfMgBestEpMax{key}"] = str(int(max(e["best_epoch"] for e in g)))
         M[f"vfMgSel{key}"] = f3(A.max(1).mean()); M[f"vfMgFinal{key}"] = f3(A[:, -1].mean())
         M[f"vfMgEpSD{key}"] = f3(float(np.mean(A[:, -50:].std(1))))   # epoch-to-epoch SD over the last 50 epochs (same clustering seed)

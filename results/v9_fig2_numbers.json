@@ -1,0 +1,39 @@
+{
+ "v8_numbers_reproduced": true,
+ "D_median_range": {
+  "dlpfc": 0.19246992270105134,
+  "starmap": 0.20050315393171608,
+  "merfish": 0.08018913853930186,
+  "brca": 0.11874379134005947,
+  "stereo": 0.09235285296928042
+ },
+ "D_median_range_all": 0.14400994815373366,
+ "D_max_range": 0.5999813383699661,
+ "D_max_range_at": {
+  "method": "sedr",
+  "dataset": "dlpfc",
+  "slice": "151672"
+ },
+ "D_n_range_above_0p03": 317,
+ "D_n": 336,
+ "E_gain_by_method": {
+  "histar": 0.056440791984750556,
+  "linear_diffusion": 0.052319325759645686,
+  "anisost": 0.03693388909673045,
+  "banksy_l0.2": 0.03305797677658347,
+  "stagate": 0.030956975253661215,
+  "nichepca": 0.025468770836350477,
+  "sedr": 0.023883428000872245,
+  "pca_gmm": 0.016670080423483603,
+  "graphst": 0.013098773690122039,
+  "spaceflow": 0.005360787637541928,
+  "banksy_l0.8": 0.004834747520003464,
+  "deepst": -0.012069856271101582,
+  "spatial_mgcn": -0.01398577875151811,
+  "ccst": -0.051685558434275664
+ },
+ "E_gain_mean_all": 0.015806025251632126,
+ "E_n_methods_positive": 11,
+ "E_n_embeddings_positive": 203,
+ "E_n_embeddings_negative": 133
+}

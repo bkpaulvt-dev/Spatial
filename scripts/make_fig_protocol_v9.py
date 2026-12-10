@@ -1,0 +1,211 @@
+"""Figure 3 of manuscript V9 (clustering protocol), redrawn per the V8 to-do PDF with scripts/figstyle_v9.py.
+
+(A) change in mean ARI, matched minus default clustering, per dataset and for all data (equal-weight mean of the seven donor or
+study effects), PuOr with symmetric limits, black text except on the darkest cells (F3-N1); boxes on the largest gain (NichePCA) and
+the largest drop (SEDR) with their labels 1 mm right of the box (F3-N2); (B) the "All" change with its 95% hierarchical-bootstrap
+interval; (C) share of the 24 sections in which matched clustering was higher, equal or lower, with the key above it (F3-N3);
+3.5 mm between B and C (F3-N4); (D, new) default and matched mean ARI per method as a dumbbell (equal-weight mean of the seven
+groups; open circle default, filled circle matched, family colour, line 1 pt #B1BBD0).
+Horizontal two-line headers need 14.5 mm per dataset column, so D goes to a second row. Content 183 mm + 1 mm margin per side.
+Same inputs as scripts/make_fig_protocol_v8.py; asserts results/v8_fig3_numbers.json and writes results/v9_fig3_numbers.json.
+python scripts/make_fig_protocol_v9.py"""
+import json, os, sys
+import numpy as np
+from scipy.stats import wilcoxon
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, ".."); sys.path[:0] = [HERE, ROOT]
+import figstyle_v9 as S
+plt = S.plt
+from matplotlib.patches import Rectangle
+from matplotlib.lines import Line2D
+from matplotlib.transforms import Affine2D
+S.setup()
+R = lambda f: os.path.join(ROOT, "results", f)
+src = open(os.path.join(HERE, "stats_cluster_aware.py")).read()
+ns = {"__file__": os.path.join(HERE, "stats_cluster_aware.py"), "__name__": "stats_v9f3"}
+os.environ.pop("STATS_EXCLUDE", None); os.environ.pop("STATS_SOURCE", None)
+exec(compile(src[:src.index("test_sec = SEC[")], "stats_cluster_aware.py", "exec"), ns)
+series, ROB, STD, SEC = ns["series"], ns["ROB"], ns["STD"], ns["SEC"]
+mm = json.load(open(R("v3_paired_effects.json")))["matched_minus_default"]
+DS = ["dlpfc", "starmap", "merfish", "brca", "stereo"]
+DSN = {"dlpfc": "DLPFC", "starmap": "STARmap", "merfish": "MERFISH", "brca": "Breast", "stereo": "Stereo-seq"}
+NS = {"dlpfc": 12, "starmap": 3, "merfish": 5, "brca": 1, "stereo": 3}
+CLU = dict(zip(zip(SEC.dataset, SEC.slice), SEC.cluster))
+
+
+def holm(p):
+    p = np.asarray(p, float); o = np.argsort(p); n_ = len(p); adj = np.empty(n_); run = 0.0
+    for k, i in enumerate(o):
+        run = max(run, min(1.0, (n_ - k) * p[i])); adj[i] = run
+    return adj
+
+
+def group_mean(d):                                   # equal-weight mean of the cluster (donor or study) means
+    by = {}
+    for k, v in d.items(): by.setdefault(CLU[k], []).append(v)
+    return float(np.mean([np.mean(v) for v in by.values()])), len(by)
+
+
+rows = []
+for m in mm:
+    a_, b_ = series(STD[m] if m != "linear_diffusion" else "linear_diffusion_single_gmm"), series(ROB[m])
+    keys = [k for k in a_ if k in b_]
+    d = {k: b_[k] - a_[k] for k in keys}
+    v = np.array(list(d.values()))
+    per = {ds: float(np.mean([x for (dd, _), x in d.items() if dd == ds])) for ds in DS if any(dd == ds for dd, _ in d)}
+    dflt, ng = group_mean({k: a_[k] for k in keys}); mtch, _ = group_mean({k: b_[k] for k in keys})
+    rows.append(dict(m=m, per=per, gw=mm[m]["group_weighted"], up=int((v > 0).sum()), down=int((v < 0).sum()), n=len(v),
+                     p=float(wilcoxon(v).pvalue) if np.any(v != 0) else 1.0, default=dflt, matched=mtch, groups=ng))
+for r, a in zip(rows, holm([r["p"] for r in rows])):
+    r["p_holm"] = float(a)
+rows.sort(key=lambda r: -r["gw"]["d"])
+n = len(rows)
+# the numbers of V8 are unchanged
+v8 = json.load(open(R("v8_fig3_numbers.json")))
+assert list(v8) == [r["m"] for r in rows]
+for r in rows:
+    o = v8[r["m"]]
+    assert o["up"] == r["up"] and o["down"] == r["down"] and o["n"] == r["n"], r["m"]
+    assert np.isclose(o["p_holm"], r["p_holm"], atol=1e-12) and all(np.isclose(o["gw"][k], r["gw"][k], atol=1e-12) for k in ("d", "lo", "hi"))
+    assert set(o["per"]) == set(r["per"]) and all(np.isclose(o["per"][k], r["per"][k], atol=1e-12) for k in o["per"])
+    assert r["groups"] == 7 and np.isclose(r["matched"] - r["default"], r["gw"]["d"], atol=1e-9), (r["m"], r["matched"] - r["default"], r["gw"]["d"])
+assert not any(r["p_holm"] < 0.05 for r in rows)
+
+# ------------------------------------------------------------------ canvas in mm (content 183 mm; S.save adds 1 mm per side)
+W, H = 183.0, 161.0
+fig = S.figure(H, W)
+ov = fig.add_axes([0, 0, 1, 1]); ov.set_xlim(0, W); ov.set_ylim(0, H); ov.set_axis_off()
+for sp in ov.spines.values(): sp.set_visible(False)
+KB = 0.5 / 0.12; TB = Affine2D().scale(KB) + ov.transData
+TICK = dict(length=0, pad=6)                         # no tick marks; labels 2 mm from the axis line (NG-10)
+EM = S.PT_LABEL * 25.4 / 72                          # 1 em at 8 pt, in mm
+
+
+def rect(x, y, w, h, **kw):
+    ov.add_patch(Rectangle((x, H - y - h), w, h, **kw))
+
+
+def text(x, y, s, **kw):
+    kw.setdefault("fontsize", S.PT_LABEL)
+    return ov.text(x, H - y, s, **kw)
+
+
+def box(x, y, w, h, label=None, where="right"):
+    return S.box(ov, x / KB, (H - y - h) / KB, w / KB, h / KB, label=label, where=where, transform=TB)
+
+
+def axes_mm(x, y, w, h):
+    ax = fig.add_axes([x / W, 1 - (y + h) / H, w / W, h / H]); ax.patch.set_alpha(0); return ax
+
+
+def letter(x, y, s):
+    text(max(x, 0.3), max(y, 0.3), s, fontsize=S.PT_LETTER, fontweight="bold", ha="left", va="top")
+
+
+def title(x, y, s, ha="left"):
+    text(x, y, s, fontsize=S.PT_TITLE, fontweight="bold", ha=ha, va="top")
+
+
+def legend_mm(handles, labels, x_mm, y_mm, ncol=1, **kw):
+    return fig.legend(handles, labels, loc="upper left", bbox_to_anchor=(x_mm / W, 1 - y_mm / H), ncol=ncol, fontsize=S.PT_LABEL,
+                      handletextpad=2.0 / EM, borderaxespad=0, borderpad=0, frameon=False, labelspacing=0.35, **kw)
+
+
+RH = 3.9
+CW, GAP, CWA = 14.5, 1.5, 13.0
+XLAB, XBAR, XA = 21.2, 23.2, 25.7
+xs = [XA + j * CW for j in range(5)] + [XA + 5 * CW + GAP]; ws = [CW] * 5 + [CWA]
+XAE = xs[-1] + CWA                                    # right edge of A
+XB0, XB1 = 131.5, 158.5
+XC0, XC1 = XB1 + 3.5, 180.0
+Y1 = 20.0
+LIM = 0.4
+# A
+letter(0, 0, "A"); title(4.5, 0.25, "Matched minus default clustering")
+for i, r in enumerate(rows):
+    text(XLAB, Y1 + i * RH + RH / 2, S.LAB[r["m"]], ha="right", va="center_baseline")
+    rect(XBAR, Y1 + i * RH, 1.5, RH, fc=S.FAMILY[r["m"]], lw=0)
+    for j, c in enumerate(DS + ["all"]):
+        v = r["gw"]["d"] if c == "all" else r["per"].get(c, np.nan)
+        fc = S.SIGNED((v + LIM) / (2 * LIM))
+        rect(xs[j], Y1 + i * RH, ws[j], RH, fc=fc, ec="white", lw=0.6)
+        lab = "0.00" if abs(v) < 0.005 else f"{v:+.2f}".replace("-", "−")
+        text(xs[j] + ws[j] / 2, Y1 + i * RH + RH / 2, lab, ha="center", va="center_baseline", color=S.text_on(fc),
+             fontweight="bold" if c == "all" else "normal", gid="cellval")
+for j, h_ in enumerate([f"{DSN[c]}\nn = {NS[c]}" for c in DS] + ["All\n7 groups"]):
+    text(xs[j] + ws[j] / 2, Y1 - 2.0, h_, ha="center", va="bottom", linespacing=1.15)
+for name, lab in (("nichepca", "largest gain"), ("sedr", "largest drop")):
+    i = [r["m"] for r in rows].index(name)
+    box(XA + 0.5, Y1 + i * RH + 0.15, XAE - XA - 1.0, RH - 0.3, label=lab, where="right")
+# B
+axB = axes_mm(XB0, Y1, XB1 - XB0, n * RH)
+letter(XB0 - 2.0, 0, "B"); title(XB0 + 2.5, 0.25, "All groups")
+axB.axvline(0, color=S.INK, lw=0.5, zorder=1)
+for i, r in enumerate(rows):
+    g = r["gw"]
+    axB.barh(i, g["d"], height=0.62, color=S.UP if g["d"] > 0 else S.DOWN, lw=0, zorder=2)
+    axB.plot([g["lo"], g["hi"]], [i, i], color=S.INK, lw=0.8, zorder=3, solid_capstyle="butt")
+    for e in (g["lo"], g["hi"]):
+        axB.plot([e, e], [i - 0.18, i + 0.18], color=S.INK, lw=0.8, zorder=3, solid_capstyle="butt")
+    if r["p_holm"] < 0.05:
+        axB.text(g["hi"] + 0.01, i, "*", ha="left", va="center")
+axB.set_ylim(n - 0.5, -0.5); axB.set_yticks([]); axB.spines["left"].set_visible(False)
+lo_min = min(r["gw"]["lo"] for r in rows); hi_max = max(r["gw"]["hi"] for r in rows)
+assert lo_min > -0.25 and hi_max < 0.25
+axB.set_xlim(-0.25, 0.25); axB.set_xticks([-0.2, 0, 0.2], ["−0.2", "0", "0.2"])
+axB.set_xticks([-0.1, 0.1], minor=True); axB.tick_params(which="minor", length=0)
+axB.grid(axis="x", which="both", color=S.GRID, lw=0.25); axB.set_axisbelow(True); axB.tick_params(**TICK)
+axB.set_xlabel("Change in mean ARI\n(95% interval)", labelpad=3)
+# C
+axC = axes_mm(XC0, Y1, XC1 - XC0, n * RH)
+letter(XC0 - 2.0, 0, "C"); title(XC0 + 2.5, 0.25, "Sections")
+for i, r in enumerate(rows):
+    u, d_ = r["up"] / r["n"], r["down"] / r["n"]
+    axC.barh(i, u, height=0.62, color=S.UP, lw=0); axC.barh(i, 1 - u - d_, left=u, height=0.62, color=S.NA, lw=0)
+    axC.barh(i, d_, left=1 - d_, height=0.62, color=S.DOWN, lw=0)
+axC.axvline(0.5, color="white", lw=0.6, ls=(0, (2, 1.5)))
+axC.set_ylim(n - 0.5, -0.5); axC.set_yticks([]); axC.spines["left"].set_visible(False); axC.set_xlim(0, 1)
+axC.set_xticks([0, 0.5, 1], ["0", "50", "100"]); axC.tick_params(**TICK)
+axC.set_xlabel("Share of 24\nsections (%)", labelpad=3)
+legend_mm([Rectangle((0, 0), 1, 1, color=c, lw=0) for c in (S.UP, S.NA, S.DOWN)], ["Higher", "Equal", "Lower"], XC0, 5.6,
+          handlelength=2.5 / EM, handleheight=2.5 / EM)
+
+# ------------------------------------------------------------------ row 2: D (dumbbell) and the keys
+Y2T = 91.0; Y2 = Y2T + 6.0
+letter(0, Y2T, "D"); title(4.5, Y2T + 0.25, "Default and matched mean ARI")
+axD = axes_mm(XA, Y2, XAE - XA, n * RH)
+for i, r in enumerate(rows):
+    text(XLAB, Y2 + i * RH + RH / 2, S.LAB[r["m"]], ha="right", va="center_baseline")
+    rect(XBAR, Y2 + i * RH, 1.5, RH, fc=S.FAMILY[r["m"]], lw=0)
+    c = S.FAMILY[r["m"]]
+    axD.plot([r["default"], r["matched"]], [i, i], color="#B1BBD0", lw=1.0, zorder=1, solid_capstyle="butt")
+    axD.scatter(r["default"], i, s=16, facecolor="white", edgecolor=c, lw=1.0, zorder=4)
+    axD.scatter(r["matched"], i, s=16, color=c, lw=0, zorder=3)
+axD.set_ylim(n - 0.5, -0.5); axD.set_yticks([]); axD.spines["left"].set_visible(False)
+lo = min(min(r["default"], r["matched"]) for r in rows); hi = max(max(r["default"], r["matched"]) for r in rows)
+x0_, x1_ = np.floor(lo * 10) / 10, np.ceil(hi * 20) / 20
+axD.set_xlim(x0_ - 0.01, x1_ + 0.01)
+tk = np.arange(x0_, x1_ + 1e-9, 0.1); axD.set_xticks(tk, [f"{t:.1f}" for t in tk])
+axD.set_xticks(np.arange(x0_ + 0.05, x1_ + 1e-9, 0.1), minor=True); axD.tick_params(which="minor", length=0)
+axD.grid(axis="x", which="both", color=S.GRID, lw=0.25); axD.set_axisbelow(True); axD.tick_params(**TICK)
+axD.set_xlabel("Mean ARI (equal weight of the 7 groups)", labelpad=3)
+# keys (right of D)
+XK = XAE + 8.0
+cax = axes_mm(XK, Y2 + 4.0, 46.0, 2.5)
+cb = fig.colorbar(plt.cm.ScalarMappable(cmap=S.SIGNED, norm=plt.Normalize(-LIM, LIM)), cax=cax, orientation="horizontal",
+                  ticks=[-0.4, -0.2, 0, 0.2, 0.4])
+cb.ax.set_xticklabels(["−0.4", "−0.2", "0", "0.2", "0.4"]); cb.outline.set_linewidth(0.5); cb.ax.tick_params(**TICK)
+cb.set_label("Matched minus default, A", labelpad=3)
+text(XK, Y2 + 2.0, "Lower", ha="left", va="bottom", color=S.DOWN)
+text(XK + 46.0, Y2 + 2.0, "Higher", ha="right", va="bottom", color=S.UP)
+dk = [Line2D([], [], ls="", marker="o", ms=4.5, mfc="white", mec=S.INK, mew=1.0),
+      Line2D([], [], ls="", marker="o", ms=4.5, mfc=S.INK, mec=S.INK, mew=0)]
+legend_mm(dk, ["Default clustering, D", "Matched clustering, D"], XK, Y2 + 22.0, handlelength=2.5 / EM)
+legend_mm([Rectangle((0, 0), 1, 1, color=c, lw=0) for c in (S.DEEP, S.STAT, S.FREE)], [S.FNAME[c] for c in (S.DEEP, S.STAT, S.FREE)],
+          XK, Y2 + 36.0, handlelength=2.5 / EM, handleheight=2.5 / EM)
+
+S.save(fig, os.path.join(ROOT, "docs", "figures", "nar_fig3_protocol_v9"))
+new = {r["m"]: dict(default=r["default"], matched=r["matched"], change=r["gw"]["d"]) for r in rows}
+json.dump(dict(v8_numbers_reproduced=True, D_default_matched=new,
+               D_n_matched_higher=int(sum(r["matched"] > r["default"] for r in rows)), D_n=n), open(R("v9_fig3_numbers.json"), "w"), indent=1)
+for r in rows:
+    print(f"{r['m']:18s} default {r['default']:.3f} matched {r['matched']:.3f} change {r['gw']['d']:+.4f}")

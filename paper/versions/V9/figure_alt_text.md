@@ -1,0 +1,19 @@
+# Alternative text for the figures (manuscript V9; paste into the NAR submission system)
+
+Taken from the "Alt text:" line of each figure legend in paper/main.tex (figure numbers of V9, seven main figures).
+
+**Graphical abstract.** Graphical abstract in three parts joined by arrows. Left: a flat icon of a human brain with the dorsolateral prefrontal cortex marked, and an arrow to a tissue section whose spots are coloured by annotated cortical layer, labelled "Spatial domains". Middle: one embedding drawn as grey points with coloured ellipses, labelled "Same embedding", with two arrows to two maps of the same section that came from two random starts of the same clustering and show different layer patterns, labelled "Different domains". Right: a row of three different cluster shapes labelled "Own clustering" above a row of three identical ellipses labelled "Matched clustering", and below them a purple up arrow and a brown down arrow labelled "Ranking changes".
+
+**Figure 1.** Five columns of rounded cards: five dataset cards with small tissue maps; a brain icon leading to a grey spot section and a zoomed six-nearest-neighbour graph; three method-family cards listing the methods; one embedding refitted from 20 random starts whose ARI ranges from 0.23 to 0.67, with the worst and best domain maps; and the evaluation by annotation versus prediction maps, a bootstrap tree and paired differences.
+
+**Figure 2.** Three heat maps with methods in rows and datasets in columns, a box-and-strip plot of the range per embedding and a sorted bar chart; ranges over random starts are large for every method and dataset, R mclust seed ranges are large on the datasets with more than 2000 cells, likelihood correlates with ARI mainly on the cortex datasets, and picking the best-likelihood start raises ARI only slightly on average and lowers it for three methods.
+
+**Figure 3.** A bump chart of the ranks of 13 methods under five clusterers, in which the lines cross often and linear diffusion falls from first to eleventh; a grid of differences between linear diffusion and each method under each clusterer, coloured where the interval excludes zero; and a grid of rank correlations with the benchmark order per dataset, high on MERFISH and near zero on breast cancer and Stereo-seq.
+
+**Figure 4.** A heat map of the change in mean ARI per method and dataset, bars of the overall change with intervals, the share of sections in which matched clustering was higher, and a dot plot of default and matched mean ARI per method; changes reach 0.1 to 0.36 ARI on single datasets in either direction, while the overall changes are below 0.08 ARI.
+
+**Figure 5.** A heat map of mean ARI for 17 methods across five datasets; bootstrap densities of the ARI difference between linear diffusion and each method with 95% intervals; a heat map of rank probabilities in which BASS and linear diffusion most often rank first; the same difference densities for five added methods, of which only MENDER's interval includes zero; box-and-strip plots of ARI on three held-out whole-brain MERFISH sections, on which linear diffusion is fifth of 14 by median; and a dumbbell plot of small changes in test ARI after equal tuning of five training-free methods.
+
+**Figure 6.** Two grids of tissue maps, one for a DLPFC section and one for one hemisphere of a whole-brain MERFISH section, each starting with the annotation and followed by the domains of each method ordered by ARI.
+
+**Figure 7.** Line plots of ARI against band repeats and block size for eight methods, a box-and-dot plot of the diffusion-minus-PCA difference for each of the five tissues per setting that is positive for wide bands and strongly negative for small blocks, a heat map of single values for seven further methods with a method-family key, and four example tissue maps.

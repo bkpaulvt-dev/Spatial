@@ -58,7 +58,9 @@ M["vyNBetterResolved"] = str(sum(r["method"] != "bayesspace" for r in _ab)); M["
 V3 = json.load(open(R("v3_paired_effects.json")))
 cols = ["Br5292", "Br5595", "Br8100", "starmap", "merfish", "brca", "stereo"]
 gname = {"starmap": "STARmap", "merfish": "MERFISH", "brca": "Breast", "stereo": "Stereo"}
-iv = lambda d: f"{d['d']:+.3f} ({d['lo']:+.3f}, {d['hi']:+.3f})" if d and np.isfinite(d.get("lo", np.nan)) else (f"{d['d']:+.3f}" if d else "n.a.")
+# V9: an interval limit within 0.0015 of zero is printed to four decimals, as in Supplementary Table S13 (BayesSpace +0.0005 was +0.001 here)
+lim = lambda x: f"{x:+.4f}" if abs(x) < 0.0015 else f"{x:+.3f}"
+iv = lambda d: f"{d['d']:+.3f} ({lim(d['lo'])}, {lim(d['hi'])})" if d and np.isfinite(d.get("lo", np.nan)) else (f"{d['d']:+.3f}" if d else "n.a.")
 with open(R("supp/v7_paired.tex"), "w") as fh:
     fh.write("\\begin{tabular}{l" + "r" * 7 + "lrrll}\\toprule\nMethod & " + " & ".join(gname.get(c, c) for c in cols)
              + " & Group-weighted (95\\% interval) & $P$ & $P_\\mathrm{Holm}$ & Dataset-weighted & No DLPFC \\\\\\midrule\n")
@@ -66,7 +68,7 @@ with open(R("supp/v7_paired.tex"), "w") as fh:
         c = V3["comparisons"].get(r["method"], {})
         ge = r["group_effects"]
         fh.write(NAMES[r["method"]] + " & " + " & ".join(f"{ge[x]:+.3f}" if x in ge else "n.a." for x in cols)
-                 + f" & {r['delta']:+.3f} ({r['ci95'][0]:+.3f}, {r['ci95'][1]:+.3f}) & {r['p']:.3f} & {r['p_holm']:.3f} & "
+                 + f" & {r['delta']:+.3f} ({lim(r['ci95'][0])}, {lim(r['ci95'][1])}) & {r['p']:.3f} & {r['p_holm']:.3f} & "
                  + iv(c.get("dataset_weighted")) + " & " + iv(c.get("no_dlpfc")) + " \\\\\n")
     fh.write("\\bottomrule\\end{tabular}\n")
 
@@ -147,6 +149,8 @@ M["vyBrcaNear"] = str(sum(0.18 <= x <= 0.21 for x in v4)); M["vyBrcaN"] = str(le
 #      (T9/T55; STATS_EXCLUDE=starmap,merfish,stereo scripts/stats_cluster_aware.py -> stats_cluster_aware_drop_merfish_starmap_stereo.json)
 NL = json.load(open(R("stats_cluster_aware_drop_merfish_starmap_stereo.json")))
 rob = [v for v in NL["comparisons"].values() if v["protocol"] == "robust"]
+# V9: BayesSpace (Visium only) is counted as unresolved in every analysis, as in the primary one
+rob = [dict(v, category="unresolved", note="unresolved (Visium only)") if "bayes" in v["method"].lower() else v for v in rob]
 M["vyNoLabBetter"] = str(sum(v["category"] == "baseline_better" for v in rob)); M["vyNoLabTot"] = str(len(rob))
 M["vyNoLabUnres"] = str(sum(v["category"] == "unresolved" for v in rob)); M["vyNoLabWorse"] = str(sum(v["category"] == "baseline_worse" for v in rob))
 M["vyNoLabList"] = ", ".join(v["method"].replace("λ=", "$\\lambda=$") for v in sorted(rob, key=lambda v: -v["delta"]) if v["category"] == "baseline_better")
@@ -155,7 +159,7 @@ with open(R("supp/v7_stats_nolab.tex"), "w") as fh:
     fh.write("\\begin{tabular}{lrlrrl}\\toprule\nMethod & $\\Delta$ & 95\\% interval & DLPFC & Breast & Verdict \\\\\\midrule\n")
     for v in sorted(rob, key=lambda v: -v["delta"]):
         fh.write(f"{v['method'].replace('λ=', '$\\lambda=$')} & {v['delta']:+.3f} & ({v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}) & {v['per_dataset'].get('dlpfc', float('nan')):+.3f} & "
-                 f"{v['per_dataset'].get('brca', float('nan')):+.3f} & {v['category'].replace('baseline_better', 'baseline higher').replace('_', ' ')} \\\\\n")
+                 f"{v['per_dataset'].get('brca', float('nan')):+.3f} & {v.get('note') or v['category'].replace('baseline_better', 'baseline higher').replace('_', ' ')} \\\\\n")
     fh.write("\\bottomrule\\end{tabular}\n")
 
 # ---- (8) added methods: collapsed runs and cluster balance (B5, first part)
@@ -170,7 +174,9 @@ def share(r):
     f = R(f"review_runs/{r['id']}.npz")
     if not os.path.exists(f):
         return None
-    lab = np.load(f, allow_pickle=True)["labels"]; _, c = np.unique(lab, return_counts=True); return c.max() / c.sum()
+    lab = np.load(f, allow_pickle=True)["labels"]
+    lab = lab[lab >= 0] if lab.dtype.kind in "iu" else lab   # V9: label -1 = left without a label by the method's own filter, not a cluster
+    _, c = np.unique(lab, return_counts=True); return c.max() / c.sum()
 sp = {}
 for r in okr:
     if r["method"] == "spatialpca":
@@ -178,6 +184,8 @@ for r in okr:
 M["vySpcaShareMerfish"] = f"{100 * np.median(sp['merfish']):.0f}"; M["vySpcaShareStereo"] = f"{100 * np.median(sp['stereo']):.0f}"
 M["vySpcaShareDlpfc"] = f"{100 * np.median(sp['dlpfc']):.0f}"
 M["vySpcaShareBaristaLo"] = f"{100 * min(sp['baristaseq']):.0f}"; M["vySpcaShareBaristaHi"] = f"{100 * max(sp['baristaseq']):.0f}"
+_un = [r["extra"]["n_unassigned"] / r["n_obs"] for r in okr if r["method"] == "spatialpca" and r["dataset"] == "baristaseq"]
+M["vySpcaUnlabBaristaLo"] = f"{100 * min(_un):.0f}"; M["vySpcaUnlabBaristaHi"] = f"{100 * max(_un):.0f}"
 
 # ---- (9) Supplementary Table S35 (BayesSpace square lattice, two Stereo-seq sections): rank of linear diffusion and PCA (B7 text)
 st = [l.split("&") for l in open(R("supp/v5_bayesspace_st.tex")).read().split("\\midrule")[1].split("\\bottomrule")[0].strip().split("\\\\") if l.strip()]

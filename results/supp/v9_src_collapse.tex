@@ -1,0 +1,9 @@
+\begin{tabular}{lrlrrrrl}\toprule
+Method & \shortstack{Finished\\runs} & \shortstack[l]{Did not finish\\(dataset)} & \shortstack{Failed once,\\then finished} & \shortstack{Fewest clusters\\(labelled cells)} & \shortstack{Largest cluster,\\median share} & \shortstack{Largest cluster,\\maximum share} & \shortstack[l]{Cells left without a label\\(maximum share, dataset)} \\\midrule
+CellCharter & 93 & 0 & 0 & 4 & 21\% & 39\% & 0\% \\
+MENDER & 93 & 0 & 0 & 4 & 26\% & 51\% & 0\% \\
+SpatialPCA & 84 & 9 (whole-brain MERFISH) & 12 (BaristaSeq, osmFISH) & 4 & 35\% & 68\% & 92\% (BaristaSeq) \\
+PRECAST & 84 & 9 (BaristaSeq) & 3 (osmFISH) & 4 & 33\% & 49\% & 30\% (osmFISH) \\
+DR-SC & 92 & 1 (STARmap) & 0 & 4 & 26\% & 48\% & 0\% \\
+Novae & 69 & 24 (MERFISH, whole-brain MERFISH) & 0 & 4 & 41\% & 58\% & 0\% \\
+\bottomrule\end{tabular}

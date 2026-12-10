@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrrrrrrrr}\toprule
+& \multicolumn{2}{c}{Gaussian mixture, benchmark} & \multicolumn{2}{c}{Gaussian mixture, z-scored} & \multicolumn{2}{c}{$k$-means, 50 starts} & \multicolumn{2}{c}{Leiden at $K$} & \multicolumn{2}{c}{R mclust} \\
+Method & ARI & rank & ARI & rank & ARI & rank & ARI & rank & ARI & rank \\\midrule
+Linear diffusion & 0.454 & 1 & 0.381 & 2 & 0.397 & 2 & 0.485 & 3 & 0.299 & 2 \\
+STAGATE & 0.399 & 2 & 0.361 & 3 & 0.215 & 7 & 0.458 & 4 & 0.240 & 5 \\
+NichePCA & 0.384 & 3 & 0.233 & 5 & 0.222 & 5 & 0.385 & 5 & 0.186 & 6 \\
+SpaceFlow & 0.380 & 4 & 0.393 & 1 & 0.399 & 1 & 0.499 & 2 & 0.386 & 1 \\
+BANKSY ($\lambda=0.8$) & 0.312 & 5 & 0.277 & 4 & 0.281 & 3 & 0.529 & 1 & 0.285 & 3 \\
+AnisoST & 0.241 & 6 & 0.051 & 8 & 0.234 & 4 & 0.384 & 6 & 0.261 & 4 \\
+BANKSY ($\lambda=0.2$) & 0.153 & 7 & 0.088 & 7 & 0.117 & 8 & 0.153 & 8 & 0.072 & 8 \\
+PCA & 0.151 & 8 & 0.041 & 9 & 0.071 & 9 & 0.142 & 9 & 0.071 & 9 \\
+HiSTaR & 0.114 & 9 & 0.211 & 6 & 0.215 & 6 & 0.211 & 7 & 0.104 & 7 \\
+\midrule\emph{Spearman with benchmark order} & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{0.75} & \multicolumn{2}{c}{0.52} & \multicolumn{2}{c}{0.68} & \multicolumn{2}{c}{0.65} \\
+\bottomrule\end{tabular}

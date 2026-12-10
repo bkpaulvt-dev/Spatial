@@ -1,0 +1,21 @@
+\begin{tabular}{lrrrrrr}\toprule
+Method & Embeddings & \shortstack{SD, single\\start (200)} & \shortstack{SD, best of 20\\(50 random sets)} & \shortstack{Range, best of 20\\(50 random sets)} & \shortstack{SD, best of 20\\(10 disjoint sets)} & \shortstack{Embeddings with\\best-of-20 SD $>$ 0.013} \\\midrule
+BANKSY ($\lambda=0.8$) & 7 & 0.073 & 0.034 & 0.121 & 0.039 & 5 \\
+AnisoST & 7 & 0.050 & 0.033 & 0.118 & 0.030 & 5 \\
+NichePCA & 7 & 0.045 & 0.028 & 0.104 & 0.029 & 5 \\
+PCA & 7 & 0.034 & 0.027 & 0.088 & 0.030 & 5 \\
+HiSTaR & 7 & 0.055 & 0.023 & 0.091 & 0.026 & 4 \\
+Linear diffusion & 7 & 0.046 & 0.019 & 0.068 & 0.021 & 4 \\
+STAGATE & 7 & 0.041 & 0.018 & 0.057 & 0.018 & 4 \\
+GraphST & 7 & 0.026 & 0.018 & 0.059 & 0.019 & 4 \\
+SpaceFlow & 7 & 0.036 & 0.013 & 0.038 & 0.010 & 2 \\
+\midrule
+\emph{STARmap} & 9 & 0.065 & 0.035 & 0.124 & 0.036 & 5 \\
+\emph{DLPFC} & 27 & 0.052 & 0.022 & 0.068 & 0.023 & 13 \\
+\emph{Breast cancer} & 9 & 0.034 & 0.027 & 0.105 & 0.029 & 9 \\
+\emph{Stereo-seq} & 9 & 0.032 & 0.025 & 0.101 & 0.022 & 8 \\
+\emph{MERFISH} & 9 & 0.029 & 0.012 & 0.045 & 0.017 & 3 \\
+\midrule\emph{All} & 63 & 0.045 & 0.024 & 0.083 & 0.025 & 38 \\
+\midrule
+\multicolumn{7}{l}{Reference (V8 main text): SD over single starts 0.045; over ten R mclust seeds 0.031; between training seeds 0.013.} \\
+\bottomrule\end{tabular}
