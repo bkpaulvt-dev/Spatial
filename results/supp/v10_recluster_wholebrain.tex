@@ -1,0 +1,14 @@
+\begin{tabular}{lrrrrrrrrrrrrrrrr}\toprule
+& \multicolumn{2}{c}{U: Benchmark} & \multicolumn{2}{c}{U: k-means} & \multicolumn{2}{c}{U: Leiden} & \multicolumn{2}{c}{U: R mclust} & \multicolumn{2}{c}{Z: GMM} & \multicolumn{2}{c}{Z: k-means} & \multicolumn{2}{c}{Z: Leiden} & \multicolumn{2}{c}{Z: R mclust} \\
+Method & ARI & rank & ARI & rank & ARI & rank & ARI & rank & ARI & rank & ARI & rank & ARI & rank & ARI & rank \\\midrule
+Linear diffusion & 0.454 & 1 & 0.405 & 1 & 0.555 & 1 & 0.268 & 3 & 0.381 & 2 & 0.397 & 2 & 0.485 & 3 & 0.299 & 2 \\
+STAGATE & 0.399 & 2 & 0.277 & 5 & 0.462 & 5 & 0.379 & 2 & 0.361 & 3 & 0.215 & 7 & 0.458 & 4 & 0.240 & 5 \\
+NichePCA & 0.384 & 3 & 0.335 & 4 & 0.470 & 4 & 0.248 & 5 & 0.233 & 5 & 0.222 & 5 & 0.385 & 5 & 0.186 & 6 \\
+SpaceFlow & 0.380 & 4 & 0.393 & 3 & 0.516 & 2 & 0.427 & 1 & 0.393 & 1 & 0.399 & 1 & 0.499 & 2 & 0.386 & 1 \\
+BANKSY ($\lambda=0.8$) & 0.312 & 5 & 0.405 & 2 & 0.502 & 3 & 0.264 & 4 & 0.277 & 4 & 0.281 & 3 & 0.529 & 1 & 0.285 & 3 \\
+AnisoST & 0.241 & 6 & 0.208 & 6 & 0.396 & 6 & 0.152 & 7 & 0.051 & 8 & 0.234 & 4 & 0.384 & 6 & 0.261 & 4 \\
+BANKSY ($\lambda=0.2$) & 0.153 & 7 & 0.168 & 7 & 0.151 & 8 & 0.072 & 8 & 0.088 & 7 & 0.117 & 8 & 0.153 & 8 & 0.072 & 8 \\
+PCA & 0.151 & 8 & 0.152 & 8 & 0.145 & 9 & 0.067 & 9 & 0.041 & 9 & 0.071 & 9 & 0.142 & 9 & 0.071 & 9 \\
+HiSTaR & 0.114 & 9 & 0.126 & 9 & 0.153 & 7 & 0.226 & 6 & 0.211 & 6 & 0.215 & 6 & 0.211 & 7 & 0.104 & 7 \\
+\midrule\emph{Spearman with benchmark order} & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{0.83} & \multicolumn{2}{c}{0.80} & \multicolumn{2}{c}{0.75} & \multicolumn{2}{c}{0.75} & \multicolumn{2}{c}{0.52} & \multicolumn{2}{c}{0.68} & \multicolumn{2}{c}{0.65} \\
+\bottomrule\end{tabular}

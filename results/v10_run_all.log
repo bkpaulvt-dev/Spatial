@@ -1,0 +1,10 @@
+raw CSVs: 312 embeddings, 31 whole-brain
+PREP_DONE
+SEDR_EMBED_DONE
+SEDR CSVs: 24; embeddings in total: 336
+PREP_SEDR_DONE
+PYTHON_DONE
+R_WORKER_DONE B
+R_WORKER_DONE A
+mclust ok / all: {'mclust_raw': (336, 336), 'mclust_z_sedr': (24, 24), 'mclust_wb_raw': (31, 31)}
+V10_ALL_DONE

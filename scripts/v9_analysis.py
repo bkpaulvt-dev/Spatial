@@ -313,7 +313,7 @@ def b4a():
             fh.write(f"\\emph{{{DSN[ds]}}} & {len(g)} & {f3(g.single_sd.mean())} & {f3(g.proto_sd.mean())} & {f3(g.proto_range.mean())} & {f3(g.proto_sd_disjoint.mean())} & "
                      f"{int((g.proto_sd > REF['between']).sum())} \\\\\n")
         fh.write(f"\\midrule\\emph{{All}} & {len(d)} & {f3(d.single_sd.mean())} & {f3(d.proto_sd.mean())} & {f3(d.proto_range.mean())} & {f3(d.proto_sd_disjoint.mean())} & "
-                 f"{int((d.proto_sd > REF['between']).sum())} \\\\\n\\midrule\n\\multicolumn{{7}}{{l}}{{Reference (V8 main text): SD over single starts {REF['single']:.3f}; over ten R mclust seeds "
+                 f"{int((d.proto_sd > REF['between']).sum())} \\\\\n\\midrule\n\\multicolumn{{7}}{{l}}{{For comparison (Supplementary Tables~\\STinitstarts{{}} and~\\STmclust): SD over single starts {REF['single']:.3f}; over ten R mclust seeds "
                  f"{REF['mclust']:.3f}; between training seeds {REF['between']:.3f}.}} \\\\\n\\bottomrule\\end{{tabular}}\n")
     M.update(vwFourN=str(len(d)), vwFourSingleSd=f3(summ["mean_single_sd"]), vwFourProtoSd=f3(summ["mean_proto_sd"]), vwFourProtoSdMed=f3(summ["median_proto_sd"]),
              vwFourProtoSdDisj=f3(summ["mean_proto_sd_disjoint"]), vwFourProtoRange=f3(summ["mean_proto_range"]),

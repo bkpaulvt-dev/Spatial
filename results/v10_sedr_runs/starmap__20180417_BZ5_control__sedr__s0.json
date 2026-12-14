@@ -1,0 +1,1 @@
+{"id": "starmap__20180417_BZ5_control__sedr__s0", "method": "sedr", "dataset": "starmap", "section": "20180417_BZ5_control", "seed": 0, "own_clustering": "not run (stub; see v10_sedr_embed.py)", "K": 4, "n_obs": 1049, "method_s": 23.9, "dim": 32, "matched_ARI": 0.366935245254211, "stored_matched_ARI": 0.36500078234763494, "abs_diff": 0.0019344629065760621, "status": "ok"}

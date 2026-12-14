@@ -1,0 +1,22 @@
+\begin{tabular}{lrrcrrcrrcrrc}\toprule
+& \multicolumn{3}{c}{Gaussian mixture} & \multicolumn{3}{c}{$k$-means} & \multicolumn{3}{c}{Leiden at $K$} & \multicolumn{3}{c}{R mclust} \\
+Method & ARI & rank & LD & ARI & rank & LD & ARI & rank & LD & ARI & rank & LD \\\midrule
+Linear diffusion & 0.481 & 4 & -- & 0.407 & 3 & -- & 0.283 & 12 & -- & 0.366 & 8 & -- \\
+AnisoST & 0.432 & 7 & u & 0.385 & 8 & u & 0.106 & 14 & + & 0.349 & 10 & u \\
+BANKSY ($\lambda=0.8$) & 0.455 & 6 & u & 0.472 & 1 & u & 0.341 & 8 & u & 0.420 & 6 & $-$ \\
+NichePCA & 0.316 & 12 & + & 0.309 & 13 & u & 0.290 & 11 & u & 0.314 & 12 & u \\
+HiSTaR & 0.492 & 2 & u & 0.395 & 6 & u & 0.447 & 1 & $-$ & 0.464 & 2 & u \\
+STAGATE & 0.491 & 3 & u & 0.380 & 9 & u & 0.413 & 3 & $-$ & 0.469 & 1 & $-$ \\
+BANKSY ($\lambda=0.2$) & 0.492 & 1 & u & 0.467 & 2 & u & 0.388 & 7 & u & 0.426 & 5 & u \\
+GraphST & 0.458 & 5 & u & 0.402 & 4 & u & 0.415 & 2 & $-$ & 0.428 & 4 & u \\
+SEDR & 0.416 & 8 & u & 0.355 & 11 & u & 0.400 & 6 & u & 0.438 & 3 & u \\
+SpaceFlow & 0.395 & 9 & + & 0.394 & 7 & u & 0.410 & 4 & $-$ & 0.354 & 9 & u \\
+DeepST & 0.370 & 11 & + & 0.400 & 5 & u & 0.406 & 5 & $-$ & 0.395 & 7 & u \\
+PCA & 0.185 & 14 & + & 0.200 & 14 & + & 0.196 & 13 & + & 0.212 & 14 & + \\
+CCST & 0.230 & 13 & + & 0.355 & 12 & u & 0.337 & 9 & $-$ & 0.319 & 11 & u \\
+Spatial-MGCN & 0.375 & 10 & + & 0.369 & 10 & u & 0.292 & 10 & u & 0.292 & 13 & u \\
+\midrule\emph{Spearman with benchmark order} & \multicolumn{3}{c}{0.58} & \multicolumn{3}{c}{0.46} & \multicolumn{3}{c}{$-$0.13} & \multicolumn{3}{c}{0.34} \\
+\emph{Spearman with the unscaled order} & \multicolumn{3}{c}{0.58} & \multicolumn{3}{c}{0.30} & \multicolumn{3}{c}{0.79} & \multicolumn{3}{c}{0.76} \\
+\emph{Interval above zero (+)} & \multicolumn{3}{c}{6 of 13} & \multicolumn{3}{c}{1 of 13} & \multicolumn{3}{c}{2 of 13} & \multicolumn{3}{c}{1 of 13} \\
+\emph{Interval below zero ($-$)} & \multicolumn{3}{c}{0 of 13} & \multicolumn{3}{c}{0 of 13} & \multicolumn{3}{c}{6 of 13} & \multicolumn{3}{c}{2 of 13} \\
+\bottomrule\end{tabular}

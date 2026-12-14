@@ -1,0 +1,21 @@
+\begin{tabular}{lrrcrrcrrcrrc}\toprule
+& \multicolumn{3}{c}{Gaussian mixture} & \multicolumn{3}{c}{$k$-means} & \multicolumn{3}{c}{Leiden at $K$} & \multicolumn{3}{c}{R mclust} \\
+Method & ARI & rank & LD & ARI & rank & LD & ARI & rank & LD & ARI & rank & LD \\\midrule
+Linear diffusion & 0.538 & 1 & -- & 0.484 & 1 & -- & 0.342 & 11 & -- & 0.411 & 8 & -- \\
+AnisoST & 0.506 & 2 & u & 0.444 & 3 & u & 0.268 & 14 & u & 0.336 & 13 & u \\
+BANKSY ($\lambda=0.8$) & 0.499 & 3 & u & 0.464 & 2 & u & 0.387 & 9 & u & 0.419 & 7 & u \\
+NichePCA & 0.495 & 4 & u & 0.430 & 4 & + & 0.405 & 4 & u & 0.466 & 3 & u \\
+HiSTaR & 0.495 & 5 & u & 0.378 & 10 & u & 0.456 & 1 & $-$ & 0.430 & 4 & u \\
+STAGATE & 0.489 & 6 & u & 0.348 & 12 & + & 0.436 & 2 & $-$ & 0.466 & 2 & u \\
+BANKSY ($\lambda=0.2$) & 0.475 & 7 & u & 0.379 & 9 & + & 0.405 & 5 & u & 0.427 & 6 & u \\
+GraphST & 0.471 & 8 & u & 0.343 & 13 & + & 0.401 & 6 & u & 0.429 & 5 & u \\
+SEDR & 0.420 & 9 & u & 0.406 & 6 & u & 0.399 & 7 & u & 0.482 & 1 & u \\
+SpaceFlow & 0.395 & 10 & + & 0.397 & 8 & + & 0.420 & 3 & $-$ & 0.390 & 10 & u \\
+DeepST & 0.392 & 11 & + & 0.411 & 5 & u & 0.392 & 8 & u & 0.405 & 9 & u \\
+PCA & 0.375 & 12 & + & 0.287 & 14 & + & 0.325 & 12 & u & 0.310 & 14 & + \\
+CCST & 0.354 & 13 & + & 0.401 & 7 & u & 0.358 & 10 & u & 0.375 & 11 & u \\
+Spatial-MGCN & 0.337 & 14 & + & 0.367 & 11 & + & 0.312 & 13 & u & 0.337 & 12 & u \\
+\midrule\emph{Spearman with benchmark order} & \multicolumn{3}{c}{--} & \multicolumn{3}{c}{0.58} & \multicolumn{3}{c}{0.14} & \multicolumn{3}{c}{0.35} \\
+\emph{Interval above zero (+)} & \multicolumn{3}{c}{5 of 13} & \multicolumn{3}{c}{7 of 13} & \multicolumn{3}{c}{0 of 13} & \multicolumn{3}{c}{1 of 13} \\
+\emph{Interval below zero ($-$)} & \multicolumn{3}{c}{0 of 13} & \multicolumn{3}{c}{0 of 13} & \multicolumn{3}{c}{3 of 13} & \multicolumn{3}{c}{0 of 13} \\
+\bottomrule\end{tabular}

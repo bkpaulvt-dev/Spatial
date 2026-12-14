@@ -1,0 +1,1 @@
+{"id": "stereo__E9.5_E1S1__sedr__s0", "method": "sedr", "dataset": "stereo", "section": "E9.5_E1S1", "seed": 0, "own_clustering": "not run (stub; see v10_sedr_embed.py)", "K": 12, "n_obs": 5913, "method_s": 72.9, "dim": 32, "matched_ARI": 0.2388401996970926, "stored_matched_ARI": 0.2376962591505598, "abs_diff": 0.0011439405465328012, "status": "ok"}

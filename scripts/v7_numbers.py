@@ -159,7 +159,7 @@ with open(R("supp/v7_stats_nolab.tex"), "w") as fh:
     fh.write("\\begin{tabular}{lrlrrl}\\toprule\nMethod & $\\Delta$ & 95\\% interval & DLPFC & Breast & Verdict \\\\\\midrule\n")
     for v in sorted(rob, key=lambda v: -v["delta"]):
         fh.write(f"{v['method'].replace('λ=', '$\\lambda=$')} & {v['delta']:+.3f} & ({v['ci95'][0]:+.3f}, {v['ci95'][1]:+.3f}) & {v['per_dataset'].get('dlpfc', float('nan')):+.3f} & "
-                 f"{v['per_dataset'].get('brca', float('nan')):+.3f} & {v.get('note') or v['category'].replace('baseline_better', 'baseline higher').replace('_', ' ')} \\\\\n")
+                 f"{v['per_dataset'].get('brca', float('nan')):+.3f} & {v.get('note') or v['category'].replace('baseline_better', 'interval above zero').replace('baseline_worse', 'interval below zero').replace('_', ' ')} \\\\\n")
     fh.write("\\bottomrule\\end{tabular}\n")
 
 # ---- (8) added methods: collapsed runs and cluster balance (B5, first part)

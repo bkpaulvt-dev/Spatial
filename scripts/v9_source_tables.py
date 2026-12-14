@@ -45,8 +45,8 @@ with open(R("supp", "v9_src_loo.tex"), "w") as fh:
             vd = {"LD better": "+", "LD worse": "$-$"}.get(n["verdict"], "u"); cntN[vd] = cntN.get(vd, 0) + 1
             cells += [f"{m3(n['d'])} ({m3(n['lo'])}, {m3(n['hi'])})", vd]
         fh.write(f"{tex(m)} & " + " & ".join(cells) + " \\\\\n")
-    fh.write("\\midrule\\emph{Baseline higher (+)} & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{cnt[d]} of {len(meths)}}}" for d, _ in cols)
-             + f" & \\multicolumn{{2}}{{c}}{{{cntN['+']} (comparator higher: {cntN['$-$']})}} \\\\\n\\bottomrule\\end{{tabular}}\n")
+    fh.write("\\midrule\\emph{Interval above zero (+)} & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{cnt[d]} of {len(meths)}}}" for d, _ in cols)
+             + f" & \\multicolumn{{2}}{{c}}{{{cntN['+']} (interval below zero: {cntN['$-$']})}} \\\\\n\\bottomrule\\end{{tabular}}\n")
 print("leave-one-out counts", cnt, "no DLPFC", cntN)
 
 # (2) Spatial-MGCN stopping rules

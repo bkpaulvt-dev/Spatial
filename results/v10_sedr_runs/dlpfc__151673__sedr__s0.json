@@ -1,0 +1,1 @@
+{"id": "dlpfc__151673__sedr__s0", "method": "sedr", "dataset": "dlpfc", "section": "151673", "seed": 0, "own_clustering": "not run (stub; see v10_sedr_embed.py)", "K": 7, "n_obs": 3639, "method_s": 295.7, "dim": 32, "matched_ARI": 0.6206420901285485, "stored_matched_ARI": 0.6210682126218982, "abs_diff": 0.00042612249334961216, "status": "ok"}
