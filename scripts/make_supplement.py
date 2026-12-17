@@ -305,9 +305,9 @@ _rb = [x for x in {y["id"]: y for y in map(json.loads, open(R("benchmark_runs.js
        if x["method"] == "spatial_mgcn" and x["dataset"] == "brca" and x.get("status") == "ok" and "ARI_label_selected_epoch" in x.get("extra", {})]
 if _rb:
     _a = np.array([x["metrics"]["ARI"] for x in _rb]); _b = np.array([x["extra"]["ARI_label_selected_epoch"] for x in _rb])
-    rows.append(["Breast cancer (3 seeds, runner)", str(len(_rb)), f3(_a.mean()), f3(_b.mean()), f"{(_b - _a).mean():+.3f}"])
+    rows.append([f"Breast cancer ({len(_rb)} seeds)", str(len({x['section'] for x in _rb})), f3(_a.mean()), f3(_b.mean()), f"{(_b - _a).mean():+.3f}"])   # V11 item 5: one section
 write("labelepoch.tex", ["Dataset", "Sections", "Final epoch", "Label-selected epoch", "Difference"], rows, "lrrrr", "\\footnotesize")
-items.append(("table", "STepoch", "Mean ARI of the final training epoch (used in the benchmark) and of the epoch with the highest ARI against the annotation, as selected by the released test scripts (seed 0; DLPFC is the dataset the released scripts target, the rule was applied by us to STARmap and MERFISH; the breast cancer row uses the runner records, where the repository provides a configuration for this section, and the three seeds are averaged).", "labelepoch.tex"))
+items.append(("table", "STepoch", "Mean ARI of the final training epoch (used in the benchmark) and of the epoch with the highest ARI against the annotation, as selected by the released test scripts (seed 0; DLPFC is the dataset the released scripts target, the rule was applied by us to STARmap and MERFISH; the breast cancer row is one section with its three seeds averaged; as on every dataset, these runs used the DLPFC configuration, not the configuration the repository provides for this section).", "labelepoch.tex"))
 
 # ------------------------------------------------------------------ S: code screening
 au = pd.read_csv(R("leakage_scan/summary.csv"))

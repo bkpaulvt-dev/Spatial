@@ -91,6 +91,7 @@ print("simulation methods", len(order))
 import glob
 import pandas as pd
 MS = pd.concat([pd.read_csv(f) for f in glob.glob(R("mclust_seed_g*.csv"))], ignore_index=True); MS["slice"] = MS["slice"].astype(str)
+MS = MS.drop_duplicates(["dataset", "slice", "method", "kind", "rep"])   # V11 item 1: 5 embeddings were run by two workers (identical rows)
 sd_ = MS[MS.kind == "seed"].groupby(["dataset", "method", "slice", "n"]).ARI.agg(["min", "max", "mean"]).reset_index()
 fu = MS[MS.kind == "full"][["dataset", "method", "slice", "ARI"]].rename(columns={"ARI": "full"})
 bg = sd_.merge(fu, on=["dataset", "method", "slice"], how="left"); bg = bg[bg.n > 2000]
