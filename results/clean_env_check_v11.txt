@@ -1,0 +1,74 @@
+clean-environment check V11, 2026-12-17 01:10:26, commit 7d51a95, venv /mnt/disk/bikashkumar/SpatialBench/envs/clean_check rebuilt from the lock by scripts/clean_env_check.sh (Python 3.13.16)
+--- part 1 (scripts/clean_env_check.sh):
+clean-environment check, 2026-12-17 01:06:30, venv /mnt/disk/bikashkumar/SpatialBench/envs/clean_check (python Python 3.13.16)
+linear_diffusion: clean env ARI 0.588019, recorded 0.588019, difference +0.00e+00 MATCH
+pca_gmm: clean env ARI 0.487628, recorded 0.487628, difference +0.00e+00 MATCH
+paper_review_numbers.py ran
+results/paper_macros_review.tex identical
+results/supp/v2_extra.tex identical
+results/supp/v2_allen.tex identical
+Figure 6 regenerated in the clean environment
+--- part 2: regeneration from archived records
+ran: scripts/stats_cluster_aware.py (210 s)
+ran: scripts/stats_cluster_aware.py (183 s)
+ran: scripts/stats_cluster_aware.py (160 s)
+ran: scripts/stats_cluster_aware.py (205 s)
+ran: scripts/paper_numbers.py (4 s)
+ran: scripts/paper_v2.py (9 s)
+ran: scripts/coverage_matrix.py (1 s)
+ran: scripts/paper_review_numbers.py (6 s)
+ran: scripts/v3_paired_effects.py (38 s)
+ran: scripts/v3_small_tables.py (5 s)
+ran: scripts/v3_part2_numbers.py (1 s)
+ran: scripts/v5_numbers.py (1 s)
+ran: scripts/v6_numbers.py (0 s)
+ran: scripts/v7_numbers.py (2 s)
+ran: scripts/v8_numbers.py (1 s)
+ran: scripts/v9_numbers.py (0 s)
+ran: scripts/v9_source_tables.py (12 s)
+ran: scripts/v6_boundary_physical.py (9399 s)
+ran: scripts/v9_analysis.py (55 s)
+ran: scripts/v10_analysis.py (47 s)
+ran: scripts/make_supplement.py (4 s)
+paper/supplementary.tex and paper/supp_labels.tex restored from git after make_supplement.py
+ran: scripts/v11_variation.py (16 s)
+ran: scripts/v11_markers.py check (65 s)
+ran: scripts/v11_markers.py summary (2 s)
+ran: scripts/v11_macros.py (0 s)
+ran: scripts/make_fig_robust_v11.py (4 s)
+ran: scripts/make_fig_variation_v11.py (2 s)
+ran: scripts/make_fig_recluster_v11.py (3 s)
+ran: scripts/make_fig_protocol_v11.py (3 s)
+ran: scripts/make_fig_accuracy_v11.py (6 s)
+ran: scripts/make_fig_simulation_v11.py (3 s)
+ran: scripts/make_figS_v11.py (5 s)
+ran: scripts/make_figS6_mgcn_v11.py (3 s)
+ran: scripts/make_figS_depth_v11.py (1 s)
+--- part 3: comparison with the committed files
+docs/figures/nar_fig6_simulation.pdf: rendered pages identical
+docs/figures/nar_figS_boundary_v11.pdf: rendered pages identical
+docs/figures/nar_figS_depth_v11.pdf: rendered pages identical
+docs/figures/nar_figS_depth_v9.pdf: rendered pages identical
+docs/figures/nar_figS_lottery_v11.pdf: rendered pages identical
+docs/figures/nar_figS_mgcn_epochs.pdf: rendered pages identical
+docs/figures/nar_figS_mgcn_v11.pdf: rendered pages identical
+docs/figures/nar_figS_sensitivity_v11.pdf: rendered pages identical
+docs/figures/nar_figS_simulation_v11.pdf: rendered pages identical
+docs/figures/nar_fig_accuracy_v11.pdf: rendered pages identical
+docs/figures/nar_fig_protocol_v11.pdf: rendered pages identical
+docs/figures/nar_fig_recluster_v10.pdf: rendered pages identical
+docs/figures/nar_fig_recluster_v11.pdf: rendered pages identical
+docs/figures/nar_fig_recluster_v9.pdf: rendered pages identical
+docs/figures/nar_fig_robust_v11.pdf: rendered pages identical
+docs/figures/nar_fig_variation_v11.pdf: rendered pages identical
+docs/figures/v2_fig1_lottery.png: DIFFERS (text)
+ docs/figures/v2_fig1_lottery.png | Bin 346026 -> 332397 bytes
+docs/figures/v2_fig2_mclust.png: DIFFERS (text)
+ docs/figures/v2_fig2_mclust.png | Bin 171581 -> 163055 bytes
+docs/figures/v2_fig3_matched.png: DIFFERS (text)
+ docs/figures/v2_fig3_matched.png | Bin 259516 -> 237988 bytes
+docs/figures/v2_fig4_lottery_methods.png: DIFFERS (text)
+ docs/figures/v2_fig4_lottery_methods.png | Bin 116486 -> 104033 bytes
+results/mclust_perturbations_long.csv: DIFFERS (text)
+ results/mclust_perturbations_long.csv | 10560 ++++++++++++++++----------------
+summary: 16 figure(s) regenerated pixel-identical (new PDF metadata only); 5 file(s) different (copies in results/clean_env_v11_diffs); every other tracked file under results/ and docs/figures/ unchanged (403 tracked files)
