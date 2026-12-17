@@ -49,9 +49,9 @@ spatial domain identification methods}
 \address[1]{\orgdiv{\todo{Department}}, \orgname{\todo{University}}, \orgaddress{\country{\todo{Country}}}}
 \corresp[$\ast$]{Corresponding author. \href{mailto:email@example.org}{\todo{email}}}
 
-\abstract{Spatial domain identification methods are usually ranked by small differences in adjusted Rand index (ARI), often on one brain dataset. Earlier benchmarks showed rankings change with dataset, seed and clustering algorithm. The effect of clustering starts and seeds on a fixed embedding has not been measured. We ran 19 published methods and three training-free
+\abstract{Spatial domain identification methods are usually ranked by small differences in adjusted Rand index (ARI), often on one brain dataset. Earlier benchmarks showed rankings change with dataset, seed and clustering algorithm. The effect of clustering starts and seeds on fixed embeddings is unmeasured. We ran 19 published methods and three training-free
 baselines on \nSections{} annotated sections from four technologies and three whole-brain MERFISH sections, and reclustered each
-embedding. Within a section, the clustering algorithm and scaling explained \vnBProt\% of the variation in ARI and the method \vnBMeth\%; with one clustering model, single clustering starts explained \vnAStartAll\%, against \vnASeedAll\% for training seeds. On fixed embeddings, \vnSwSingleAll\% of method pairs changed order when only the clustering start changed, and \vnSwRseedAll\% when only the R mclust seed changed (training seeds: \vnSwTrainAll\%). Keeping the best of 20 starts raised the rank agreement between repeats from \vnStKOne{} to \vnStKTwenty{} (Kendall). Two R mclust seeds gave top-50 marker genes with a median overlap of \vnMkMed{} (Jaccard). A neighbourhood-smoothing baseline led on DLPFC by under 0.01 ARI with one clustering model. One method's released scripts select the epoch using labels. We recommend reporting the clustering protocol and its variance, using at least 20 starts, checking rankings with a second clusterer and
+embedding. Within a section, clustering algorithm and scaling explained \vnBProt\% of ARI variation and the method \vnBMeth\%; with one clustering model, single starts explained \vnAStartAll\% and training seeds \vnASeedAll\%. On fixed embeddings, \vnSwSingleAll\% of method pairs changed order when only the clustering start changed and \vnSwRseedAll\% when only the R mclust seed did (training seeds: \vnSwTrainAll\%). Keeping the best of 20 starts raised rank agreement between repeats from \vnStKOne{} to \vnStKTwenty{} (Kendall). Two R mclust seeds shared top-50 marker genes with median Jaccard \vnMkMed. A neighbourhood-smoothing baseline led on DLPFC by under 0.01 ARI with one clustering model. One method's released scripts select the epoch using labels. We recommend reporting the clustering protocol and its variance, using at least 20 starts, checking rankings with a second clusterer and
 never selecting runs with labels.}
 
 \keywords{spatial transcriptomics, spatial domains, clustering, reproducibility, benchmarking}
@@ -675,8 +675,8 @@ diffusion with PCA on all 24 sections (three seeds; Supplementary Table~\STbound
 boundaries (\vcBoundOne{} accuracy for spots one spacing from another domain, equal-weight mean of the seven groups) and grew with the
 distance from the boundary (\vcBoundTwo{} at two spacings, \vcBoundMid{} at three to four, \vcBoundFar{} at five to eight and \vcBoundDeep{}
 beyond eight). In the breast cancer section and the Stereo-seq sections the gain was close to zero or negative at every distance (beyond
-eight spacings \vcBoundDeepBrca{} and \vcBoundDeepStereo{}). In physical units (Visium, MERFISH and Stereo-seq, \vxNGroups{} groups; Further
-checks (vi); Supplementary Table~\STboundphys) the gain was \vxDOne{} within 100~\textmu m of a boundary, \vxDTwo{} at 100--250~\textmu m,
+eight spacings \vcBoundDeepBrca{} and \vcBoundDeepStereo{}). In physical units (Visium, MERFISH and Stereo-seq, \vxNGroups{} groups; Additional
+analyses (vi); Supplementary Table~\STboundphys) the gain was \vxDOne{} within 100~\textmu m of a boundary, \vxDTwo{} at 100--250~\textmu m,
 \vxDThree{} at 250--500~\textmu m and \vxDFour{} beyond 500~\textmu m. By the area of the annotated domain, however, the gain was largest for
 the smallest domains in each of the \vxAMulti{} groups with domains in more than one size class (group means \vxAOne{} below 0.1~mm$^2$, in
 \vxAOneN{} groups, \vxATwo{} at 0.1--0.5~mm$^2$, \vxAThree{} at 0.5--2~mm$^2$ and \vxAFour{} above 2~mm$^2$), and it was negative for the
@@ -703,7 +703,7 @@ size from domain geometry.
 \caption{Domains found by the methods on two sections, ordered by section-level ARI (seed 0; default clustering, that is, each
 method's own pipeline; the primary analysis uses matched clustering). Predicted clusters were matched one to one to the annotated domains
 with the Hungarian algorithm for display only, so a colour means the matched domain; ARI under each method name. Spots and cells without
-annotation are white with a grey outline in every map (key: No annotation). (\textbf{A}) DLPFC section 151673 (donor 3, not used for development;
+annotation are white in every map (key: No annotation, white with a grey outline). (\textbf{A}) DLPFC section 151673 (donor 3, not used for development;
 standardised runner; GraphST without label refinement): the manual annotation and nine of the 16 methods, chosen to span the accuracy
 range; layers in the viridis layer palette. (\textbf{B}) The held-out Allen MERFISH section ABCA1-085 (the middle of the three sections
 chosen by the fixed anterior--posterior rule) with the CCF divisions as annotation (labels on the five largest) and eleven of the methods

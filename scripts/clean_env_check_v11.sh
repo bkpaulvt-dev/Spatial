@@ -5,9 +5,10 @@
 #    linear diffusion and PCA on DLPFC 151673 seed 0 and compares the ARI with the recorded runs.
 # 2) In that venv, regenerates from the archived per-run records: the statistics, every macro file that main.tex and supplementary.tex read
 #    (paper_macros*.tex), the supplementary tables (make_supplement.py, v9_source_tables.py, v10_analysis.py, v11_variation.py,
-#    v11_markers.py summary, make_fig_recluster_v11.py) and the figures drawn from records: main Figures 2 to 6 and Supplementary Figures
+#    v11_markers.py summary, make_fig_recluster_v11.py, v6_boundary_physical.py, v9_analysis.py) and the figures drawn from records: main Figures 2 to 6 and Supplementary Figures
 #    S1, S2, S4, S5, S7 and S8. Not regenerated: Figure 1, Figure 7 and Supplementary Figures S3 and S6 (domain maps coloured from stored
-#    renderings), the lme4 check (R) and the marker-gene refits (R; their labels are archived and checked by v11_markers.py check).
+#    renderings), three hand-compiled tables (label provenance, failure summary, comparison with earlier benchmarks), the lme4 check (R)
+#    and the marker-gene refits (R; their labels are archived and checked by v11_markers.py check).
 #    make_supplement.py also rewrites paper/supplementary.tex and paper/supp_labels.tex, which are maintained by hand since V7: both are
 #    restored from git afterwards (only its results/supp tables are compared).
 # 3) Every tracked output under results/ and docs/figures/ is compared with the committed version (HEAD): text byte for byte, figures pixel
@@ -41,6 +42,8 @@ run() { local t0=$SECONDS; if "$V/bin/python" -W ignore "$@" >"$T/last.log" 2>&1
   run scripts/v8_numbers.py
   run scripts/v9_numbers.py
   run scripts/v9_source_tables.py
+  run scripts/v6_boundary_physical.py
+  run scripts/v9_analysis.py
   run scripts/v10_analysis.py
   cp paper/supplementary.tex "$T/supplementary.tex.keep"
   run scripts/make_supplement.py

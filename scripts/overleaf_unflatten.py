@@ -32,6 +32,7 @@ def mapping(main, supp):
 
 def unflatten(txt, mac_lines, m):
     txt = txt.replace("\\graphicspath{{figures/}}", "\\graphicspath{{../docs/figures/}}")
+    txt = re.sub(r"\\starts(?=[A-Z])", lambda g: "\\lot", txt)   # V11 package: macro prefix "lot" was renamed to "starts"
     txt = txt.replace("\\input{results/numbers.tex}", "\n".join(mac_lines), 1)
     txt = txt.replace("\\input{supp_labels.tex}", "\\input{supp_labels_v7.tex}")
     for a, b in m.items():
