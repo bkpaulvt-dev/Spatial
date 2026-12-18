@@ -1,0 +1,15 @@
+\begin{tabular}{lrrrrrrrrr}\toprule
+ & \multicolumn{3}{c}{Crossed set (9 methods, 7 sections)} & \multicolumn{3}{c}{4 learned methods, 7 sections} & \multicolumn{3}{c}{All (14 methods, 24 sections)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Repeat that differs in & All pairs & Gap $<0.05$ & Gap $\geq0.05$ & All pairs & Gap $<0.05$ & Gap $\geq0.05$ & All pairs & Gap $<0.05$ & Gap $\geq0.05$ \\\midrule
+Single starts & 29 & 37 & 25 & 24 & 34 & 19 & 27 & 36 & 23 \\
+Best of 20 starts & 17 & 23 & 15 & 13 & 23 & 10 & -- & -- & -- \\
+R mclust seeds & 20 & 25 & 17 & 19 & 19 & 19 & 18 & 21 & 16 \\
+R mclust seeds, without STARmap$^a$ & 23 & 29 & 20 & 23 & 23 & 23 & 20 & 25 & 19 \\
+Training seeds (best of 20 starts each) & 23 & 29 & 21 & 31 & 43 & 25 & -- & -- & -- \\
+Training seeds (ARI averaged over 20 starts)$^b$ & 17 & 22 & 14 & 21 & 25 & 19 & -- & -- & -- \\
+Other clusterer (mean of 7) & 39 & 45 & 35 & 34 & 51 & 23 & 38 & 48 & 34 \\
+Unchanged against z-scored (mean of 4) & 27 & 30 & 25 & 18 & 24 & 14 & 28 & 32 & 26 \\
+\midrule\emph{Pairs} & 252 & 90 & 162 & 42 & 15 & 27 & 2184 & 611 & 1573 \\
+\emph{Pairs without STARmap} & 216 & 84 & 132 & 36 & 13 & 23 & 1911 & 572 & 1339 \\
+\bottomrule\end{tabular}

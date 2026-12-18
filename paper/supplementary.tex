@@ -17,7 +17,7 @@
 \input{../results/paper_macros_v7.tex}\input{../results/paper_macros_v8.tex}
 \input{../results/paper_macros_v9.tex}
 \input{../results/paper_macros_v10.tex}
-\input{../results/paper_macros_v11.tex}
+\input{../results/paper_macros_variation.tex}
 \begin{document}
 \begin{center}{\Large\bfseries Supplementary Information}\\[4pt]
 Clustering and feature processing can change the accuracy and ranking of spatial domain identification methods\end{center}
@@ -38,7 +38,7 @@ Agreement: ARI, NMI, AMI. Per-domain: clusters matched to domains with the Hunga
 Sections are nested in groups (three DLPFC donors, STARmap, MERFISH, breast cancer, Stereo-seq). Differences to the reference are equal-weight means of group means with 95\% percentile intervals from a hierarchical bootstrap (5000 resamples: groups, then sections within groups; the 95\% and 90\% intervals, ranks and the probability of ranking first each come from their own loop of this design). Exact test: for each comparison the group effects (seeds averaged within sections, sections averaged within groups) were sign-flipped in all $2^7$ patterns, giving a two-sided $P$ whose smallest possible value is \vyMinPSeven{} with seven groups and \vyMinPFour{} with four; $P$ values were Holm-adjusted over the 16 comparisons (Supplementary Table~\STpaired). Power: with group effects normal with the median between-group standard deviation of the comparisons (\vySdGroups), the unadjusted sign-flip test at two-sided 0.05 detects a mean difference of \vyMde{} ARI with 80\% power; detecting 0.03 would need about \vyNGroupsThree{} groups. With seven groups and 16 comparisons the smallest attainable Holm-adjusted $P$ is 0.25, so no comparison can pass the adjusted test. The test assumes independent groups and group effects that are symmetric around zero when there is no difference. Equivalence: 90\% interval within $\pm$0.03 ARI, about the size of the improvements usually reported; given the observed between-group spread, this study was too imprecise to show equivalence (about \vyEquivLo{} to \vyEquivHi{} groups would be needed for a zero difference). Intervals are uncorrected; Bonferroni-corrected intervals over the 16 comparisons (two-sided level $1-0.05/16$) are given as a check; they come from a separate bootstrap of 20000 resamples, and their tails (the 0.16\% quantile) rest on few resamples, so a limit within 0.01 of zero can change with the random seed. Leave-one-dataset-out repeats of the analysis are summarised in the main text. The reference method was chosen after seeing the means, which biases the differences upwards, so these comparisons are exploratory. Changes between clustering protocols (Supplementary Table~\STgain) are tested over sections with the Wilcoxon signed-rank test, Holm-adjusted over the 14 methods, and over groups with the exact sign-flip test. The code is in the code release.
 
 \subsection*{Supplementary Note \SNsim{}. Simulation of domain size and geometry}
-The simulation (Supplementary Figure~\SFsim; \rvSimN{} finished jobs; all values in Supplementary Table~\STsrcsim) illustrates a fixed smoothing scale rather than tissue biology. Design: 120~$\times$~120 spots, six domains with the expression profiles of the six layers of DLPFC section 151507, negative binomial counts ($\phi=0.5$); geometry A repeats the six layers $m$ times as bands, geometry B assigns a random domain to each square block of side $w$ (example tissues in Supplementary Figure~\SFsim E); the full design (eight methods) has five tissues $\times$ three seeds per setting, and the reduced design (seven slower methods) one tissue per setting with seed 0. Linear diffusion recovered wide layered bands almost perfectly (ARI \rvSimFullLinAone{} at $m=1$, against \rvSimFullPcaAone{} for PCA; Supplementary Figure~\SFsim A), and its advantage over PCA fell steadily as the bands narrowed, to \rvSimDAseven{} at $m=7$: $\Delta(m=1)-\Delta(m=7)=\rvSimHone$ (95\% interval \rvSimHoneLo{} to \rvSimHoneHi; H1 supported; Supplementary Figure~\SFsim C). On random blocks of side 3, smoothing was harmful: linear diffusion reached \rvSimFullLinBthree{} against \rvSimFullPcaBthree{} for PCA ($\Delta$ \rvSimDBthree), and the contrast with $m=7$ was \rvSimHtwo{} (\rvSimHtwoLo{} to \rvSimHtwoHi; H2 supported); the advantage returned as the blocks grew (\rvSimDBtwenty{} at $w=20$; Supplementary Figure~\SFsim B and C). On these small blocks AnisoST (\rvSimFullAnisostBthree) and HiSTaR (\rvSimFullHistarBthree) stayed accurate (Supplementary Figure~\SFsim B), and so did four of the seven methods of the reduced design (one tissue, seed 0, no interval): DeepST \rvSimRedDeepstBthree, STAGATE \rvSimRedStagateBthree, GraphST \rvSimRedGraphstBthree{} and BASS \rvSimRedBassBthree, whereas CCST (\rvSimRedCcstBthree), Spatial-MGCN (\rvSimRedMgcnBthree) and SpaceFlow (\rvSimRedSpaceflowBthree) did not (Supplementary Figure~\SFsim D). The contrast between narrow bands and small random blocks also changes the geometry and fragmentation of the domains, so it does not isolate domain size, and the reduced-design entries are single tissues with seed 0 and are descriptive. The simulation uses one expression profile (DLPFC section 151507, a development section), its noise level let PCA reach \rvSimFullPcaAone{} against \meanPcaDlpfc{} on real DLPFC, and domains differ only by expression and not by cell composition.
+The simulation (Supplementary Figure~\SFsim; \rvSimN{} finished jobs; all values in Supplementary Table~\STsrcsim) illustrates a fixed smoothing scale rather than tissue biology. Design: 120~$\times$~120 spots, six domains with the expression profiles of the six layers of DLPFC section 151507, negative binomial counts ($\phi=0.5$); geometry A repeats the six layers $m$ times as bands, geometry B assigns a random domain to each square block of side $w$ (example tissues in Supplementary Figure~\SFsim{}E); the full design (eight methods) has five tissues $\times$ three seeds per setting, and the reduced design (seven slower methods) one tissue per setting with seed 0. Linear diffusion recovered wide layered bands almost perfectly (ARI \rvSimFullLinAone{} at $m=1$, against \rvSimFullPcaAone{} for PCA; Supplementary Figure~\SFsim{}A), and its advantage over PCA fell steadily as the bands narrowed, to \rvSimDAseven{} at $m=7$: $\Delta(m=1)-\Delta(m=7)=\rvSimHone$ (95\% interval \rvSimHoneLo{} to \rvSimHoneHi; H1 supported; Supplementary Figure~\SFsim{}C). On random blocks of side 3, smoothing was harmful: linear diffusion reached \rvSimFullLinBthree{} against \rvSimFullPcaBthree{} for PCA ($\Delta$ \rvSimDBthree), and the contrast with $m=7$ was \rvSimHtwo{} (\rvSimHtwoLo{} to \rvSimHtwoHi; H2 supported); the advantage returned as the blocks grew (\rvSimDBtwenty{} at $w=20$; Supplementary Figure~\SFsim{}B and C). On these small blocks AnisoST (\rvSimFullAnisostBthree) and HiSTaR (\rvSimFullHistarBthree) stayed accurate (Supplementary Figure~\SFsim{}B), and so did four of the seven methods of the reduced design (one tissue, seed 0, no interval): DeepST \rvSimRedDeepstBthree, STAGATE \rvSimRedStagateBthree, GraphST \rvSimRedGraphstBthree{} and BASS \rvSimRedBassBthree, whereas CCST (\rvSimRedCcstBthree), Spatial-MGCN (\rvSimRedMgcnBthree) and SpaceFlow (\rvSimRedSpaceflowBthree) did not (Supplementary Figure~\SFsim{}D). The contrast between narrow bands and small random blocks also changes the geometry and fragmentation of the domains, so it does not isolate domain size, and the reduced-design entries are single tissues with seed 0 and are descriptive. The simulation uses one expression profile (DLPFC section 151507, a development section), its noise level let PCA reach \rvSimFullPcaAone{} against \meanPcaDlpfc{} on real DLPFC, and domains differ only by expression and not by cell composition.
 
 \subsection*{Supplementary Note \SNlabelscreen{}. Screen of released code for label use}
 Repositories were screened with a script released with the code for five patterns of label use (Supplementary Table~\STlabelscreen), and every candidate line was read by one author. The taxonomy and all judgements, including false alarms, are in the screen report of the code release. The screen describes what the released code does; it does not establish how published results were obtained.
@@ -49,7 +49,7 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 \clearpage\section*{Supplementary Tables}
 \begin{table}[H]\centering
 \caption*{\textbf{Supplementary Table \STcompare.} This study compared with earlier benchmarks of spatial domain identification. The studies are cited in the main text (Introduction). Entries are taken from each paper and its supplement; the evidence for every cell is listed in the code release. Earlier benchmarks cover more sections and technologies than this study; the columns list the design features compared here.}
-\input{../results/supp/v11_comparison.tex}
+\input{../results/supp/comparison.tex}
 \end{table}
 
 \begin{table}[H]\centering
@@ -59,10 +59,10 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 
 \begin{table}[H]\centering
 \caption*{\textbf{Supplementary Table \STprov.} Annotation provenance of every label set, from the original studies and, for STARmap and MERFISH, the BASS paper.}
-\resizebox{\linewidth}{!}{\input{../results/supp/v7_provenance.tex}}
+\adjustbox{max width=\linewidth,max totalheight=0.9\textheight}{\input{../results/supp/v7_provenance.tex}}
 \end{table}
 
-\par\medskip\noindent\textbf{Supplementary Table \STmethods.} Benchmarked methods: code source, version, settings source, clustering and every deviation from the published tutorial that can change results (from the method configuration of the code release, which also lists software-compatibility patches that do not).\par\smallskip
+\clearpage\noindent\textbf{Supplementary Table \STmethods.} Benchmarked methods: code source, version, settings source, clustering and every deviation from the published tutorial that can change results (from the method configuration of the code release, which also lists software-compatibility patches that do not).\par\smallskip
 {\centering\input{../results/supp/methods.tex}\par}
 
 \begin{table}[H]\centering
@@ -86,7 +86,7 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STinitstarts.} Initialisation experiment: one fixed embedding per section refitted 20 times with a single-start Gaussian mixture (up to 24 sections per method). Range (median and mean over sections) and SD of ARI across the 20 fits; best-by-ARI minus mean: ARI gain of choosing the best fit by agreement with the labels; best-likelihood minus mean: gain of choosing the fit with the highest likelihood (the text counts methods whose gain, before rounding, is above +0.005); $\rho$: median Spearman correlation between log-likelihood and ARI. Last two rows: all embeddings, and the \vuLotNBig{} with more than 2000 observations, the set of the R mclust seed experiment (Supplementary Table~\STmclust), on which the mean range over ten R seeds was \vuMcsMeanBigCheck; --, no STARmap section has more than 2000 cells.}
+\caption*{\textbf{Supplementary Table \STinitstarts.} Initialisation experiment: one fixed embedding per section refitted 20 times with a single-start Gaussian mixture (up to 24 sections per method). Range (median and mean over sections) and SD of ARI across the 20 fits; best-by-ARI minus mean: ARI gain of choosing the best fit by agreement with the labels; best-likelihood minus mean: gain of choosing the fit with the highest likelihood (the text counts methods whose gain, before rounding, is above +0.005); $\rho$: median Spearman correlation between log-likelihood and ARI. Last two rows: all embeddings, and the \vuStartsNBig{} with more than 2000 observations, the set of the R mclust seed experiment (Supplementary Table~\STmclust), on which the mean range over ten R seeds was \vuMcsMeanBigCheck; --, no STARmap section has more than 2000 cells.}
 \input{../results/supp/lottery.tex}
 \end{table}
 
@@ -97,7 +97,7 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 
 \begin{table}[H]\centering
 \caption*{\textbf{Supplementary Table \STprotocolsd.} Spread of the 20-start protocol (Additional analyses (ix) of the main text) on the 63 seed-0 embeddings of the crossed design: standard deviation of the ARI of 200 single-start fits; standard deviation and range of the ARI of the best-likelihood fit of 20 starts over 50 random sets of 20 (primary) and over ten disjoint sets (check), mean over the embeddings of each method or dataset; standard deviation between training seeds of the same method and section (corrected for the within-embedding part; Supplementary Table~\STcs); last column: embeddings whose best-of-20 standard deviation exceeds the training-seed standard deviation of the same method and section (\vnSElevenAbove{} of \vnSElevenN; \vnSElevenZero{} embeddings have a corrected training-seed standard deviation of zero, and \vnSElevenAboveNonzero{} of the other \vnSElevenNonzero{} are above it).}
-\resizebox{\linewidth}{!}{\input{../results/supp/v11_protocol_sd.tex}}
+\resizebox{\linewidth}{!}{\input{../results/supp/protocol_sd.tex}}
 \end{table}
 
 \begin{table}[H]\centering
@@ -111,23 +111,23 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STshares.} Shares (\%) of the variation in ARI within sections (Additional analyses (xi) and Figure~3A of the main text). Model A (noise): random-effects decomposition of the crossed design (seven sections; nine methods or the four learned methods; five training seeds; 20 single starts per embedding) with the Gaussian mixture of the benchmark and, as a check, with $k$-means; variance components from expected mean squares, which agreed with REML (lme4) to within 0.1 points. Model B (protocol): the re-clustering records (seed-0 embeddings, 24 sections, four clusterers on unchanged and z-scored embeddings; \vnBNVal{} values), with sections weighted so that each of the seven groups counts equally; in brackets, 95\% bootstrap intervals over the seven groups (2000 resamples). $^a$Variance between sections divided by the variation within sections. $^c$Clusterer, scaling, method $\times$ clusterer and method $\times$ scaling. $^d$All remaining terms: clusterer $\times$ scaling, the three-way term and the interactions of section with the protocol. Unweighted, Model B gave \vnBUwMeth\% for the method and \vnBUwProt\% for the protocol.}
-\input{../results/supp/v11_shares.tex}
+\caption*{\textbf{Supplementary Table \STshares.} Shares (\%) of the variation in ARI within sections (Additional analyses (xi) and Figure~3A of the main text). Model A (noise): random-effects decomposition of the crossed design (seven sections; nine methods or the four learned methods; five training seeds; 20 single starts per embedding) with the Gaussian mixture of the benchmark and, as a check, with $k$-means; variance components from expected mean squares, which agreed with REML (lme4) to within 0.1 points. Model B (protocol): the re-clustering records (seed-0 embeddings, 24 sections, four clusterers on unchanged and z-scored embeddings; \vnBNVal{} values), with sections weighted so that each of the seven groups counts equally; in brackets, 95\% bootstrap intervals over the seven groups (2000 resamples). One section: Model A fitted to that section alone, where the method term includes method $\times$ section. $^a$Variance between sections divided by the variation within sections. $^b$The 20 starts of each embedding in four blocks of five, with the best-likelihood fit of each block in place of the single starts. $^c$Clusterer, scaling, method $\times$ clusterer and method $\times$ scaling. $^d$All remaining terms: clusterer $\times$ scaling, the three-way term and the interactions of section with the protocol. Unweighted, Model B gave \vnBUwMeth\% for the method and \vnBUwProt\% for the protocol.}
+\input{../results/supp/shares.tex}
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STswaps.} Share (\%) of pairs of methods whose order within a section is reversed between two repeats that differ in one thing only (Figure~3B of the main text). Crossed set: the nine methods on the seven sections of the crossed design. All: the 14 methods with an embedding on the 24 sections (seed-0 embeddings). Single starts and best of 20 starts: two distinct draws of the same embedding (best of 20: the best-likelihood fit of 20 starts, 50 random sets); R mclust seeds: two of the ten R seeds with the default initialisation; training seeds: two of the five training seeds, each with the best-likelihood fit of 20 starts; other clusterer: the benchmark mixture against each of the seven other clusterings of the re-clustering (mean); unchanged against z-scored: each of the four clusterers on unchanged and on z-scored embeddings (mean). Gap: difference in benchmark ARI (the 20-start mixture on the seed-0 embedding) between the two methods. Rates are averaged over all distinct pairs of repeats (ties count as no reversal), then over the pairs of each section and as equal-weight means over the seven groups.}
-\input{../results/supp/v11_swaps.tex}
+\caption*{\textbf{Supplementary Table \STswaps.} Share (\%) of pairs of methods whose order within a section is reversed between two repeats that differ in one thing only (Figure~3B of the main text). Crossed set: the nine methods on the seven sections of the crossed design; five of them are training-free, so the four learned methods are also shown alone. All: the 14 methods with an embedding on the 24 sections (seed-0 embeddings). Single starts and best of 20 starts: two distinct draws of the same embedding (best of 20: the best-likelihood fit of 20 starts, 1000 random sets); R mclust seeds: two of the ten R seeds with the default initialisation; training seeds: two of the five training seeds, each with the best-likelihood fit of 20 starts; other clusterer: the benchmark mixture against each of the seven other clusterings of the re-clustering (mean); unchanged against z-scored: each of the four clusterers on unchanged and on z-scored embeddings (mean). Gap: difference in benchmark ARI (the 20-start mixture on the seed-0 embedding) between the two methods. Rates are averaged over all distinct pairs of repeats (ties count as no reversal), then over the pairs of each section and as equal-weight means over the seven groups. $^a$The STARmap sections have about 1050 cells, so R mclust initialises on all of them and its seed has no effect there; the rates above include them as zero. $^b$The ARI of a training seed is the mean over its 20 single starts instead of the best-likelihood fit, which removes most of the clustering noise from the training-seed rate.}
+\input{../results/supp/swaps.tex}
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STstarts.} Repeatability of the order of methods against the number of clustering starts (Figure~3C of the main text). For each of the nine methods of the crossed design on each of the seven sections, two disjoint random sets of $n$ starts were drawn from 200 single starts of the seed-0 embedding and the best-likelihood fit of each set was kept; Kendall $\tau$ between the two orders of the nine methods and the share of draws in which both named the same first method, mean over 500 draws and equal-weight mean over the seven groups. Last row: the same for two training seeds (ten pairs of the five seeds; each with the best-likelihood fit of 20 starts). Over all sections, the Spearman correlation of the overall order between training seeds 0 and 1 was \vnRhoTrainZeroOne{} (\vnRhoTrainLo{} to \vnRhoTrainHi{} over the \vnRhoTrainN{} pairs of seeds, median \vnRhoTrainMed; \vnRhoTrainNBelow{} of the \vnRhoTrainN{} pairs below 0.8).}
-\input{../results/supp/v11_starts.tex}
+\caption*{\textbf{Supplementary Table \STstarts.} Repeatability of the order of methods against the number of clustering starts (Figure~3C of the main text). For each of the nine methods of the crossed design on each of the seven sections, two disjoint random sets of $n$ starts were drawn from 200 single starts of the seed-0 embedding and the best-likelihood fit of each set was kept; Kendall $\tau$ between the two orders of the nine methods and the share of draws in which both named the same first method, mean over 500 draws and equal-weight mean over the seven groups. $^a$For the starts, the central 95\% of the 500 draws; for the training seeds, the lowest and highest of the ten pairs of seeds. Last row: the same for two training seeds (ten pairs of the five seeds; each with the best-likelihood fit of 20 starts). Over all sections, the Spearman correlation of the overall order between training seeds 0 and 1 was \vnRhoTrainZeroOne{} (\vnRhoTrainLo{} to \vnRhoTrainHi{} over the \vnRhoTrainN{} pairs of seeds, median \vnRhoTrainMed; \vnRhoTrainNBelow{} of the \vnRhoTrainN{} pairs below 0.8).}
+\input{../results/supp/starts.tex}
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STmarkers.} Marker genes after two R mclust seeds on a fixed embedding (Additional analyses (xi) and Figure~3D of the main text): seed-0 embeddings of GraphST and STAGATE on the 12 DLPFC sections, refitted with R mclust 6.1.3 (EEE, default initialisation) with ten R seeds, which reproduced every stored ARI; 45 pairs of seeds per embedding (\vnMkNIdent{} pairs gave identical partitions). Top 50 markers per domain from a Wilcoxon test; domains of the two fits matched with the Hungarian algorithm; Jaccard overlap averaged over the matched domains; pairs binned by the absolute ARI difference of the two fits. Spearman correlation between the ARI difference and the Jaccard overlap over all pairs: \vnMkRho. Against the markers of the manual layers, the top-50 sets of single fits overlapped with a median Jaccard of \vnMkLayerMed{} (\vnMkLayerLo{} to \vnMkLayerHi), and this overlap correlated with ARI (Spearman \vnMkLayerRho).}
-\input{../results/supp/v11_markers.tex}
+\caption*{\textbf{Supplementary Table \STmarkers.} Marker genes after two R mclust seeds on a fixed embedding (Additional analyses (xi) and Figure~3D of the main text): seed-0 embeddings of GraphST and STAGATE on the 12 DLPFC sections, refitted with R mclust 6.1.3 (EEE, default initialisation) with ten R seeds, which reproduced every ARI of the seed experiment run with version 6.0.1; 45 pairs of seeds per embedding (\vnMkNIdent{} pairs gave identical partitions). Top 50 markers per domain from a Wilcoxon test; domains of the two fits matched with the Hungarian algorithm; Jaccard overlap averaged over the matched domains; pairs binned by the absolute ARI difference of the two fits. Spearman correlation between the ARI difference and the Jaccard overlap over all pairs: \vnMkRho. Last block: the same overlap between each single fit and the manual layers (ten fits per embedding; \vnMkLayerLo{} to \vnMkLayerHi{} over the fits), which correlated with the ARI of the fit (Spearman \vnMkLayerRho).}
+\input{../results/supp/markers.tex}
 \end{table}
 
 \begin{table}[H]\centering
@@ -150,7 +150,7 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 \begin{table}[H]\centering
 \caption*{\textbf{Supplementary Table \STrecluster{} (continued).}}
 {\footnotesize (c) Spearman correlation between the orders of methods of each pair of clusterers (equal-weight means over the seven groups); the ranges in the main text are the off-diagonal values of each block\par}
-{\footnotesize\adjustbox{max width=\linewidth}{\input{../results/supp/v11_recluster_pairs.tex}}}
+{\footnotesize\adjustbox{max width=\linewidth}{\input{../results/supp/recluster_pairs.tex}}}
 \end{table}
 
 \begin{table}[H]\centering
@@ -162,7 +162,7 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STreclusterwb.} Re-clustering on the three whole-brain MERFISH sections (seed 0): mean ARI over the sections and rank of each method with results on all three sections under every clusterer (U: unchanged embedding; Z: z-scored, 20 principal components). R mclust used its default initialisation (a random subset) with a fixed seed, because initialising on all of the 27,000 to 32,000 cells was not feasible. Descriptive: one animal, no interval. Values are for seed 0 and differ from the three-seed means of Supplementary Table~\STsrcwb (for example linear diffusion 0.454 here and 0.420 there).}
+\caption*{\textbf{Supplementary Table \STreclusterwb.} Re-clustering on the three whole-brain MERFISH sections (seed 0): mean ARI over the sections and rank of each method with results on all three sections under every clusterer (U: unchanged embedding; Z: z-scored, 20 principal components). R mclust used its default initialisation (a random subset) with a fixed seed, because initialising on all of the 27,000 to 32,000 cells was not feasible. Descriptive: one animal, no interval. Values are for seed 0 and differ from the three-seed means of Supplementary Table~\STsrcwb{} (for example linear diffusion 0.454 here and 0.420 there).}
 \adjustbox{max width=\linewidth}{\input{../results/supp/v10_recluster_wholebrain.tex}}
 \end{table}
 
@@ -177,7 +177,7 @@ With our PyTorch port of the official code and its published defaults, HiSTaR re
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STdepth.} Depth thinning (Additional analyses (x) in Methods): mean ARI of linear diffusion and PCA (matched clustering, seed 0) on each section at full depth and after binomial thinning to 3000, 1000 and 300 counts per spot (mean over three thinning seeds; median counts after thinning), the gain of linear diffusion over PCA and its standard deviation over the thinning seeds. The full-depth rows are seed-0 reruns and differ from the three-seed means of Supplementary Table~\STari (for example breast cancer, linear diffusion minus PCA $-$0.047 here and $-$0.017 there).}
+\caption*{\textbf{Supplementary Table \STdepth.} Depth thinning (Additional analyses (x) in Methods): mean ARI of linear diffusion and PCA (matched clustering, seed 0) on each section at full depth and after binomial thinning to 3000, 1000 and 300 counts per spot (mean over three thinning seeds; median counts after thinning), the gain of linear diffusion over PCA and its standard deviation over the thinning seeds. The full-depth rows are seed-0 reruns and differ from the three-seed means of Supplementary Table~\STari{} (for example breast cancer, linear diffusion minus PCA $-$0.047 here and $-$0.017 there).}
 \input{../results/supp/v9_b2_depth.tex}
 \end{table}
 
@@ -256,16 +256,6 @@ spots of seed 0); bins set before the analysis was run; descriptive.}
 \end{table}
 
 \begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STsrcsim.} Source of the simulation numbers in the main text, Supplementary Note~\SNsim{} and Supplementary Figure~\SFsim: mean ARI of every method in every setting (bands with $m$ repeats; random blocks of side $w$). Full design: five replicate tissues $\times$ three seeds; reduced design: one tissue, seed 0, descriptive. Last rows: linear diffusion minus PCA in the full design with its 95\% bootstrap interval over replicates.}
-\resizebox{\linewidth}{!}{\input{../results/supp/v9_src_sim.tex}}
-\end{table}
-
-\begin{table}[H]\centering
-\caption*{\textbf{Supplementary Table \STsrcruns.} Source of the statement that no run of the added methods collapsed: finished runs and runs that did not finish (all datasets, three seeds), runs that failed once and finished when repeated with unchanged settings, the fewest clusters among labelled cells in any finished run, and the share of cells in the largest cluster. Last column: cells the method itself left without a label (its own quality filter); they are scored as wrong and kept in the denominator. The first SpatialPCA attempts on BaristaSeq Slice 1 failed on an error in our R wrapper and are counted among the failed jobs in Supplementary Table~\STfail; their repeats finished.}
-\resizebox{\linewidth}{!}{\input{../results/supp/v9_src_collapse.tex}}
-\end{table}
-
-\begin{table}[H]\centering
 \caption*{\textbf{Supplementary Table \STextra.} Added methods, on the 24 original sections (standardised runner, each method's own clustering, mean over seeds and sections). Last column: linear diffusion (runner) minus the method, hierarchical bootstrap over groups (5000 resamples, 95\% percentile interval). Novae failed on MERFISH; multi-sample BASS was run on the DLPFC donors and MERFISH only; the official HiSTaR code on DLPFC only.}
 \resizebox{\linewidth}{!}{\input{../results/supp/v2_extra.tex}}
 \end{table}
@@ -288,6 +278,16 @@ spots of seed 0); bins set before the analysis was run; descriptive.}
 \begin{table}[H]\centering
 \caption*{\textbf{Supplementary Table \STallencomp.} Allen MERFISH: outcome of every job by method and seed (ok; mem: 30 GB cap reached; err: error, including infrastructure kills that failed on every repeat). One entry per section.}
 \input{../results/supp/v9_allen_completion.tex}
+\end{table}
+
+\begin{table}[H]\centering
+\caption*{\textbf{Supplementary Table \STsrcsim.} Source of the simulation numbers in the main text, Supplementary Note~\SNsim{} and Supplementary Figure~\SFsim: mean ARI of every method in every setting (bands with $m$ repeats; random blocks of side $w$). Full design: five replicate tissues $\times$ three seeds; reduced design: one tissue, seed 0, descriptive. Last rows: linear diffusion minus PCA in the full design with its 95\% bootstrap interval over replicates.}
+\resizebox{\linewidth}{!}{\input{../results/supp/v9_src_sim.tex}}
+\end{table}
+
+\begin{table}[H]\centering
+\caption*{\textbf{Supplementary Table \STsrcruns.} Source of the statement that no run of the added methods collapsed: finished runs and runs that did not finish (all datasets, three seeds), runs that failed once and finished when repeated with unchanged settings, the fewest clusters among labelled cells in any finished run, and the share of cells in the largest cluster. Last column: cells the method itself left without a label (its own quality filter); they are scored as wrong and kept in the denominator. The first SpatialPCA attempts on BaristaSeq Slice 1 failed on an error in our R wrapper and are counted among the failed jobs in Supplementary Table~\STfail; their repeats finished.}
+\resizebox{\linewidth}{!}{\input{../results/supp/v9_src_collapse.tex}}
 \end{table}
 
 \begin{table}[H]\centering
@@ -351,48 +351,48 @@ deviation over the last 50 epochs. The rerun used the unchanged benchmark adapte
 
 \clearpage\section*{Supplementary Figures}
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth]{nar_figS_sensitivity_v11.pdf}
+\includegraphics[max width=\linewidth]{figS_sensitivity.pdf}
 \caption*{\textbf{Supplementary Figure \SFsens.} Sensitivity of linear diffusion (diffusion steps $T$, neighbours $k$, number of PCs, step size $\alpha$) and of AnisoST (edge-scale quantile $q$) on the 12 DLPFC sections, one hyper-parameter at a time: (\textbf{A}) diffusion steps, (\textbf{B}) neighbours, (\textbf{C}) number of PCs, (\textbf{D}) step size (linear diffusion) and (\textbf{E}) edge-scale quantile (AnisoST). Top row: mean over the 12 sections and three seeds; other rows: the four sections of each donor (donor~1, Br5292, is the development donor on which all baseline settings were fixed; donors~2 and~3, Br5595 and Br8100, were not used to choose settings). Open circle: default setting; dashed line: HiSTaR mean ARI on the same sections (0.49 on all sections; 0.48, 0.47 and 0.52 on donors 1 to 3). On donor~3, four of the 23 settings ($T=20$, $k=4$ and 8, $q=0.2$) are below the HiSTaR mean of that donor, by at most 0.009 ARI.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth]{nar_figS_lottery_v11.pdf}
+\includegraphics[max width=\linewidth]{figS_starts.pdf}
 \caption*{\textbf{Supplementary Figure \SFinitstarts.} Initialisation experiment for three representative methods, (\textbf{A}) HiSTaR, (\textbf{B}) GraphST and (\textbf{C}) AnisoST, per section (rows: DLPFC; STARmap sections BZ5, BZ9 and BZ14; MERFISH by Bregma position; breast cancer; Stereo-seq): ARI of 20 single-start fits of one fixed embedding (dots in a light tint of the family colour; band: range), the best-likelihood fit of the 20 (dark diamond, drawn above the circle) and R mclust with default settings (open circle; run on DLPFC, STARmap and MERFISH only). All methods and datasets: Figure 2A of the main text. R mclust's default fit gave an ARI of 0.06, 0.00 and 0.03 for AnisoST on the three STARmap sections (the fit is deterministic there, and the 20-start Gaussian mixture does not show it).}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth]{nar_figS_maps_v11.pdf}
-\caption*{\textbf{Supplementary Figure \SFmapsnew.} Domains on the breast cancer section and on Stereo-seq section E9.5 E1S1 (seed 0, default clustering in the standardised runner; GraphST with its Stereo-seq setting on Stereo-seq): (\textbf{A}) breast cancer, (\textbf{B}) Stereo-seq: annotation and five methods; predicted clusters matched to the annotated domains with the Hungarian algorithm for display only; ARI under each method name. The 20 breast cancer regions are coloured by type (DCIS/LCIS purple, healthy green, IDC red, tumour edge blue; the key in A groups the classes by type, DCIS/LCIS 1--5, Healthy 1--2, IDC 1--7 and Tumour edge 1--6, and shades follow class order) and the 12 Stereo-seq tissues with a 12-colour palette (Sclerotome orange); every class has its own colour, spots without annotation are light grey (keys below the maps).}
+\includegraphics[max width=\linewidth]{figS_maps.pdf}
+\caption*{\textbf{Supplementary Figure \SFmapsnew.} Domains on the breast cancer section and on Stereo-seq section E9.5 E1S1 (seed 0, default clustering in the standardised runner; GraphST with its Stereo-seq setting on Stereo-seq): (\textbf{A}) breast cancer, (\textbf{B}) Stereo-seq: annotation and five methods; predicted clusters matched to the annotated domains with the Hungarian algorithm for display only; ARI under each method name. The 20 breast cancer regions are coloured by type (DCIS/LCIS purple, healthy green, IDC red, tumour edge blue; the key in A groups the classes by type, DCIS/LCIS 1--5, Healthy 1--2, IDC 1--7 and Tumour edge 1--6, and shades follow class order) and the 12 Stereo-seq tissues with a 12-colour palette (Sclerotome orange); every class has its own colour, spots without annotation are white (grey outline in the keys below the maps).}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth]{nar_figS_boundary_v11.pdf}
+\includegraphics[max width=\linewidth]{figS_boundary.pdf}
 \caption*{\textbf{Supplementary Figure \SFboundary.} Accuracy (share of spots whose matched cluster equals the annotated layer) on (\textbf{A}) spots at layer boundaries and (\textbf{B}) spots in layer interiors on the 12 DLPFC sections, linear diffusion (filled) versus AnisoST (open), mean over seeds; one line per section. A spot is a boundary spot if any of its six nearest annotated neighbours has another layer (\vzBoundFrac\% of the annotated spots on average). Difference AnisoST minus linear diffusion: \vzBoundD{} on boundary spots (exact Wilcoxon signed-rank $P=\vzBoundP$) and \vzInteriorD{} on interior spots ($P=\vzInteriorP$), $n=12$ sections, not adjusted; the sections are nested in three donors.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth]{nar_figS_simulation_v11.pdf}
+\includegraphics[max width=\linewidth]{figS_simulation.pdf}
 \caption*{\textbf{Supplementary Figure \SFsim.} A fixed smoothing scale failed on small simulated domains. Design: 120~$\times$~120 spots, six domains with the expression profiles of the six layers of DLPFC section 151507, negative binomial counts ($\phi=0.5$); geometry A repeats the six layers $m$ times as bands, geometry B assigns a random domain to each square block of side $w$; full design five tissues $\times$ three seeds per setting. (\textbf{A}, \textbf{B}) Mean ARI of the eight methods of the full design against $m$ (A; larger $m$, narrower bands) and $w$ (B); line colour, method family (key under D); markers slightly offset to avoid overlap. (\textbf{C}) Linear diffusion minus PCA per setting, one dot per simulated tissue (the difference of the two methods' mean ARI over three seeds; purple, difference above zero; brown, below zero); boxes show the median and interquartile range of the five tissues, whiskers the range. (\textbf{D}) The seven slower methods in the reduced design (one tissue per setting, seed 0): single values, no interval; shared accuracy scale of Figure~6A of the main text; bar left of the names, method family. SEDR failed on every tissue and is not shown; BayesSpace was not run on the simulated lattice. (\textbf{E}) Example simulated tissues (replicate 0) in the layer palette. Text: Supplementary Note~\SNsim; values in Supplementary Table~\STsrcsim.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth]{nar_figS_misassigned_v11.pdf}
+\includegraphics[max width=\linewidth]{figS_misassigned.pdf}
 \caption*{\textbf{Supplementary Figure \SFmisassign.} Where each partition disagrees with the annotation, for the methods of Figure~7 of the main text (seed 0, default clustering; clusters matched one to one to the annotated domains with the Hungarian algorithm): misassigned spots or cells (magenta), correctly assigned (grey) and without annotation (white; grey outline in the key); method and percentage of misassigned annotated spots or cells under each name, ordered by ARI as in Figure~7. The first map of each part is the annotation (colours as in Figure~7). (\textbf{A}) DLPFC section 151673 (donor 3, not used for development; standardised runner). (\textbf{B}) Held-out Allen MERFISH section ABCA1-085 (CCF divisions as annotation; one hemisphere, midline on the right).}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth]{nar_figS_mgcn_v11.pdf}
+\includegraphics[max width=\linewidth]{figS_mgcn.pdf}
 \caption*{\textbf{Supplementary Figure \SFmgcn.} Spatial-MGCN ARI after every training epoch (seed 0; one line per section; $k$-means with
 ten starts and the same seed at every epoch, as in the released test scripts; epoch 0 is the untrained network). (\textbf{A}) DLPFC,
-(\textbf{B}) STARmap, (\textbf{C}) MERFISH, (\textbf{D}) breast cancer; number of sections in brackets. Red dot with black outline: the
+(\textbf{B}) STARmap, (\textbf{C}) MERFISH, (\textbf{D}) breast cancer; $n$, number of sections. Red dot with black outline: the
 label-selected epoch, the maximum over epochs, which the released test scripts report; open circle: the final epoch, used in the benchmark (circles spread sideways where they would overlap; their ARI values are unchanged).
 Stereo-seq is not shown: the per-epoch rerun covered the \vfMgNSel{} sections of the label-selection comparison (DLPFC, STARmap and MERFISH)
 and the breast cancer section (Methods, check (v)), and Spatial-MGCN was not rerun on Stereo-seq. Values in Supplementary Table~\STmgcnep{}.}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[max width=\linewidth,max height=0.8\textheight]{nar_figS_depth_v11.pdf}
-\caption*{\textbf{Supplementary Figure \SFdepth.} Gain of linear diffusion over PCA (ARI, matched clustering) against the median counts per spot or cell. Colours mark datasets, and labels on the plot replace a key. Filled markers joined by lines: the breast cancer section and three Stereo-seq sections at full depth and thinned binomially to 3000, 1000 and 300 counts per spot (mean over three thinning seeds; bars, standard deviation over the seeds; markers shifted sideways so they do not overlap). Open diamonds: the five datasets at full depth (mean gain over sections, Supplementary Table~\STari; median counts, Supplementary Table~\STqc). The lines use seed 0 of the benchmark runs, so their full-depth points differ slightly from the three-seed diamonds. Values in Supplementary Table~\STdepth.}
+\includegraphics[max width=\linewidth,max height=0.8\textheight]{figS_depth.pdf}
+\caption*{\textbf{Supplementary Figure \SFdepth.} Gain of linear diffusion over PCA (ARI, matched clustering) against the median counts per spot or cell. Colours mark datasets; the labels on the plot, with the marker of each series, replace a key. Filled markers joined by lines: the breast cancer section and three Stereo-seq sections at full depth and thinned binomially to 3000, 1000 and 300 counts per spot (mean over three thinning seeds; bars, standard deviation over the seeds; markers shifted sideways so they do not overlap). Open diamonds: the five datasets at full depth (mean gain over sections, Supplementary Table~\STari; median counts, Supplementary Table~\STqc). The lines use seed 0 of the benchmark runs, so their full-depth points differ slightly from the three-seed diamonds. Values in Supplementary Table~\STdepth.}
 \end{figure}
 
 \end{document}

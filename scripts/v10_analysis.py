@@ -124,10 +124,10 @@ def s8_recount():
     big = ms[ms.n > 2000]
     j = lr.merge(big[["dataset", "slice", "method", "rng"]].rename(columns={"rng": "mrng"}), on=["dataset", "slice", "method"])
     assert len(big) == 294 and len(j) == len(big), (len(big), len(j))
-    OUT["LotNBig"] = str(len(j)); OUT["LotMeanBig"] = f"{j.rng.mean():.2f}"; OUT["LotMedianBig"] = f"{j.rng.median():.2f}"
-    OUT["LotSdBig"] = f3(j.sd.mean()); OUT["McsMeanBigCheck"] = f"{j.mrng.mean():.2f}"
-    OUT["LotGtMclustBig"] = str(int((j.rng > j.mrng).sum()))
-    OUT["LotMeanAll"] = f"{lr.rng.mean():.2f}"; OUT["LotNAll"] = str(len(lr))
+    OUT["StartsNBig"] = str(len(j)); OUT["StartsMeanBig"] = f"{j.rng.mean():.2f}"; OUT["StartsMedianBig"] = f"{j.rng.median():.2f}"
+    OUT["StartsSdBig"] = f3(j.sd.mean()); OUT["McsMeanBigCheck"] = f"{j.mrng.mean():.2f}"
+    OUT["StartsGtMclustBig"] = str(int((j.rng > j.mrng).sum()))
+    OUT["StartsMeanAll"] = f"{lr.rng.mean():.2f}"; OUT["StartsNAll"] = str(len(lr))
     return j
 
 

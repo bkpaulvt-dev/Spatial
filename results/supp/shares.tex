@@ -1,0 +1,23 @@
+\begin{tabular}{llrrrrr}\toprule
+Model & Methods & Method & Method $\times$ section & Training seed & Clustering start & Section$^a$ \\\midrule
+A, Gaussian mixture & All 9 & 9 & 50 & 6 & 35 & 1.1 \\
+A, Gaussian mixture & 4 learned & 1 & 65 & 11 & 23 & 1.1 \\
+A, Gaussian mixture, best of 5 starts$^b$ & All 9 & 19 & 57 & 10 & 13 & 1.3 \\
+A, Gaussian mixture, best of 5 starts$^b$ & 4 learned & 6 & 68 & 18 & 9 & 1.2 \\
+A, $k$-means & All 9 & 28 & 40 & 5 & 27 & 1.2 \\
+A, $k$-means & 4 learned & 1 & 61 & 14 & 23 & 2.0 \\
+\midrule & & \multicolumn{2}{c}{Method (with method $\times$ section)} & Training seed & Clustering start & \\\midrule
+A, one section & All 9, DLPFC 151507 & \multicolumn{2}{c}{34} & 3 & 63 & \\
+A, one section & All 9, DLPFC 151669 & \multicolumn{2}{c}{43} & 9 & 49 & \\
+A, one section & All 9, DLPFC 151673 & \multicolumn{2}{c}{58} & 2 & 40 & \\
+A, one section & All 9, STARmap BZ9 & \multicolumn{2}{c}{67} & 6 & 26 & \\
+A, one section & All 9, MERFISH $-0.14$ & \multicolumn{2}{c}{82} & 5 & 12 & \\
+A, one section & All 9, breast cancer & \multicolumn{2}{c}{25} & 13 & 61 & \\
+A, one section & All 9, Stereo-seq E9.5\_E1S1 & \multicolumn{2}{c}{14} & 2 & 83 & \\
+\midrule
+ & & Method & Method $\times$ section & Protocol$^c$ & Residual$^d$ & \\\midrule
+B & All 14 & 15 (12--27) & 29 (14--34) & 18 (16--28) & 38 (28--43) & \\
+B & All 14, no Leiden & 17 (12--32) & 31 (19--38) & 14 (11--21) & 38 (26--43) & \\
+B & 4 learned & 4 (1--29) & 44 (16--47) & 13 (9--24) & 39 (28--47) & \\
+\midrule\multicolumn{7}{l}{Protocol terms, all 14 methods: clusterer 3, scaling 2, method $\times$ clusterer 9, method $\times$ scaling 4} \\
+\bottomrule\end{tabular}
