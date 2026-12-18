@@ -49,9 +49,7 @@ spatial domain identification methods}
 \address[1]{\orgdiv{\todo{Department}}, \orgname{\todo{University}}, \orgaddress{\country{\todo{Country}}}}
 \corresp[$\ast$]{Corresponding author. \href{mailto:email@example.org}{\todo{email}}}
 
-\abstract{Spatial domain identification methods are usually ranked by small differences in adjusted Rand index (ARI), often on one brain dataset. Earlier benchmarks showed rankings change with dataset, seed and clustering algorithm. The effect of clustering starts and seeds on fixed embeddings is unmeasured. We ran 19 published methods and three training-free
-baselines on \nSections{} annotated sections from four technologies and three whole-brain MERFISH sections, and reclustered each
-embedding. Within a section, clustering algorithm and scaling explained \vnBProt\% of ARI variation and the method \vnBMeth\%; with one clustering model, single starts explained \vnAStartAll\% and training seeds \vnASeedAll\%. On fixed embeddings, \vnSwSingleAll\% of method pairs changed order when only the clustering start changed and \vnSwRseedAll\% when only the R mclust seed did (training seeds: \vnSwTrainAll\%). Keeping the best of 20 starts raised rank agreement between repeats from \vnStKOne{} to \vnStKTwenty{} (Kendall). Two R mclust seeds shared top-50 marker genes with median Jaccard \vnMkMed. A neighbourhood-smoothing baseline led on DLPFC by under 0.01 ARI with one clustering model. One method's released scripts select the epoch using labels. We recommend reporting the clustering protocol and its variance, using at least 20 starts, checking rankings with a second clusterer and
+\abstract{Spatial domain identification methods are ranked by small differences in adjusted Rand index (ARI), often on one dataset. Earlier benchmarks showed rankings change with dataset, seed and clustering algorithm. Clustering starts and seeds on fixed embeddings have not been compared across methods. We ran 19 published methods and three training-free baselines on \nSections{} sections from four technologies and reclustered the embeddings of \vuRcNMeth{} methods. Across eight clusterings, clustering algorithm and scaling explained about as much within-section ARI variation as the method (\vnBProt\% and \vnBMeth\%). In a separate crossed design, single starts explained \vnAStartLearned\% and training seeds \vnASeedLearned\% for four learned methods. Two single starts reversed \vnSwSingleAll\% of method pairs, two R mclust seeds \vnSwRseedAll\% and two training seeds \vnSwTrainAll\%. Rank agreement between repeats (Kendall) rose from \vnStKOne{} with one start to \vnStKFive{} with five and \vnStKTwenty{} with 20. Two R mclust seeds shared top-50 marker genes with median Jaccard \vnMkMed. A neighbourhood-smoothing baseline led on DLPFC by under 0.01 ARI with one clustering model. One method's released scripts select the epoch with labels. We recommend reporting the clustering protocol and variance, using at least ten starts, checking rankings with a second clusterer and
 never selecting runs with labels.}
 
 \keywords{spatial transcriptomics, spatial domains, clustering, reproducibility, benchmarking}
@@ -362,15 +360,13 @@ below 0.8 with the benchmark order. (ix) Spread of the 20-start protocol: 200 si
 each of the 63 seed-0 embeddings of the crossed design, from which 50 random sets of 20 starts were drawn (10 disjoint sets as a check)
 and the best-likelihood fit of each set was scored. (x) Depth thinning: the breast cancer section and the three Stereo-seq sections were
 thinned binomially to 3000, 1000 and 300 counts per spot (each count kept with probability target over total; spots below the target
-unchanged; three thinning seeds), preprocessed as before and run with linear diffusion and PCA, both with matched clustering. (xi) Sources of variation (one plan, written
-before these analyses; existing records only). \emph{Variance shares.} On the crossed design (nine methods, seven sections, five training
+unchanged; three thinning seeds), preprocessed as before and run with linear diffusion and PCA, both with matched clustering. (xi) Sources of variation (planned in one file before they were run; they use the records of the analyses above, and only the marker-gene analysis needed new fits). \emph{Variance shares.} On the crossed design (nine methods, seven sections, five training
 seeds, 20 single starts of the Gaussian mixture; $k$-means as a check), ARI was decomposed into section, method, method $\times$ section,
 training seed (within method and section) and start (the residual), all random; the components were estimated from the expected mean
-squares of the balanced design, which equal the REML estimates when none is negative (lme4 \citep{bates2015lme4} gave the same shares
-within \vnALmeMaxDiff{} percentage points). On the re-clustering records of (viii) (\vnBNMeth{} methods, 24 sections, four clusterers, unchanged
+squares of the balanced design, which equal the REML estimates when none is negative (lme4 \citep{bates2015lme4} gave the same shares to within 0.1 percentage points). On the re-clustering records of (viii) (\vnBNMeth{} methods, 24 sections, four clusterers, unchanged
 and z-scored; \vnBNVal{} values), ARI was decomposed into section, method, clusterer, scaling, method $\times$ clusterer, method $\times$
 scaling, method $\times$ section and a residual by the sums of squares of the balanced analysis of variance, with sections weighted so that
-the seven groups count equally and 95\% intervals from 2000 bootstrap resamples of the groups. Shares are of the variation within
+the seven groups count equally and 95\% intervals from 2000 bootstrap resamples of the groups (approximate with seven groups). Shares are of the variation within
 sections; \emph{clustering and scaling} is the sum of the clusterer and scaling terms and their interactions with the method.
 \emph{Pairs that swap order.} For every section and pair of methods, the probability that the sign of their ARI difference differs
 between two repeats that differ in one thing only (two single starts, two best-of-20 picks drawn from the 200 starts of (ix), two R
@@ -417,10 +413,10 @@ Protocol model: re-clustering of the seed-0 embeddings (all \vnBNMeth{} methods 
 on unchanged and z-scored embeddings); clustering and scaling, the clusterer and scaling terms with their interactions with the method;
 line under the bar, 95\% bootstrap interval of that share (seven groups). (\textbf{B}) Share of method pairs whose order within a section
 is reversed between two repeats that differ in one thing only (crossed design): open, all pairs; filled, pairs whose benchmark gap is
-under 0.05 ARI; dashed line, two training seeds for those pairs. Training seeds and best of 20 starts keep the best-likelihood fit of 20
+under 0.05 ARI; dashed line, two training seeds for those pairs (each seed with the best of 20 starts, so the line includes the spread of that pick). Training seeds and best of 20 starts keep the best-likelihood fit of 20
 starts; another clusterer, the mean over the seven other clusterings; unchanged or z-scored, the mean over the four clusterers.
 (\textbf{C}) Kendall correlation between the orders of the nine methods from two disjoint random sets of starts per embedding, against the
-number of starts per set (line, mean over 500 draws and the seven sections; band, 95\% of draws; dashed line, two training seeds).
+number of starts per set (line, mean over 500 draws and the seven sections; band, 95\% of draws; dashed line, two training seeds, each with the best of 20 starts).
 (\textbf{D}) Jaccard overlap of the top 50 marker genes of matched domains between two R mclust seeds of one embedding (GraphST and
 STAGATE, 12 DLPFC sections, 45 pairs of seeds each), by the ARI difference of the two fits; boxes, median and interquartile range. Values
 in Supplementary Tables~\STshares, \STswaps, \STstarts{} and~\STmarkers.
@@ -445,7 +441,7 @@ single start the gain was \vyBestTwentyMinusMeanHistar{} for HiSTaR, \vyBestTwen
 (Additional analyses (ix)): on the \vwFourN{} embeddings of the crossed design, the best-likelihood fit of 20 starts had a standard deviation of
 \vwFourProtoSd{} ARI on average over 50 random sets of 20 (median \vwFourProtoSdMed; \vwFourProtoSdDisj{} over ten disjoint sets), about half
 the \vwFourSingleSd{} of a single start and below the \vyMclustSdAll{} of R mclust's seeds, but above the training-seed standard deviation of the
-same method and section for \vnSElevenAbove{} of the \vwFourN{} embeddings (up to \vwFourMaxSd{} for \vwFourMaxSdWhat; Supplementary Table~\STprotocolsd).
+same method and section for 13 of the 28 embeddings of the four learned methods (\vnSElevenAbove{} of \vwFourN{} over all nine methods, where 21 have a training-seed standard deviation of zero; up to \vwFourMaxSd{} for \vwFourMaxSdWhat; Supplementary Table~\STprotocolsd).
 For the four learned methods it was \vuProtoSdLearned{} on average, against \vuBetweenSdLearned{} between their training seeds (HiSTaR \vuProtoSdHistar{} against \vuBetweenSdHistar, SpaceFlow \vuProtoSdSpaceflow{} against \vuBetweenSdSpaceflow, STAGATE \vuProtoSdStagate{} against \vuBetweenSdStagate, GraphST \vuProtoSdGraphst{} against \vuBetweenSdGraphst; Supplementary Tables~\STcs{} and~\STprotocolsd). Twenty starts therefore halve the clustering noise and bring it to about the size of the training-seed noise, but do not remove it.
 
 \subsection{The default fit of R mclust depends on its random seed}
@@ -462,22 +458,22 @@ observations, the full-data fit fell outside the range of the ten seeded fits fo
 
 \subsection{Sources of variation and their effect on rankings}
 Within a section, the clustering protocol accounted for about as much of the variation in ARI as the method (\figref{fig:variation}A;
-Supplementary Table~\STshares; Additional analyses (xi)). In the re-clustering records (\vnBNMeth{} methods, 24 sections, four
+Supplementary Table~\STshares; Additional analyses (xi)). In the re-clustering records (described with \figref{fig:recluster} below; \vnBNMeth{} methods, 24 sections, four
 clusterers on unchanged and z-scored embeddings), the clusterer, the scaling and their interactions with the method explained \vnBProt\% of
 the variation within sections (95\% interval \vnBProtLo\% to \vnBProtHi\%), against \vnBMeth\% for the method (\vnBMethLo\% to
-\vnBMethHi\%) and \vnBMs\% for method $\times$ section; most of it was method $\times$ clusterer (\vnBMxC\%). Without Leiden, which did not
-always reach $K$ clusters, the shares moved by at most \vnBNlShift{} points (method \vnBNlMeth\%, clustering and scaling \vnBNlProt\%); for the
+\vnBMethHi\%) and \vnBMs\% for method $\times$ section; half of it was method $\times$ clusterer (\vnBMxC\%). Without Leiden, which did not
+always reach $K$ clusters, the shares moved by at most \vnBNlShift{} points and the method share became the larger one (method \vnBNlMeth\%, clustering and scaling \vnBNlProt\%); for the
 four learned methods the method share was \vnBLnMeth\% and the clustering and scaling share \vnBLnProt\%. In the crossed design with the
 Gaussian mixture, single clustering starts explained \vnAStartAll\% of the variation within sections and training seeds \vnASeedAll\%, against
 \vnAMethAll\% for the method and \vnAMsAll\% for method $\times$ section (four learned methods: starts \vnAStartLearned\%, seeds
-\vnASeedLearned\%, method \vnAMethLearned\%). These shares rest on seven sections and varied widely between them: fitted to each section
+\vnASeedLearned\%, method \vnAMethLearned\%). Five of the nine methods are training-free and have almost no seed variation by design, so the learned-method shares are the fairer contrast. These shares rest on seven sections and varied widely between them: fitted to each section
 alone, the method term (which then includes method $\times$ section) explained \vnASecMethLo\% to \vnASecMethHi\%. With $k$-means the
 method share was larger (\vnAKmMethAll\%) and the start share smaller (\vnAKmStartAll\%). The benchmark keeps the best of 20 starts, which
 reduces the start term (below).
 
-These shares reorder methods (\figref{fig:variation}B; Supplementary Table~\STswaps). In the crossed design, two single clustering starts on
+Each of these sources also reversed the order of pairs of methods (\figref{fig:variation}B; Supplementary Table~\STswaps). In the crossed design, two single clustering starts on
 the same embeddings reversed the order of \vnSwSingleAll\% of the pairs of methods within a section, two R mclust seeds \vnSwRseedAll\% and
-two independent best-of-20 picks \vnSwBestAll\%, against \vnSwTrainAll\% for two training seeds (each with the best of 20 starts). For close
+two independent best-of-20 picks \vnSwBestAll\%, against \vnSwTrainAll\% for two training seeds. Each training seed was clustered with the best of 20 starts, so this rate includes the \vnSwBestAll\% that the pick itself causes. For close
 pairs, whose benchmark gap was under 0.05 ARI (\vnSwNClose{} of \vnSwNPairs{} pairs), the rates were \vnSwSingleClose\%, \vnSwRseedClose\%,
 \vnSwBestClose\% and \vnSwTrainClose\%: a single start reversed \vnSwRatioSingle{} times as many close pairs as a training seed and an R mclust
 seed \vnSwRatioR{} times as many, so the reported order of close methods is decided by the clustering step about as much as by training.
@@ -487,19 +483,14 @@ embedding \vnSwScalAll\% (\vnSwScalClose\%). Over all \vnSwXNPairs{} pairs of th
 
 More starts made the order more repeatable, up to a limit (\figref{fig:variation}C; Supplementary Table~\STstarts). The Kendall correlation
 between the orders of the nine methods from two disjoint sets of starts rose from \vnStKOne{} with one start to \vnStKFive{} with 5,
-\vnStKTwenty{} with 20 and \vnStKFifty{} with 50, against \vnStKTrain{} between two training seeds (\vnStKTrainLo{} to \vnStKTrainHi{} over the
-ten pairs of seeds). From \vnStNReach{} starts on, the clustering step therefore added no more rank noise than a change of training seed,
-but more starts did not make the order fully repeatable: two sets of 20 starts named the same first method in \vnStTTwenty\% of draws (two
-training seeds: \vnStTTrain\%).
+\vnStKTwenty{} with 20 and \vnStKFifty{} with 50, against \vnStKTrain{} between two training seeds, each clustered with the best of 20 starts (\vnStKTrainLo{} to \vnStKTrainHi{} over the ten pairs of seeds). With \vnStNReach{} or more starts, two repeats of the clustering therefore agreed at least as well as two training seeds, and the gain stopped at about ten starts. More starts did not make the order fully repeatable: two sets of 20 starts named the same first method in \vnStTTwenty\% of draws (two training seeds: \vnStTTrain\%).
 
-Two R mclust seeds on one embedding also changed the marker genes of the domains (\figref{fig:variation}D; Supplementary
+Two R mclust seeds on one embedding also changed the marker genes of the domains when they changed ARI (\figref{fig:variation}D; Supplementary
 Table~\STmarkers). On the 12 DLPFC sections (GraphST and STAGATE, ten seeds, \vnMkNPairs{} pairs of fits), the two fits of a pair
 differed in ARI by \vnMkAriDiffMed{} in median (up to \vnMkAriDiffMax), and the top 50 markers of matched domains overlapped with a
 median Jaccard index of \vnMkMed{} (GraphST \vnMkMedGraphst, STAGATE \vnMkMedStagate). The overlap fell as the ARI difference grew:
-\vnMkMedLow{} for pairs within 0.05 ARI (\vnMkNLow{} pairs), \vnMkMedMid{} for 0.05 to 0.1 and \vnMkMedHigh{} above 0.1 (Spearman
-\vnMkRho{} over all pairs). The seed of the clustering step therefore changes the genes a user would report for a domain, and ARI
-differences of this size are not only a matter of scoring. InSTability \citep{wu2026instability} measured where repeated runs disagree,
-with the training and clustering seeds changing together for most methods; here the embedding was fixed and only the clustering seed
+\vnMkMedLow{} for pairs within 0.05 ARI (\vnMkNLow{} pairs, 69\%), \vnMkMedMid{} for 0.05 to 0.1 and \vnMkMedHigh{} above 0.1 (176 pairs, 16\%; Spearman \vnMkRho{} over all pairs, descriptive). The seed of the clustering step therefore changes the genes a user would report for a domain, and ARI
+differences of this size are not only a matter of scoring. InSTability \citep{wu2026instability} showed that gene sets from differential expression differ between seeds, with the training and clustering seeds changing together for most methods; here the embedding was fixed and only the clustering seed
 changed.
 
 \subsection{Fit likelihood tracked ARI weakly and mainly on cortex}
@@ -528,7 +519,7 @@ stored value on \vuRcSedrWithin{} of \vuRcSedrN{} sections and up to \vuRcSedrMa
 On the unchanged embeddings the order of methods changed with the clustering algorithm (\figref{fig:recluster}A): its Spearman correlation
 with the benchmark order was \vuRcRhoKmU{} for $k$-means, \vuRcRhoMclustU{} for R mclust and \vuRcRhoLeidenU{} for Leiden, all below the 0.8
 set in advance for calling the orders unchanged. For reference, two training seeds changed the order of the nine methods of the crossed design over the seven
-sections less: Spearman \vnRhoTrainZeroOne{} between seeds 0 and 1, and \vnRhoTrainLo{} to \vnRhoTrainHi{} (median \vnRhoTrainMed) over the ten pairs of seeds. R mclust fits the same tied-covariance model as the benchmark mixture and differs in how the
+sections less: Spearman \vnRhoTrainZeroOne{} between seeds 0 and 1, and \vnRhoTrainLo{} to \vnRhoTrainHi{} (median \vnRhoTrainMed) over the ten pairs of seeds, \vnRhoTrainNBelow{} of which were below 0.8. R mclust fits the same tied-covariance model as the benchmark mixture and differs in how the
 fit is started (hierarchical agglomeration instead of 20 $k$-means starts) and regularised. The feature processing also changed the
 orders: for the Gaussian mixture, z-scoring and keeping 20 principal components gave a correlation of \vuRcRhoGmmZ{} with the benchmark order, and over the four clusterers
 the z-scored and unchanged orders of the same clusterer correlated \vuRcUzMin{} to \vuRcUzMax. On z-scored input the orders correlated
@@ -849,8 +840,7 @@ default workflow, which also has a sparse option that we did not use.
 
 \section{Discussion}
 The clearest result of this study concerns the clustering step. Within a section, the clustering algorithm and scaling explained about
-as much of the variation in ARI as the method (\vnBProt\% against \vnBMeth\%), and on fixed embeddings a single clustering start
-reversed the order of \vnSwSingleAll\% of method pairs and an R mclust seed \vnSwRseedAll\%, against \vnSwTrainAll\% for a training seed.
+as much of the variation in ARI as the method (\vnBProt\% against \vnBMeth\%, and \vnBNlProt\% against \vnBNlMeth\% without Leiden), and the largest single term was method $\times$ section (\vnBMs\%). On fixed embeddings two single clustering starts reversed the order of \vnSwSingleAll\% of method pairs and two R mclust seeds \vnSwRseedAll\%, against \vnSwTrainAll\% for two training seeds that were each clustered with the best of 20 starts.
 On \lotN{} fixed embeddings, single-start refits of the same Gaussian
 mixture spanned \lotMean{} ARI on average and up to \lotMax; in a crossed design on seven sections, for each of the four learned methods
 tested, the variation over single starts exceeded the variation between training seeds, and the variation of R mclust over its random seeds did so for three of the four; and when every embedding was re-clustered in seven other ways, the order of methods changed both on the unchanged embeddings
@@ -888,7 +878,7 @@ and random seed alone on fixed embeddings of 14 methods, compared with the varia
 \vyMde{} ARI could not be detected with 80\% power; the 0.03 to 0.05 gains usually reported would need many more independent datasets or
 donors than any current benchmark has.
 
-The clustering seed also mattered beyond ARI: on DLPFC, two R mclust seeds whose fits differed by more than 0.1 ARI shared a
+The clustering seed also mattered beyond ARI: on DLPFC, two R mclust seeds whose fits differed by more than 0.1 ARI (16\% of the pairs) shared a
 median Jaccard index of \vnMkMedHigh{} of the top-50 markers of matched domains, against \vnMkMedLow{} for fits within 0.05 ARI, so a
 seed-driven change in ARI also changes the genes reported for a domain. This rests on one dataset and two methods.
 
@@ -900,9 +890,9 @@ seed-driven change in ARI also changes the genes reported for a domain. This res
 \toprule
  & What to report & Why & Evidence \\
 \midrule
-1 & The clustering protocol: algorithm, implementation and version, initialisation, number of starts (we used 20), random seeds and how they were chosen & Starts and seeds alone change ARI by about 0.1 on a fixed embedding; with one start the order of methods was less repeatable than between training seeds (Kendall \vnStKOne{} against \vnStKTrain), from \vnStNReach{} starts on it was not & \figref{fig:robust}A, B; \figref{fig:variation}C \\
+1 & The clustering protocol: algorithm, implementation and version, initialisation, number of starts (at least ten; we used 20), random seeds and how they were chosen & Over 20 starts on a fixed embedding ARI spanned \lotMean{} on average. The order of methods agreed less between two single starts (Kendall \vnStKOne) than between two sets of 20 starts (\vnStKTwenty); two training seeds gave \vnStKTrain & \figref{fig:robust}A, B; \figref{fig:variation}C \\
 2 & Never select seeds, epochs or runs by agreement with the labels & Label selection inflated one method by \mgcnLeakDlpfc{} ARI on DLPFC & Supplementary Table~\STepoch \\
-3 & Distributions over training seeds and over clustering runs or R seeds, with per-section values & Single-start variation exceeded training-seed variation; 20 starts brought it to about the same size; a single start reversed about as many close pairs of methods as a training seed; R mclust seeds that changed ARI by more than 0.1 also changed the top markers (median Jaccard \vnMkMedHigh) & \figref{fig:variation}B, D; Supplementary Tables~\STcs, \STprotocolsd, \STswaps, \STmarkers \\
+3 & Distributions over training seeds and over clustering runs or R seeds, with per-section values & Single-start variation exceeded training-seed variation; 20 starts brought it to about the same size; a single start reversed about as many close pairs of methods as a training seed; R mclust seeds that changed ARI by more than 0.1 (16\% of pairs) also changed the top markers (median Jaccard \vnMkMedHigh{} against \vnMkMedLow{} for pairs within 0.05) & \figref{fig:variation}B, D; Supplementary Tables~\STcs, \STprotocolsd, \STswaps, \STmarkers \\
 4 & Encoders compared under the same clustering, with training-free baselines and more than one dataset & The order of methods changed with the protocol and the dataset & \figref{fig:matched}, \figref{fig:recluster}, \figref{fig:accuracy} \\
 5 & Results on domains of different size & A fixed smoothing scale failed on simulated domains smaller than its range & Supplementary Figure~\SFsim{} \\
 6 & Run time and memory alongside accuracy & Several methods needed about 12 to 28 GB on one section & Supplementary Table~\STres \\
@@ -921,7 +911,7 @@ only the training-free methods, so the results do not show what each deep method
 per-section tuning), and every comparison with them is at the documented benchmark settings. The reference baseline was chosen after the means were seen,
 and the comparisons with it are exploratory; without DLPFC the comparisons change (Supplementary Table~\STpaired). All conclusions apply to
 the setting in which the annotated number of domains is given. The main ranking uses one clustering model, the tied Gaussian mixture that
-is also the baselines' own; the other clusterings were applied to the seed-0 embeddings only, with one setting each; Leiden did not always reach the annotated number of domains, and SEDR's embeddings did not reproduce exactly. The re-clustering used seed 0 only. The variance shares rest on seven sections for the noise model and on the seed-0 embeddings for the protocol model, and the marker-gene analysis covers DLPFC and two methods. The provenance of every label set is in Supplementary
+is also the baselines' own; the other clusterings were applied to the seed-0 embeddings only, with one setting each; Leiden did not always reach the annotated number of domains, and SEDR's embeddings did not reproduce exactly. The re-clustering used seed 0 only. The variance shares rest on seven sections for the noise model and on the seed-0 embeddings for the protocol model, where the training seed cannot be separated from method $\times$ section. The shares describe the methods and the eight clusterings chosen here and would differ for other sets. The noise model uses single starts, and the training-seed references for the swap rates and the rank agreement include the spread of the best-of-20 pick. The marker-gene analysis covers DLPFC and two methods. The provenance of every label set is in Supplementary
 Table~\STprov. Four methods (and GraphST on DLPFC) were run with one seed in the published pipelines and BayesSpace on Visium only
 (Supplementary Table~\STcov), so seed variance on the first three datasets is unavailable for them; no method fixes all its random seeds
 internally (Methods). Five methods exceeded the
